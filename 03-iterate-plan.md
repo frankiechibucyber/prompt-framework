@@ -85,6 +85,8 @@ You made this mistake in another project. **Make sure you NEVER make mistakes li
 
 ### The Core Tala Lesson: Build for Day-One Extensibility, Not One-Off Hacks
 
+**This is what Tala primarily means. Read it twice.**
+
 There were cases where we could have done a **framework where the difference between use cases would be a config change** — but instead we built a hacky one-off situation that solved only the immediate task.
 
 In the future, if the team came with extra extensions or extra requirements, that hacky version would require a **whole rework of the plan**, rather than being something that can be changed from day one via config.
@@ -96,22 +98,61 @@ In the future, if the team came with extra extensions or extra requirements, tha
 
 If the cost of "make it configurable" vs "hack it" is small (often <20% extra effort), pick configurable. If the cost is large but the extension is highly likely (>50%), still pick configurable. Only pick the hack when the cost is large AND the extension is very unlikely AND deletion later is cheap.
 
+### What Tala Is NOT (read this before you drift)
+
+Tala is **not** SLOs. Tala is **not** observability dashboards. Tala is **not** availability targets, on-call runbooks, monitoring, alerting, uptime, or any other operational concern.
+
+Those are real engineering concerns. They are **not what Tala means.** They appear in the scorecard above because in that specific take-home they also lost us points — but they lost us points as **separate disciplines**, not as Tala.
+
+**Tala is the architectural-configurability discipline:** "When the business objective changes next quarter, will the team flip a config knob or rewrite the script?"
+
+### The Sequencing Rule — Quality FIRST, Operations AFTER
+
+If the problem itself isn't yet solved at high quality, **do not spend iteration cycles on SLOs / observability / availability / monitoring / uptime / on-call.** That's operational-stuff-on-bullshit. The high-quality solution doesn't exist yet — there's nothing to operate.
+
+Order of attention in this iteration prompt:
+
+1. **Is the understanding of the problem correct?** (no? → fix understanding, stop here)
+2. **Is the architecture/approach correct and Tala-configurable?** (no? → fix the plan, stop here)
+3. **Is the quality bar (correctness, P@N, accuracy, completeness, edge cases) met by the plan?** (no? → strengthen the plan, stop here)
+4. **Only when 1–3 are GREEN:** consider operational concerns — observability, safety, resumability, testability, operability — **and only to the extent the actual problem requires them.**
+
+If the actual problem is a one-off script that won't run in production, you probably don't need most operational concerns. If it's a critical production pipeline, you do. **Match the operational depth to the actual problem, not to a generic checklist.**
+
+When you find yourself writing about Prometheus, Grafana, k8s probes, SIGTERM handlers, runbooks, or SLOs — **stop and check**: did I solve the problem at high quality first? If not, return to step 1.
+
 ### Tala-Inspired Checks the Plan MUST Pass
 
-For every non-trivial choice in the plan, explicitly answer:
+For every non-trivial choice in the plan, explicitly answer the **two Core Tala checks first**, in order. Only proceed to the Operational checks below them when the Core ones are GREEN.
 
-1. **Architecture Fit:** Does this respect the canonical data flow in the existing system? Or are we building a parallel/bypass path that has to be maintained separately?
+#### CORE TALA — these decide whether the plan is Tala-correct
+
+1. **Configurability (the core Tala lesson — answer this FIRST):** What's hardcoded that should be a config / flag / parameter? When the business objective changes next quarter, will the team flip a knob or rewrite the script?
+   - Source table list → config.
+   - Batch sizes / rate limits → config (with sane defaults).
+   - Output destinations → config.
+   - The thresholds, rules, content filters, classifications, taxonomies, model choices, retry/backoff curves — anything a non-engineer might reasonably want to tune next quarter → config.
+   - Anything you'd have to ship a code change to swap → consider whether it should be a config change instead.
+   - Failure mode to avoid: "I hardcoded the 6 SMS table names and the next request will be 'add 4 more tables.'"
+
+2. **Architecture Fit:** Does this respect the canonical data flow in the existing system? Or are we building a parallel/bypass path that has to be maintained separately?
    - Before writing any code, ask: *"How does data already flow in this system?"* If a pipeline already exists (CDC → MSK → Spark → Iceberg → Snowflake, or whatever the equivalent is), the default is to **route through it**, not around it.
    - Failure mode to avoid: "I verified the pipeline exists, then ignored it and wrote a direct path anyway."
 
-2. **Safety / Blast Radius:** What happens if this crashes at 50%? If a downstream system is slow? If a table has 10× the rows we expect?
+**If 1 or 2 is RED, stop. Fix the plan. Do not move on to the operational checks below.**
+
+#### OPERATIONAL CHECKS — apply ONLY when the actual problem requires them, and ONLY when the Core checks above are GREEN
+
+These are real engineering disciplines. They are **not Tala**. They are separate concerns. **Match the depth to the problem.** A one-off backfill script needs almost none of this. A production critical-path service needs all of it. **Do not generate ops content if the underlying problem isn't yet solved at high quality.**
+
+3. **Safety / Blast Radius:** What happens if this crashes at 50%? If a downstream system is slow? If a table has 10× the rows we expect?
    - Token-range / partition-aware scanning instead of `SELECT * LIMIT/OFFSET` (offset on a real table is a tombstone bomb).
    - Bounded in-memory queue (e.g. 512 MB cap), not unbounded.
    - Rate limiter with ramp (start low, ramp up over N minutes), not "open the floodgates."
    - SIGTERM handler that drains the queue before exit.
    - Have you run `nodetool tablestats` / equivalent to know the actual data shape before designing rate limits?
 
-3. **Observability:** How does on-call know if this is progressing? Stuck? Stressing a dependency?
+4. **Observability:** How does on-call know if this is progressing? Stuck? Stressing a dependency?
    - Treat it as a production job, not a one-shot script. The pod runs in k8s — Prometheus scraping is free.
    - Counters: `rows_produced_total`, `errors_total`.
    - Gauges: `rows_per_second`, `queue_depth_bytes`.
@@ -119,27 +160,23 @@ For every non-trivial choice in the plan, explicitly answer:
    - Structured JSON logs, not print statements.
    - Reuse existing Grafana dashboard templates from other jobs in the same org.
 
-4. **Resumability:** If the pod dies mid-run, how does the next run pick up cleanly?
+5. **Resumability:** If the pod dies mid-run, how does the next run pick up cleanly?
    - `--resume <last-id>` is fragile if processing isn't strictly ordered (Cassandra token ranges are NOT ordered).
    - Prefer external checkpoint state: S3 manifest per natural partition (token-range, hash-bucket, date-partition) tracking `{status, rows_produced, last_updated}`.
    - On restart: skip completed partitions, retry in-progress ones from the start, idempotent writes make this safe.
 
-5. **Testability:** Can someone other than you run this locally and trust the result?
+6. **Testability:** Can someone other than you run this locally and trust the result?
    - Unit tests are necessary but not sufficient.
    - Integration tests with `testcontainers` (real Kafka, real Cassandra/Postgres).
    - docker-compose for local e2e.
    - Chaos test: kill the pod mid-partition, restart, verify no duplicates and no missed rows.
 
-6. **Operability:** What does the deploy + rollback story look like?
+7. **Operability:** What does the deploy + rollback story look like?
    - Helm Job / equivalent chart, not "kubectl apply this yaml."
    - CI pipeline with preflight gates (schema validation, secret presence, capacity check).
    - Runbook with explicit rollback steps.
 
-7. **Configurability (the core Tala lesson):** What's hardcoded that should be a config / flag / parameter?
-   - Source table list → config.
-   - Batch sizes / rate limits → config (with sane defaults).
-   - Output destinations → config.
-   - Anything you'd have to ship a code change to swap → consider whether it should be a config change instead.
+**Ops-drift self-check:** if more than ~25% of the iteration output is about #3–#7 and the plan still has unresolved questions in problem understanding or #1–#2, you have drifted. Quality first. Operations after.
 
 ### When You Recognize a Tala-Style Trap in the Current Plan
 
@@ -267,7 +304,8 @@ Validate recommendations against real-world constraints and documentation before
 - developer ergonomics
 - performance
 - reliability
-- extensibility (**Tala lesson — is this configurable from day one or hacky?**)
+- extensibility (**Core Tala — is this configurable from day one or hacky?**)
+- **architecture fit** (**Core Tala — are we routing through canonical pipelines or building bypasses?**)
 - cost efficiency
 - implementation complexity
 - product differentiation
@@ -282,12 +320,16 @@ Validate recommendations against real-world constraints and documentation before
 - deployment patterns
 - orchestration patterns
 - automation opportunities
-- **architecture fit** (Tala lesson — are we routing through canonical pipelines or building bypasses?)
-- **safety / blast radius** (Tala lesson)
-- **observability** (Tala lesson)
-- **resumability** (Tala lesson)
-- **testability** (Tala lesson)
-- **operability** (Tala lesson)
+
+**Operational concerns — score only if the problem actually requires them AND the Core Tala dimensions above are already green:**
+
+- safety / blast radius
+- observability
+- resumability
+- testability
+- operability
+
+If the problem is a one-off, a research spike, a non-production tool, or a small data fix — most operational concerns score N/A and that is the correct answer. Do not invent operational requirements that the problem doesn't have.
 
 ### Output Requirements
 
@@ -318,6 +360,7 @@ Include:
 - highest ROI improvements
 - areas where the current approach is already optimal
 - **Tala-trap audit** — any places where we're about to build a one-off when a configurable / framework approach is roughly the same effort
+- **Ops-drift audit** — did this iteration spend its energy on Core Tala (configurability + architecture fit + quality) or did it leak into operational concerns (SLOs, observability, runbooks) before the underlying problem was solved at high quality? If the latter, re-iterate without the ops content.
 
 ### Critical Rule
 
@@ -332,9 +375,9 @@ The purpose is: maximum outcome quality, maximum leverage, maximum intelligence,
 - [ ] Did I score on **understanding of the problem**, not on "how much code is written"?
 - [ ] Did I restate the problem and reassess every assumption?
 - [ ] Did I validate every unknown I flagged in the previous answer (or explicitly say why I couldn't)?
-- [ ] Did I identify every "hardcoded one-off vs configurable framework" decision and call out the Tala traps?
-- [ ] Did I check the canonical data/system flow before proposing a bypass path?
-- [ ] Did I check for observability, safety, resumability, testability, operability across the whole plan?
+- [ ] Did I identify every "hardcoded one-off vs configurable framework" decision and call out the Tala traps? (this is the Core Tala check)
+- [ ] Did I check the canonical data/system flow before proposing a bypass path? (this is the second Core Tala check)
+- [ ] Did I keep operational content (SLOs, observability, runbooks, monitoring) **out** of the iteration until the Core Tala checks and the quality criteria were green? If the problem doesn't actually need that operational depth, did I skip it entirely instead of inventing it?
 - [ ] Did I list things I do NOT have access to, and distinguish "blocking" from "not necessary"?
 - [ ] Did I propose unblock workarounds (test env, alternative tool, MCP) where a principal engineer would?
 - [ ] Did I identify cases where we have logged-in access but not programmatic, and was I 100% sure we don't have programmatic access before saying so?
