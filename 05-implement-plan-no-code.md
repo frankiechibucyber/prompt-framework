@@ -4,6 +4,21 @@ Use this prompt when your understanding is solid and you are ready to create a d
 
 ---
 
+## Step 0 — Close The Last Round's Gaps First
+
+**Do this before you write the plan.**
+
+If a **Handoff To The Next Round** block exists (in `<TICKET>-scoring.md` or `<TICKET>-understanding.md`, whichever was written last), it is your opening instruction set:
+
+1. **Run everything** under "What we should run." Report the actual command and its real output.
+2. **Measure everything** under "What we should measure." Report the numbers against their thresholds.
+3. **Close every unknown you can** before planning around it. A plan built on an unknown you could have closed in two minutes is a plan with a hole in it.
+4. **Report what you skipped and why.**
+
+Then write the plan with that evidence in hand.
+
+---
+
 ## The Prompt
 
 IMPLEMENT PLAN CURSOR (NO CODE)
@@ -19,3 +34,64 @@ NO MD FILES
 Now give me the plan in as much detail as possible. Every context, every rationale should be there. This is what we're going to be implementing. Just give me the last no code plan in as much detail as possible, please.
 
 Also also make sure you identify places where we have to basically run something to get some information that will now decide on how we move forward. If there are anything like that, if there aren't, it's fine. But make sure you identify that if there are places we need to run. And that now kind of is important for context on the next steps to follow on how we implement certain other steps.
+
+This should create the plan that will solve everything fully and completely. Run verifications and validations to be sure. Search for all tools, techniques, strategies, modules, and anything else out there to look for the smartest possible plan.
+
+Plan the **system**, not a pile of steps. State the architecture as a shape first — the components and the data flowing between them — then each component's internals. For every part: what it promises the others, how its output will be consumed and by whom, the data format and structure with keys and units and identity semantics, whether a set of things wants to be a catalog or registry or YAML rather than scattered through code, whether every step is idempotent and safe to re-run, what's configurable versus constant, and what breaks when a field or rule changes later. **An output designed without knowing its consumer is usually the wrong shape**, and a wrong data model means every consumer carries a workaround forever.
+
+Include the **code structure** in the plan: the directory layout and why it's split that way, the naming vocabulary (matching the domain terms in the understanding doc), and where comments are needed — comments that record **why**, the constraint or tradeoff or non-obvious reason a reader can't recover from the code itself, never a restatement of what the line does. On a project that grows to thousands of lines this is what makes later change possible. Keep it proportionate: solving the problem correctly matters far more than a tidy tree, so specify the structure and move on.
+
+Respect the **Scope Profile** in the understanding doc — do not plan for dimensions marked N/A there, and don't re-argue them. If something in this planning round fires one of their `Revisit if` triggers, say so and bring the dimension back in.
+
+**Give every component a completion definition**, written now rather than improvised once it looks finished: which requirements it must satisfy, which criteria of the Definition of Perfect apply to it, its exit check if it's a gate, the error paths and edge cases that must be implemented rather than stubbed, and how we confirm it runs clean from scratch. "It runs" is not "it's complete," and the standard for complete has to exist before the thing is built or it will be set to whatever was achieved.
+
+Say **where the effort should go.** Tier the parts — must be perfect, must be solid, must be adequate, out of scope — and allocate accordingly. Uniform effort across unequal stakes is how a project runs out of time with the important part unfinished.
+
+Compare **at every step, not once for the whole thing.** A single scored table at the architecture level settles the shape and leaves every individual step as whatever came out first — one deliberate choice sitting on twenty accidental ones, which is the usual shape of a plan that looks rigorous and is mediocre in the detail. So break the work into its individual executions, and for each separable piece — a parsing routine, a lookup, a join, an aggregation, a query shape, the structure holding intermediate state, the retry strategy — list the real options, **score them out of 100**, pick one, and say why. If two competent engineers would plausibly do it differently, it gets its own comparison. Ask it directly each time: **is there a smarter, shorter but a lot smarter way to do this, or is this already the best?** "Already the best" is a real answer when you checked; not asking is not. And "shorter but smarter" means fewer moving parts because the approach is better, never the same work compressed. Keep it proportionate — a trivial step needs one sentence naming what you rejected, not a table.
+
+For every part of the plan, detail the **what**, the **why**, the **how**, and the **when** — what gets built, the rationale and alternatives, the mechanism in enough detail to code from, and where it sits in the execution order.
+
+Then detail the **execution order and its gates** explicitly. If this problem has prerequisite stages — preprocessing, cleaning, normalization, deduplication, schema alignment, index building — they come first in the plan, with the reason the later stage depends on each one, each gate's own definition of perfect, and the exit check that says the gate passed. Do not jump to the interesting stage (training the model, generating the output, serving the query) and leave the stage that actually determines its quality implicit. If the problem genuinely has no ordering constraints, say so explicitly rather than omitting the section.
+
+Order the plan by the **Component Status Ledger** in the understanding doc. Components marked **Settled** are cleared to build now — plan them first and in full detail, and say explicitly that they're ready to go. Components still marked **Researching** get a research plan, not a build plan; do not write build steps for something whose approach isn't chosen yet. For components already **Built**, the plan is about verifying and improving the real thing rather than describing it again.
+
+Also state the plan against the **Definition of Perfect** in that document: which criteria this plan satisfies, which it doesn't yet, and what would close the gap.
+
+Research this like the expert in the domain would — use Valyu and the browser to find what the best companies in the world do about this exact problem, take the persona of that domain expert and criticize the plan through their eyes, and make sure what we're building is the perfect solution *for this context* rather than an impressive solution in the abstract. Say what we must build, what we shouldn't build, and what would be unnecessary here. See `RESEARCH.md`.
+
+---
+
+## Where This Goes
+
+The plan goes into the ticket's existing understanding document: **`<TICKET>-understanding.md`** — the same file `04` created and has been updating.
+
+- Update that file in place, adding or replacing its implementation-plan section. The problem, the chosen approach, and the plan to build it belong in one continuous document.
+- **Do not create a new markdown file.** That is what `NO MD FILES` above means: no new files, no `-plan.md`, no `-v2`, no dated copies. There is one understanding doc per ticket and this writes into it.
+- Do not touch `<TICKET>-scoring.md`. That file belongs to `03` and `06`.
+- The approach should already be chosen and defended in `04`. This step turns a settled approach into ordered, followable steps — it is not the place to reopen the decision. If you find yourself wanting to reopen it, that's a finding for the next iterate round, so say it explicitly.
+
+---
+
+## Required Closing — Handoff To The Next Round
+
+**End with this block**, so the execution-plan iteration starts by executing it instead of rediscovering the same gaps.
+
+```
+## Handoff To The Next Round
+
+### What I think we should do next
+Ordered, specific, with the reason each one matters now.
+
+### What we should run
+| Command / query / spike | What it tells us | What decision it changes |
+
+### What we should measure
+| Metric | Current value (or unknown) | Target / threshold | Why it matters |
+
+### What I don't know
+| Unknown | Does it matter? | How we close it | Who or what closes it |
+```
+
+This is where the "places where we have to run something to get information that decides how we move forward" instruction in the prompt above lands. Every one of those goes in the run table with the decision it unblocks.
+
+Rules: specific and executable, every run item tied to a decision, every metric given a threshold, "does it matter?" answered honestly, anything you could run now gets run now, and anything still outstanding from the previous handoff carries forward with a count of how many rounds it has been open.

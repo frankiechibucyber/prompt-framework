@@ -4,7 +4,32 @@ A structured approach to solving coding challenges, take home assessments, and e
 
 ## How It Works
 
-The framework has six prompts you use in sequence. Each one builds on the previous. You do not write code until the plan is solid.
+The framework has six prompts you use in sequence, plus one for writing the actual code and one for reviewing anything you write for a human to read. Each one builds on the previous. You do not write code for a component until its approach is settled — but once a component *is* settled, you build it, even if the rest of the problem is still under research. Later rounds then iterate on real functionality instead of prose.
+
+Two things stay in view the whole way: the **Definition of Perfect** for this problem (which the iterate steps attack and refine every round) and the **Component Status Ledger** (which tracks what's still being researched, what's settled, what's built, and what's verified).
+
+The framework also learns. `RULES.md` collects rules the project writes for itself whenever a round exposes a mistake or a gap in its own thinking — always phrased as a question to ask, never a prohibition, so the rules make thinking wider rather than narrower.
+
+## The Two Documents Per Ticket
+
+Every ticket produces exactly two markdown files, both named after the ticket:
+
+```
+<TICKET>-understanding.md   # the problem + how we plan to fix it   (written by 04, 05)
+<TICKET>-scoring.md         # append-only critique and score log     (written by 03, 06)
+```
+
+The understanding doc is updated in place so it always holds our current best answer. The scoring doc only ever gets new rounds appended, so the history of critiques and scores stays intact. The critic never edits the plan and the planner never edits the scores — that separation is what keeps the loop honest.
+
+See WORKFLOW.md for the full convention and the conditions for when the loop is done.
+
+## Setup
+
+```bash
+cp .env.example .env   # then add your VALYU_API_KEY
+```
+
+Valyu is used for deep research during the iterate steps. `.env` is gitignored — never put the key into a prompt, a document, or chat output. RESEARCH.md covers the research protocol, the expert-persona review, and the perfect-fit test.
 
 ## The Prompts (In Order)
 
@@ -38,6 +63,22 @@ Use this to criticize the implementation plan. Score it, find holes, improve it.
 
 **You must add context here.** Add any new findings or things you ran to verify.
 
+### 7. Write the Code (08-write-the-code.md)
+
+Use this when you are writing code someone will judge: a coding challenge, a live or paired interview, an online IDE assessment, a take-home. It compares the real alternatives **at every step rather than once**, scores each out of 100, then writes the winner — with comments that narrate the thinking line by line instead of presenting a finished answer.
+
+It also carries the practical rules for that setting: keep the question's names, plain print test cases with no main guard, no regex, minimal loops, descriptive variables over crammed one-liners, let errors surface rather than swallowing them, and say the exact line that changed on every revision.
+
+**You must add context here.** Paste the problem exactly as given.
+
+### 8. README and Docs (07-readme-docs.md)
+
+Use this on anything a human reads: the README, the PR description, the summary you hand in. The other prompts score whether the work is right; this one scores whether the writing about it is honest, human, and understandable. It gives two scores — voice and explainability — finds invented numbers and false precision, catches wording a junior engineer would not follow, and strips emojis and generated-sounding phrasing. It scores and recommends; it does not rewrite.
+
+By default **nothing in any document mentions that AI was involved**. The writing is your reasoning in your words. The only exception is when the task explicitly asks for a disclosure.
+
+**You must add context here.** Paste the full document plus the original brief.
+
 ## The Loop
 
 The typical flow looks like this:
@@ -52,6 +93,8 @@ The typical flow looks like this:
 7. Paste 06-iterate-execution.md + context → score the plan
 8. Repeat 6 and 7 until plan is solid
 9. Now write code
+10. Paste 08-write-the-code.md + the problem → compare per step, get the best code
+11. Paste 07-readme-docs.md + your README or summary → score the writing
 ```
 
 ## Commands
@@ -71,12 +114,21 @@ prompt-framework/
 ├── README.md              # You are here
 ├── CONTEXT.md             # How to add context to prompts
 ├── WORKFLOW.md            # Visual flow of the process
+├── RESEARCH.md            # Research protocol, expert personas, perfect-fit test
+├── RULES.md               # Rules the project wrote from its own mistakes
+├── DOMAIN.md              # Defining perfect when you don't know the domain
+├── .env.example           # Copy to .env and add VALYU_API_KEY
 ├── 01-primer.md           # Start here
 ├── 02-ticket-problem-code.md
 ├── 03-iterate-plan.md
 ├── 04-new-understanding.md
 ├── 05-implement-plan-no-code.md
-└── 06-iterate-execution.md
+├── 06-iterate-execution.md
+├── 07-readme-docs.md      # score the README, PR description, or summary
+├── 08-write-the-code.md   # compare per step, then write the code
+└── two-phase/             # the whole framework as two prompts
+    ├── BUILD.md           # understand, plan, execute
+    └── SCORE.md           # criticize, verify, score
 ```
 
 ## Tips
@@ -90,3 +142,9 @@ If the score is stuck, the model will tell you what is actually blocking progres
 Run verification commands during the iterate steps. Actually check things instead of guessing.
 
 Do not over engineer. The framework repeatedly reminds you to stay practical.
+
+Compare at every step, not once. One comparison at the architecture level leaves every individual step as whatever came out first.
+
+Never let a document say AI was involved. That default holds unless the task explicitly asks for a disclosure.
+
+If you would rather run this as two steps than six, `two-phase/` holds the same framework consolidated into `BUILD.md` and `SCORE.md`, which alternate.
