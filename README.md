@@ -131,6 +131,14 @@ prompt-framework/
     └── SCORE.md           # criticize, verify, score
 ```
 
+## How The Files Divide The Work
+
+- **Step prompts (01–08)** are short and in the user's own voice. That's why the originals worked: one job each, said plainly.
+- **`WORKFLOW.md`** holds the mechanics (handoff, ledger, definition of perfect, scope profile) and **The Checks** (C1–C15). The steps pick checks from that menu instead of repeating them.
+- **`RESEARCH.md`** holds the thinking rules: this round's job, act-don't-ask, build when certain, walk the workflow, the fifteen-line problem definition and stop rule, recurring mistakes, and the chat status.
+- **`two-phase/`** is self-contained, for chats that can't read this repo.
+- **`~/.cursor/hooks.json`** enforces the rules most often broken, in any workspace that uses the framework: rules at session start, and diagnose-before-retry after a failed tool call.
+
 ## Tips
 
 Do not skip steps. The whole point is to think before you code.

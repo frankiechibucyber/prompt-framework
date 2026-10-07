@@ -8,6 +8,84 @@ The Tala lessons in `03-iterate-plan.md` are the origin of this idea: a real fai
 
 ---
 
+## Index — Read This, Then Only The Rules That Fire
+
+This file is long. Don't re-read it all every round. Scan these headlines, open the full text of the rules whose trigger matches this round, and say which fired.
+
+- **R073** — Before adding a mode/profile switch, ask which validators, registrations and required config the OTHER modes inherit — and walk one startup in each mode on paper
+- **R072** — Before researching any organisation's strategy, exhaust the org's OWN primary sources first; enumerate their self-claimed wins before touching external sources
+- **R071** — Before trusting a capacity model, ask what constrains the INPUT; a model with no supply constraint will always recommend building bigger
+- **R070** — Before scoring any unattended/self-service concept, write the sentence "At [location], [user] has just [what happened] and the machine is more natural than [staff / shop / app / delivery / carrying it]" — and ask whether a skeptic accepts it
+- **R069** — An idea born *inside the answer* gets no novelty label until it has been through the same gate as the ideas that came in with the question; if it wasn't searched, say "ungated"
+- **R068** — When a deliverable enumerates its required artifacts, verify each named one is produced — not just the primary
+- **R067** — Exercise every variant a component claims to support before calling it Verified; a recorder must fail loud, not drop
+- **R066** — When comparing mechanisms, quantify cost and latency per unit of work, not just capability
+- **R065** — Design the brief's stated focal point first, to code-from depth
+- **R064** — Before trusting a rule's measured precision, ask whether the measurement put the rule in the decision it actually makes in the product: the same inputs, the same upstream question, the same thing it overrides
+- **R063** — Before trusting a presence check ("is this value in the text?"), ask what it would pass on that it shouldn't — a substring of a longer token, a joined string, a different case — and test one such input
+- **R062** — Before a deliverable leaves the process, grep it for every identifier scheme the process invented and ask: can the reader resolve this reference with only what they were given?
+- **R061** — Before claiming "runs on the reviewer's laptop", ask what every toolchain pin *accepts*, not what it *names* — and run once against a root that has only a different version
+- **R060** — When a traceability row says "covered in <file> §N", grep that section for the *specific item* (the command, the number, the branch) before marking it Covered — the section existing is not the item existing
+- **R059** — Before trusting any stateful guard ("log once", "latch", "debounce", "first time only") in a DI-hosted component, ask who constructs it and how many times — and assert the count in the integration run
+- **R058** — Before calling a gate row a defect, open the served output and ask which kind of miss it is: a wrong commitment, an honest question with the right answer in it, or a read-back
+- **R057** — Before deriving numbers or invariants from a dependency's contract, ask which dependency the source material actually names — and when two clues disagree, isolate the design from the answer instead of picking one silently
+- **R056** — Before declaring a protective wrapper (timeout, cancellation, retry bound, circuit breaker) "done" for a dependency, enumerate every call site to that dependency and mark each one covered or deliberately uncovered
+- **R055** — Before crediting an option with a behavioural property in a comparison table, point to the mechanism step that produces it and write the input that would make it fail
+- **R054** — When an authenticated call fails with "missing or invalid", ask whether the credential was non-empty *in the process that made the call* before characterising the credential or the service
+- **R053** — After adding content to a fixed-layout slide, page, or label, rasterise it and confirm it didn't overflow or clip
+- **R052** — Before claiming a spoken artifact meets a time target, measure it (word-count ÷ speaking-rate), don't estimate
+- **R051** — Before choosing which product/topic to lead a sales or interview pitch with, ask which options the presenter can defend under expert questioning, and lead where credibility and market-pull overlap
+- **R050** — When a number (or any fact) becomes load-bearing for a decision, record its retrievable source URL beside the claim the moment you label it "Verified"
+- **R049** — Before anchoring an economic or financing argument on one number, ask whether you have BOTH the macro (sector/system-level) and micro (unit/household-level) figure, and whether each is the most current authoritative one
+- **R048** — Before ranking a live public campaign as a new priority, ask who already owns the fight this quarter
+- **R047** — Before treating a job-description process list as the priorities, ask which three create a 5-year arc the leftovers can hang from
+- **R046** — Before listing a policy process as a year-1 target, ask whether the text is already locked
+- **R045** — Before listing a configuration as a candidate to test, ask what the running system's value for it is right now, read from its source or process environment, not from a document
+- **R044** — Before calling a gate, filter, or verdict "fixed", ask which input classes the fix was exercised on, and run one input from every class the system serves that the fix did not touch
+- **R043** — Before drawing a conclusion from a load test, ask whether the load shape is the one production actually has, and whether anything else of yours is running on the box
+- **R042** — Before shipping a change to one stage of a pipeline, ask what that stage emits when its downstream stage is absent or failing, and run that case
+- **R041** — Before waiting on, matching, or killing a process by name, ask whether your own command line contains that name
+- **R040** — In a saturated FORMAT, novelty lives in the VERB, not the payload; enumerate the verbs before brainstorming more contents
+- **R039** — In a saturated category, "never been done" ≈ "has a hard structural barrier"; to find genuine object-novelty, hunt the barrier, not the object
+- **R038** — In a mature commodity industry, defensibility is never the concept; test each idea against the only three moats that exist there — (1) exclusive host/site contract, (2) route/logistics/cold-chain density, (3) regulatory license + operational excellence
+- **R037** — Gate the whole field with the disconfirming search BEFORE scoring/ranking; never crown a tournament winner and then kill-test it
+- **R036** — In a mature, low-barrier industry, the "clever meta-move" (novel payer, free-to-user, new business model) is presumptively occupied too; stop trying to out-*concept* it and compete on evidenced *execution/moat* — and reframe the deliverable so "innovation" means insight+rigor, not a world-first object
+- **R035** — A concept that perfectly fits the "what makes it succeed" profile is presumptively SATURATED; treat high fit as a competition signal, not only an opportunity signal
+- **R034** — Before claiming whitespace in a location, enumerate the LIVING incumbents there and what the host already gives free; pin novelty to the specific point, never the shape
+- **R033** — Novelty is a gate that runs FIRST and re-runs on every concept change, answered by a *disconfirming* search
+- **R032** — When a past failure looks "obviously fixable now," classify *why they didn't fix it* — couldn't / wouldn't / can't — because only "can't" is the trap
+- **R031** — When copying a competitor's demand-driving feature, separate the demand mechanism from the balance-sheet mechanism underneath it
+- **R030** — When a paywall/login blocks a referenced artifact, exhaust programmatic access before reporting "can't see it"
+- **R029** — When prior attempts failed, separate the model they *ran* from the model being *proposed* before inheriting the verdict
+- **R028** — When you hold a working credential for a system, query the system before characterising it
+- **R027** — When promoting a spike's mechanism into the deliverable, list the machine-specific constants that must become parameters
+- **R026** — Derive every wait/timeout/retry/limit from the worst *legitimate* case, and make it a config knob
+- **R025** — When a spike needs a long-lived process, start-exercise-teardown it inside one tool call, and confirm "up" before asserting "down"
+- **R024** — When the best external source is production-scale, separate its *model* from its *machinery* before deciding adopt-or-reject
+- **R023** — When multiple implementations of one calculation disagree, diff them against the system of record with executable code before adjudicating
+- **R022** — Before calling a backgrounded command hung, check the environment's cold-start latency
+- **R021** — When the deliverable is an artifact, apply the "runs on the reviewer's laptop" check to the artifact, not its generator
+- **R020** — Ask a datum's classification and whether it may leave the perimeter, before it reaches a model, store, or third party
+- **R019** — Ask for the authoritative source behind an extracted task
+- **R018** — Ask what a capability claim actually promises to an audience that can judge it
+- **R017** — Before claiming a percentage about content, run the count
+- **R016** — Ask what confirmed the cause, before planning around it
+- **R015** — Ask whether someone outside this system already answered this about this record
+- **R014** — Ask what physical order the sampler walked
+- **R013** — Ask whether this step is the best version of itself, or just the first one that worked
+- **R012** — Ask how long it will take, and what would make it faster, before starting it
+- **R011** — Ask what removing the constraint actually buys, before calling it a defect
+- **R010** — Ask what the number is a count OF
+- **R009** — Ask what enforces the coupling you just claimed
+- **R008** — Size limits against the worst case, not the typical case
+- **R007** — Read both ends of every contract
+- **R006** — Ask whether this dimension applies before evaluating it
+- **R005** — Ask whether the measure of success is itself correct
+- **R004** — Ask who consumes this and when
+- **R003** — Ask whether a command could settle this
+- **R002** — Ask what changes next quarter
+- **R001** — Ask how the system already does this
+
 ## R064 — Before trusting a rule's measured precision, ask whether the measurement put the rule in the decision it actually makes in the product: the same inputs, the same upstream question, the same thing it overrides
 **The question:** When this rule fires in the product, what decides that it gets to fire (whose question, whose pick is it replacing, what text does it read), and did the measurement reproduce exactly that — or did it construct the situation from the answer?
 **Born from:** BIGPRIZE round 6 (2026-09-24). The stated-pair rule carried "right 30,300 of 30,593 (99.0%), tested out of time". That population was pairs built from the TRUE code over summary pages. In the product the rule overrides the classifier's own pick on the classifier's own question. Replayed that way over 1,094 clearances it was right 5 of 26 commits and broke 17 answers the classifier had right; the 2026 holdout had shown 0 of 3. The number was real and answered a different question.
@@ -637,7 +715,7 @@ Then mention it in the round output so it's visible, not just filed.
 **Not this:** "Always adopt the model from big-company sources" or "always reject over-scale solutions." Sometimes the model is also over-scale (a schema built for multi-tenant federation on a single-tenant job), and sometimes the machinery *is* the transferable part. The rule adds the *split-then-judge-each-half* question, not a blanket verdict.
 **Retire when:** never.
 
-### R023 — Design the brief's stated focal point first, to code-from depth
+### R065 — Design the brief's stated focal point first, to code-from depth
 **The question:** When a brief, ticket, or RFP states its own evaluation weighting or names a focal point ("design the schema deliberately; it's a focal point of the evaluation"), ask: have I specified *that* item to code-from depth before elaborating lower-weighted ones? Rank the plan's depth against the grader's stated weighting, not against what's easiest or most familiar to write.
 **Born from:** interface.ai CUA take-home, round 1 (2026-08-16). The brief said outright that the artifact schema is *the* focal point and listed System Design first in its weighting. The round-0 understanding described the schema at a high level and moved on, while spending real wordcount on git flow, hiring-manager message scripts, and dockerize-or-not — all lower-weighted. The single highest-graded deliverable was the least-specified thing in the plan.
 **Why this makes thinking better:** graders publish their weighting precisely so you'll spend effort where they'll look; a plan whose depth profile inverts the grader's weighting profile loses points it never had to. It's a sharper, externally-anchored version of "effort proportional to stakes" — the stakes are *stated*, so there's no excuse for guessing them.
@@ -645,7 +723,7 @@ Then mention it in the round output so it's visible, not just filed.
 **Not this:** "Always build the schema first" or "always follow the rubric literally." Sometimes the rubric is wrong (see R005) or a lower-weighted item is a hard dependency of the top one and must come first. The rule adds the *depth-vs-stated-weighting* check; it doesn't hardcode an order or outsource judgement to the rubric.
 **Retire when:** never.
 
-### R024 — When comparing mechanisms, quantify cost and latency per unit of work, not just capability
+### R066 — When comparing mechanisms, quantify cost and latency per unit of work, not just capability
 **The question:** For each candidate mechanism, ask: what does it cost and how long does it take *per step and per run*, and how does that scale with invocation count? When two mechanisms are both *capable*, the deciding factor is usually the economic curve — cost/latency per unit of work over the expected volume — not a feature checklist. Put a real number (or a labelled estimate from a verified unit price) against each option before choosing.
 **Born from:** interface.ai CUA take-home, round 2 (2026-08-16). R1 researched the *capabilities* of perception mechanisms (a11y tree vs screenshot+coords) and picked a11y-first correctly — but on qualitative grounds. The user had to ask twice ("let me know the costs… check all the benchmarks") before the economic case got quantified. Once it was, the argument became decisive: discovery costs <$1 once per capability, replay costs $0 model tokens, while a screenshot-stability-loop pays linear model cost + 1.5–3s/step latency on every production run forever. The right decision was already made; it just wasn't *defensible* until the numbers existed.
 **Why this makes thinking better:** it converts "X is cleaner/better" into "X costs N and scales as f(volume)," which is the form a FinOps reviewer, a skeptical buyer, or a scale-conscious architect can actually check — and it frequently flips or confirms a choice that capability comparison alone leaves ambiguous. It also catches the opposite error: paying for a premium mechanism where volume is tiny and cost is irrelevant.
@@ -653,7 +731,7 @@ Then mention it in the round output so it's visible, not just filed.
 **Not this:** "Always pick the cheapest option." Sometimes the expensive mechanism is the only one that works (vision on canvas/desktop surfaces with no DOM), or latency doesn't matter for a one-off. The rule adds the *cost/latency-per-unit* question so it sits alongside capability — it doesn't cap capability or mandate the cheap path.
 **Retire when:** never.
 
-### R025 — Exercise every variant a component claims to support before calling it Verified; a recorder must fail loud, not drop
+### R067 — Exercise every variant a component claims to support before calling it Verified; a recorder must fail loud, not drop
 **The question:** When a component enumerates a set it claims to handle (op types, file formats, error classes, tenants, surfaces), have I run *each member of that set* end-to-end before marking it Verified — or only the common one or two? And separately: where code performs an action and then records or persists that success, does it **fail loudly** if the recording step fails, rather than swallowing it in a broad `except` and emitting an incomplete result?
 **Born from:** interface.ai CUA take-home, round 4 (2026-08-16). The artifact `Step.op` was declared `fill|click|navigate|select` in the understanding doc and marked "Verified," but the spike's pydantic model only allowed `fill|click`, and all prior spikes exercised only those two. The first multi-field flow made the LLM emit a `select`; `act()` executed it (the page advanced, so per-step success read 6/6 and the task "succeeded"), but building the `Step` raised a validation error that a broad `try/except` swallowed — so the emitted artifact was silently **missing the select step** and would have failed on replay with "All fields required." A green discovery run produced a broken capability. Two misses in one: a Verified-claim resting on the happy op-subset, and a recorder that lost a real action silently.
 **Why this makes thinking better:** it separates "the common path works" from "every path it advertises works," which is the exact gap that ships a capability that dies on its first uncommon input. And it forces the fail-loud question at the point where silent data loss is most expensive — a recorder/serializer that drops on error looks successful and is discovered only downstream. A cheap structural guard (assert every acted-and-ok step produces a recorded step; better, self-replay the emitted artifact once before declaring success) catches the whole class at record time.
@@ -661,7 +739,7 @@ Then mention it in the round output so it's visible, not just filed.
 **Not this:** "Always exhaustively test every enum value." That over-tests trivial enums where the variants are structurally identical, and wastes effort. The rule adds two questions — *does the Verified claim rest only on the common path?* and *can a recorded success be silently lost?* — not a mandate to combinatorially test everything.
 **Retire when:** never.
 
-### R028 — When a deliverable enumerates its required artifacts, verify each named one is produced — not just the primary
+### R068 — When a deliverable enumerates its required artifacts, verify each named one is produced — not just the primary
 **The question:** When the brief/ticket lists the outputs it expects ("a README, a report, and logs from both a discovery run *and a replay run*", "an artifact plus evidence of X and Y"), have I checked that **every** named artifact actually exists in the deliverable — or only the headline one? List the required artifacts as a checklist and tick each against the real output directory, `ls` in hand.
 **Born from:** interface.ai CUA take-home, round 7 (2026-08-16). §6 asked for "logs from both a discovery run **and a replay run**." The system produced discovery artifacts, transcripts, run-summaries and screenshots — and `/evidence/` looked full — so the requirement read as satisfied. An `ls evidence/` + `rg 'def write' evidence/writer.py` this round showed the writer only had `write_discovery`; replay printed to stdout and persisted **nothing**. A literal reviewer would look for the replay log and not find it. The gap hid behind a directory that was visibly non-empty.
 **Why this makes thinking better:** a partially-populated output directory reads as "done" precisely because it isn't empty — the eye confirms presence, not completeness. Turning the requirement's own noun list into a checklist and running `ls` against it converts "evidence exists" into "each named piece of evidence exists," which is the difference between covering a requirement and appearing to. It's the output-side twin of reading both ends of a contract.
@@ -779,7 +857,7 @@ Then mention it in the round output so it's visible, not just filed.
 **Not this:** ~~"Verbs are all that matter."~~ Payload + location + payer still decide whether a given verb has a *business*; the rule adds the verb axis first to escape the exhausted-payload trap, not to ignore the rest of the model.
 **Retire when:** never.
 
-### R041 — An idea born *inside the answer* gets no novelty label until it has been through the same gate as the ideas that came in with the question; if it wasn't searched, say "ungated"
+### R069 — An idea born *inside the answer* gets no novelty label until it has been through the same gate as the ideas that came in with the question; if it wasn't searched, say "ungated"
 **The question:** Did this candidate arrive in the user's prompt (and get gated in the batch), or did I *generate it mid-reply* as a constructive pivot — and if the latter, did I actually run a disconfirming search on it before calling it "un-done," or did I let the momentum of the answer carry an unsearched claim? The gate must cover the *mechanic* generically ("charity vending," "donate via vending machine"), not just the payload I happened to be holding ("socks").
 **Born from:** vending take-home R40 (2026-09-02). After correctly gating socks, brandless apparel and jewelry, I pivoted mid-answer to a "buy a pair, a pair drops to the shelter" machine and labelled it "the only genuinely un-done idea in this thread." It had not been searched. The LDS *Light the World Giving Machines* have run that exact mechanic since 2017 — 61+ locations, $16M raised in 2024, ~$50M cumulative. One generic query ("donate charity vending machine") would have found it. The three gated ideas were judged correctly; the one ungated idea was the one that was wrong.
 **Why this makes thinking better:** the failure mode is structural, not careless. Ideas I generate while answering feel *more* mine and arrive with a built-in story, so they get a free pass the user's ideas don't. Requiring the same gate — or an explicit "ungated" tag — keeps the novelty vocabulary honest and stops the most persuasive-sounding line in the reply from being the least verified.
@@ -787,7 +865,7 @@ Then mention it in the round output so it's visible, not just filed.
 **Not this:** ~~"Never pivot constructively mid-answer."~~ Pivots are where the good ideas come from; the rule only forbids *labelling* them before gating them. "Ungated — worth searching" is a perfectly good label.
 **Retire when:** never.
 
-### R042 — Before scoring any unattended/self-service concept, write the sentence "At [location], [user] has just [what happened] and the machine is more natural than [staff / shop / app / delivery / carrying it]" — and ask whether a skeptic accepts it
+### R070 — Before scoring any unattended/self-service concept, write the sentence "At [location], [user] has just [what happened] and the machine is more natural than [staff / shop / app / delivery / carrying it]" — and ask whether a skeptic accepts it
 **The question:** Who is physically standing in front of this thing, what happened to them in the last ten minutes, and why is walking up to a machine the *obvious* next move rather than asking a person, using their phone, or having planned ahead? If the sentence cannot be written without hedging, the concept can be technically sound, economically sound, and still dead.
 **Born from:** vending take-home R43 (2026-09-03). A parallel exploration produced "PlumbMatch" — AI shower-cartridge identification vending — that scored well on prior art, why-now, SKU compression and payer, and was killed by one sentence from the user: "nobody is going to a vending machine for plumbing." Our own G0–G8 gate had no step that would have caught it; it tests existence, substitutes, incumbents and economics, and assumes behaviour follows.
 **Why this makes thinking better:** it forces the concept to be told from the user's side, at the moment of use, which surfaces the substitute the analyst forgot (the staffed baggage office, the free sensory bag, the plumber you were going to call anyway) and separates "a need exists" from "a need exists *here, now, unattended*." It is also the fastest kill test available — it needs no search.
@@ -795,7 +873,7 @@ Then mention it in the round output so it's visible, not just filed.
 **Not this:** ~~"Only propose consumer ideas in airports, gyms and stadiums."~~ Location lists are a heuristic, not a rule; industrial and institutional users have moments of natural use too (a shift worker at a tool crib). The rule asks for the sentence, not for a venue type.
 **Retire when:** never.
 
-### R043 — Before trusting a capacity model, ask what constrains the INPUT; a model with no supply constraint will always recommend building bigger
+### R071 — Before trusting a capacity model, ask what constrains the INPUT; a model with no supply constraint will always recommend building bigger
 **The question:** If I increase capacity in this model, what stops the extra capacity from filling? If the answer is "nothing," the model is wrong — and its recommendation to scale up is an artifact of the omission, not a finding.
 **Born from:** vending take-home R49 (2026-09-03). The LOOP compartment-day model, handed bad economics, recommended 60 compartments and returned a 2.9-month payback. It had no term for seller arrival rate, so adding compartments added revenue for free. Rebuilt with arrivals as the driver and compartments as a cap, the same economics recommended **20** compartments and showed the 60-compartment node idling at 16% occupancy. The omission didn't just distort the magnitude — it inverted the physical design decision, in the direction of spending more capital.
 **Why this makes thinking better:** it separates "capacity-bound" from "supply-bound," which are opposite problems with opposite fixes (build more vs. build leaner and raise value per unit). It also catches the failure mode where a model is tuned until it produces an acceptable answer, because the lever being pulled is the one the model forgot to charge for. Asking it costs one sentence and is answerable before any numbers are run.
@@ -803,7 +881,7 @@ Then mention it in the round output so it's visible, not just filed.
 **Not this:** ~~"Always model demand before capacity."~~ That's a prohibition, and it misfires on genuinely capacity-bound problems — a warehouse with a queue out the door, a service with a waitlist, an oversubscribed pipeline — where capacity really is the binding constraint and modelling demand first is wasted work. The *question* is right in both cases; the ordering rule is only right in one.
 **Retire when:** never.
 
-### R044 — Before researching any organisation's strategy, exhaust the org's OWN primary sources first; enumerate their self-claimed wins before touching external sources
+### R072 — Before researching any organisation's strategy, exhaust the org's OWN primary sources first; enumerate their self-claimed wins before touching external sources
 **The question:** Have I read this org's own website news/press, its coalition's own site, its social feeds and its published reports — and listed the wins and positions *they claim for themselves* — before I go to external policy sources? If not, I am about to describe an organisation from the outside while its own front page contradicts or out-details me.
 **Born from:** Brooke/A4AH advocacy brief (2026-09-07). Two rounds running, the memo missed facts sitting on the subjects' own sites: the **Fleming Fund closure** (a live liability the memo was *citing as a positive*), and — worse — **A4AH's two self-claimed wins on its own homepage**: it "congratulates the UN on the 2024 AMR Political Declaration" and "celebrates successfully influencing" the WHO Pandemic Agreement (first-ever One Health in a legally binding treaty). The answer is *about A4AH's strategy*, and A4AH's own press releases were one search from `actionforanimalhealth.org`. We had researched the external policy landscape thoroughly and the subject's own voice barely at all.
 **Why this makes thinking better:** an org's own primary sources are the cheapest, highest-signal evidence for "builds on previous successes," current positioning, live liabilities, and the exact wording it uses for its wins — and they are the one source guaranteed to be *about the subject*. Going external first means you reconstruct from secondary accounts what the subject already states plainly, and you miss the wins you were specifically asked to build on. It also catches stale positives (a "funder" that just closed) before they become a credibility hole in front of a panel that works there.
@@ -811,7 +889,7 @@ Then mention it in the round output so it's visible, not just filed.
 **Not this:** ~~"Trust the org's own claims as fact."~~ Self-claimed wins are a *starting inventory*, not verified truth — still cross-check load-bearing ones externally (the 2024 declaration text, the treaty adoption). The rule is about *reading them first*, not believing them uncritically.
 **Retire when:** never.
 
-### R058 — Before adding a mode/profile switch, ask which validators, registrations and required config the OTHER modes inherit — and walk one startup in each mode on paper
+### R073 — Before adding a mode/profile switch, ask which validators, registrations and required config the OTHER modes inherit — and walk one startup in each mode on paper
 **The question:** For every value the switch can take: what gets registered, what gets validated at startup, and which config keys become *required*? Does a mode that has no use for a dependency still fail fast on that dependency's config? Walk `process start → options bound → ValidateOnStart → first hosted service` once per mode before calling the design done.
 **Born from:** payment-processor-liveness E1 (2026-09-21). The plan added `Worker__Receiver=Simulated` (Comparison 14) and `EventGridOptions` fail-fast validation (Comparison 3) in the same round, each scored and defended on its own. Composed, every simulated case in `verify.sh` — and local dev — would have died at startup on "Endpoint must be an absolute https URI", forcing dummy Event Grid values into the test harness and quietly defeating the validator. Found only by reading the writer (`verify.sh` env) and the reader (`ValidateOnStart`) together in step 06.
 **Why this makes thinking better:** mode switches multiply the startup paths, and per-component comparisons never see the product. One paper walk per mode is cheaper than any test and catches the "required in a mode that doesn't use it" class before it becomes a dummy-value workaround that hides real misconfiguration.

@@ -30,7 +30,8 @@ These two files are the deliberate exception to the "no unnecessary markdown fil
 
 The goal is not a high score. The goal is the **best verified, researched, smartest plan** to solve this problem. Keep looping until all of these are true:
 
-- Score is 90 or above, and the score is backed by evidence rather than confidence.
+- Every line of `RESEARCH.md` (**The Problem Is Defined When**) has a specific, sourced answer, and two rounds in a row found no new gap. That's the stop rule. The score follows from it, not the other way round.
+- The score is backed by evidence rather than confidence.
 - Every meaningful decision has its alternatives laid out, scored, and a defended winner.
 - Every "we will build X" is proven buildable by something we actually ran.
 - Every unknown is either closed, or justified as genuinely unclosable from here.
@@ -235,13 +236,13 @@ Then produce this step's own output, informed by what you just learned.
 
 ## Phase 1: Setup
 
-Paste 01-primer.md into a fresh chat. Wait for the model to confirm it is ready.
+Paste 01-primer.md into a fresh chat. The model reads `RESEARCH.md`, `WORKFLOW.md`, and `RULES.md` and goes straight on when the problem arrives. There's no "are you ready" step.
 
 ## Phase 2: Understand the Problem
 
 Paste 02-ticket-problem-code.md along with your ticket or problem statement.
 
-The model will give you its understanding of the problem, what it thinks you should do, what questions you might need to ask, and what you can start without waiting for answers.
+The model will give you its understanding of the problem, what it thinks you should do, the decisions it made for you, and what it already ran or built. Only a question about the goal itself comes back to you, and only in this round.
 
 ## Phase 3: Iterate Until Understanding is Solid
 
@@ -251,7 +252,7 @@ Now you loop between two prompts until the score is high:
 2. Get a score and critique
 3. Paste 04-new-understanding.md
 4. Get the refined understanding
-5. Repeat steps 1 through 4 until the score is 90 or above
+5. Repeat steps 1 through 4 until the stop rule holds (**When The Loop Is Done**)
 
 This loop forces the model to keep questioning its own assumptions and finding gaps.
 
@@ -277,7 +278,7 @@ Now loop on the plan:
 2. Get a score and critique
 3. Make a note of what needs to change
 4. Paste 05-implement-plan-no-code.md again to get an updated plan
-5. Repeat until the score is 90 or above
+5. Repeat until the stop rule holds and every requirement traces to a verified step
 
 ## Phase 6: Write the Code
 
@@ -369,3 +370,123 @@ At any point, you can give one of three commands:
 **implement** tells the model to apply the suggestions from the last iterate
 
 **continue** tells the model the solution is good enough and to deliver the final version
+
+With no command, the model picks the next sensible one, says which, and keeps going.
+
+---
+
+# The Checks — One Place For Every Step
+
+The step prompts (03–06) are short on purpose. They hold the instruction in the user's voice. **The checks live here, once.** A step names the checks this round's gap needs and runs only those. These are a menu, not a walk-through (`RESEARCH.md`, **This Round's Job**).
+
+## C1. The Scoring Rule
+
+Score the **understanding and the plan**, not how much is built. "Not built yet" is fine. "No idea whether it can be built" is not.
+
+| Situation | Deduct? |
+|---|---|
+| The thing isn't built yet | No |
+| The plan says *what* but not *how* | Yes |
+| "Build X" with no evidence X is possible here | Yes (C5) |
+| Depends on info we could get and didn't | Yes — go get it |
+| Depends on info that genuinely needs another person, flagged with the ask and a workaround | No |
+| A piece certain to be built wasn't built, and building it would have sharpened the understanding | Yes |
+| Asked the user something it could have decided, created, or looked up | Yes |
+| The workflow was never walked | Yes |
+| The panel was the standing roster, not chosen for this class | Yes |
+| A definition line (`RESEARCH.md`) is blank, vague, or unsourced | Yes |
+| An assumption verifiable this round was left as an assumption | Yes |
+| A status or count wasn't checked live this turn | Yes |
+| **An explicit user instruction was overridden or forgotten** | **Yes — the biggest deduction** |
+
+Score each dimension **from the expert who would sign it off**. A blended number hides who is unhappy.
+
+## C2. The Gap To 100
+
+A score without a route to 100 is just a grade.
+
+| Dimension | Score | Scored by | Gap to 100 | Exactly how we close it | This round? |
+|---|---|---|---|---|---|
+
+- The closing cell must be executable: `SELECT count(*), count(distinct k)` to confirm the key is unique, not "improve the data model".
+- Label each gap: **plan gap** (finish the work) or **research gap** (learn something first).
+- If you can close it this round, close it this round. Anything marked "No" goes into the handoff.
+
+## C3. Restate The Objective
+
+Write the outcome, what done looks like when you observe it, what we're not solving, and the constraints. Then: **has it drifted since last round, and was the drift earned?** Only do this in full when something changed. Otherwise one line saying "unchanged" is enough.
+
+## C4. Run It — Verification And Spikes
+
+"No code" means no *solution* code yet. It never means no execution. Run the tests, check the schema and shape, introspect the library rather than trusting your memory of it, check connections and versions, and read the real logs. A ten-line spike beats a page of prose. Report what it proved **and what it didn't**: one record isn't fifty million.
+
+**Falsifiable trail** for every non-obvious conclusion: Claim → Evidence → Reasoning → *This would be wrong if* → Confidence.
+
+**Confidence labels on every claim:** Verified (show the output) · Known (verify it if the decision rests on it) · Inferred (state the evidence separately) · Speculation (label it, and never let a decision rest on it) · Unknown (say how to close it). Never invent sources, paths, flags, or versions. "I don't know, here's how we'd find out" beats a confident wrong answer.
+
+## C5. The Buildability Guarantee
+
+For every "we will build X": what proves something like it works here, the riskiest assumption, the smallest run that proves it (run it), and a verdict (*buildable now* / *once we learn Y* / *needs a spike*).
+
+**Banned phrasing**, because each one means "I haven't checked": "figure it out during implementation", "should be straightforward", "simply/just/trivially", "standard practice so it'll work here".
+
+## C6. Systems Thinking And The Anti-Shallow Test
+
+Check the shape, the contracts (data contracts survive refactors), who consumes each output, whether the data model fits the data, whether a scattered list should be a registry or config file, idempotency, configurability, evolution, lineage, and one vocabulary throughout.
+
+**Anti-shallow test**, for everything proposed, your own suggestions most of all:
+1. Does *this* project need it?
+2. Who uses it, and when?
+3. What specifically breaks without it?
+
+If it fails all three, cut it and say so.
+
+## C7. Execution Order And Gates
+
+What must happen before what (cleaning before modelling, dedup before counting)? Does each gate have its own bar and an exit check? Is each dependency reasoned or assumed? Is anything ordered that doesn't need to be? Where you can run things, inspect a gate's real output on a sample.
+
+## C8. Attack The Definition Of Perfect
+
+Challenge, add, remove (cutting a bloating criterion makes it *more* correct), and sharpen whatever can't be measured. Every criterion needs a source; if the domain is unfamiliar, read `DOMAIN.md` and derive the bar from written standards and rejection reasons. **Test the bar on known-good and known-bad examples.** If it can't tell them apart, it's wrong. Report two numbers: confidence in the definition, and score against it. Tier the parts (must be perfect / solid / adequate / out of scope) and spend effort to match.
+
+## C9. Iterate On What's Built
+
+Critique Built components by running them. Check each Settled promotion against the gate (above), especially "nothing it depends on is still Researching" and "both ends of every contract read together". Anything Researching for three rounds needs an explanation. Push components forward every round, and name it when a new decision breaks something built.
+
+## C10. Research, Landed
+
+Run the protocol in `RESEARCH.md`. Put every finding in one of five places: **adopt as-is**, **adopt and extend**, **take the clue**, **deliberately reject** (and why), or **nothing exists** (list the empty searches). Best practice is the floor, not the ceiling.
+
+## C11. The Perfect-Fit Test
+
+MUST (remove it and the objective fails) · SHOULD (one sentence ties it to the objective) · COULD but shouldn't (name the context that would justify it) · embarrassing to include (cut it). Then ask the opposite question: what makes this *obviously* right? If nothing does, it's adequate, not good.
+
+## C12. Tala — Configurable From Day One, Quality Before Operations
+
+From a take-home that was lost because the solution was a one-off hack instead of a config change.
+
+1. **Configurability first.** What's hardcoded that the next obvious request will change, such as the table list, thresholds, rules, model choice, or destinations? If configurable costs under about 20% extra, or the extension is likely, make it configurable. Hack it only when it's expensive, the extension is unlikely, and deleting it later is cheap.
+2. **Architecture fit.** Route through the system's existing data flow, not around it. "I verified the pipeline exists, then wrote a direct path anyway" is the trap.
+3. **Quality before operations.** Don't spend a round on monitoring, SLOs, runbooks or Kubernetes probes until the understanding, the architecture, and the quality bar are all green, and then only as deep as this problem needs. **Ops-drift:** if over about 25% of the round is operations while 1–2 are open, you've drifted. Score this as its own line. A problem with no production operations (a talk, a document, a one-off script) marks it N/A.
+
+Call a trap out by name: *"Tala trap: hardcoding the six table names; the next request is 'add four more'. Config costs about an hour."*
+
+## C13. Smart Assessment — No "Why Didn't You Just…" Moments
+
+Fires on **Go deep**, or on the step carrying the plan's weight. It applies to every class, not just code. For a talk or document it asks: is there a stronger structure, a demo that would replace three slides, or a framing the audience already uses? Look for the easier, smarter way to do what we're actually doing, without lowering quality: the module that already has the property, the library that already solves it, deterministic logic instead of an LLM, an LLM instead of ML, infrastructure instead of application code, a config flag instead of a rewrite. Compare at **every step**, not only at the architecture level. If nobody asked the question for a step, deduct. "Already the best, and here's what I checked" closes it.
+
+For each recommendation give: observation, improvement, why it's better, tradeoffs, confidence, priority, and build vs buy. If no better approach exists, say so.
+
+## C14. Execution-Phase Checks (06)
+
+- **Ready to build?** Is it simple and smart, does it work everywhere it has to, what did others who solved this choose, is there a standard, have both ends of every contract been read, is every limit sized from the worst legitimate case, and what makes it fail only *sometimes*? Answer "ready" or "not ready: here's the blocker".
+- **Completeness audit**, per Built component: requirements covered, criteria met, exit check run, a **stub grep** (TODO, `pass`, placeholders), unhappy paths handled, runs clean from scratch, dependencies complete. Then "complete" or "not complete: here's what remains". Never "essentially done".
+- **Requirement traceability:** quote every requirement, including implicit ones. Record where it's handled, how it's verified, and whether it's Covered, Partial or Missing. Then invert it: what in the plan maps to no requirement?
+- **The reviewer's laptop:** fresh clone runs, pinned versions, no absolute paths, an `.env.example`, sample data, platform assumptions stated, one command to run and one to test.
+- **Logs:** read the real ones. Could a 3am failure be diagnosed from the logs alone? Use run IDs, and log the inputs at decision points.
+- **Contradictions:** does one step assume what another ruled out? Was a prior decision reversed silently?
+- **Code craft** (secondary): structure that reflects the domain, one vocabulary, comments that explain *why*, and code whose shape matches the plan.
+
+## C15. Write Rules From What This Round Exposed
+
+When a real mistake is found, write a **Miss Analysis** in `RULES.md`: what it was, what it cost, why the process didn't catch it, and the question to ask next time. A good rule adds a question; a bad rule removes an option. **Any question a human had to ask twice belongs in the prompt.**

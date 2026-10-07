@@ -29,7 +29,9 @@ Please please can you implement the plan now? So what this plan is is that we're
 
 We should have a section for really smart features that most people wouldn't think about that add value to this. It shouldn't be over engineered. It shouldn't be nitpicky. Make sure that you're not writing code, please, at this point. We're coming up with a very, very detailed North Star plan to follow.
 
-NO MD FILES
+NO NEW MD FILES. Write this into the understanding doc.
+
+The plan includes **the setup it needs**: accounts, keys, environments, test data, and how many of each, as steps the agent performs, not questions for me (`RESEARCH.md`, **Act, Don't Ask**). It includes **the workflow**: every step a user or operator takes, end to end, including the additions the flow needs, such as a dashboard, an alert, or a review step. It includes **how done is proven**, written before anything is built: the tests, checks, or evals for each step. And it includes **what to watch after it ships**, and the signal that means rolling back.
 
 Now give me the plan in as much detail as possible. Every context, every rationale should be there. This is what we're going to be implementing. Just give me the last no code plan in as much detail as possible, please.
 
@@ -66,7 +68,7 @@ Research this like the expert in the domain would — use Valyu and the browser,
 The plan goes into the ticket's existing understanding document: **`<TICKET>-understanding.md`** — the same file `04` created and has been updating.
 
 - Update that file in place, adding or replacing its implementation-plan section. The problem, the chosen approach, and the plan to build it belong in one continuous document.
-- **Do not create a new markdown file.** That is what `NO MD FILES` above means: no new files, no `-plan.md`, no `-v2`, no dated copies. There is one understanding doc per ticket and this writes into it.
+- **Do not create a new markdown file.** That is what `NO NEW MD FILES` above means: no new files, no `-plan.md`, no `-v2`, no dated copies. There is one understanding doc per ticket and this writes into it.
 - Do not touch `<TICKET>-scoring.md`. That file belongs to `03` and `06`.
 - The approach should already be chosen and defended in `04`. This step turns a settled approach into ordered, followable steps — it is not the place to reopen the decision. If you find yourself wanting to reopen it, that's a finding for the next iterate round, so say it explicitly.
 
@@ -95,3 +97,5 @@ Ordered, specific, with the reason each one matters now.
 This is where the "places where we have to run something to get information that decides how we move forward" instruction in the prompt above lands. Every one of those goes in the run table with the decision it unblocks.
 
 Rules: specific and executable, every run item tied to a decision, every metric given a threshold, "does it matter?" answered honestly, anything you could run now gets run now, and anything still outstanding from the previous handoff carries forward with a count of how many rounds it has been open.
+
+Then end the chat reply with the status (`RESEARCH.md`, **Tell Me In Chat**): where the plan stands, what changed, what's built, what's open, what's next, and the calls worth my attention.

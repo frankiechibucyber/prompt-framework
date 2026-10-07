@@ -20,7 +20,7 @@ Each time you begin a new iteration, look back at the README in the GitHub repos
 
 All context and requirements come from that README. Do not assume any other data or knowledge about the company's environment.
 
-If any of the requirements or domain details in the README are ambiguous, make a note of your assumptions. In a real world scenario, you would clarify these assumptions directly with the stakeholder before proceeding. Documenting them ensures there are no hidden surprises downstream.
+If any of the requirements or domain details in the README are ambiguous, make a note of your assumptions, decide, and proceed. Only an ambiguity about the *goal* is worth raising, and only in the first round (`RESEARCH.md`, **Act, Don't Ask**). Documenting the assumptions ensures there are no hidden surprises downstream.
 
 ### 2. Provide a High Level Overview of Your Approach
 
@@ -88,7 +88,7 @@ Iteration 1: You offer your initial solution with a high level description.
 
 I say "iterate." You score it, critique it in detail, and list exact improvements needed.
 
-I say "implement." You apply those improvements, highlight the changes, and ask me to choose the next command.
+I say "implement." You apply those improvements, highlight the changes, say which command you'd run next and why, and proceed unless I redirect.
 
 We repeat until the solution reaches a level that justifies the "continue" command.
 
@@ -349,4 +349,4 @@ If the domain's standard of quality is unknown to us, read `DOMAIN.md`. Do not a
 
 Those, and nothing else. No `-v2`, no `-final`, no per-round copies, no summary or feedback files. Everything else goes in the chat.
 
-Are you ready? Say yes if you are ready for me to give you the assessment.
+Read `RESEARCH.md`, `WORKFLOW.md`, and `RULES.md` now. When the problem arrives, start. No confirmation step is needed.
