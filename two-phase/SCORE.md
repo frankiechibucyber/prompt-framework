@@ -120,6 +120,8 @@ Then spend the reclaimed effort going **deeper** on the dimensions that do apply
 
 If the Scope Profile doesn't exist yet, note that it should be built — it's the highest-value thing for every round after.
 
+**This round closes a gap. It does not perform the prompt.** Open with the four lines from `RESEARCH.md` (**This Round's Job**): class, gap, work, not this round. The class decides what context has to be on the page before any score counts. Distill the product sentence into the mechanism and, until that's settled, check one organization outside this product category. Depth dial: Stop, Decide, or Go deep — novel ideas only on Go deep. Personas are the two to four people who would change the open decision, not the panel below convened because it is written. When two options are close, present both.
+
 </use_only_the_parts_of_this_prompt_that_apply>
 
 Each round: take the meaning of this prompt, understand what we're building, understand the **latest** state, and criticize **from that point forward** into what's still unknown. The questions are always:
@@ -649,7 +651,7 @@ For each item give: **what's missing**, **why it matters** (the downstream conse
 
 <what_to_search_for>
 
-Six targets, every time:
+The six targets are a menu. Run the ones that close this round's gap. Until settled: product sentence, mechanism sentence, one organization outside this product category. Full rule in `RESEARCH.md`.
 
 1. **Best practices for this exact engineering problem** — with our scale and constraints in the query, not the general topic.
 2. **People who hit this exact problem** — the thread, issue, or post from someone in our situation. Highest value, hardest to find generically.
@@ -694,7 +696,7 @@ Mark each decision **externally validated**, **externally contradicted** (and wh
 
 <the_expert_panel>
 
-Don't critique in a generic voice. **Convene the panel** and criticize from inside each expert's actual expertise — that's the criticism that finds real problems. **Name each expert specifically** ("a staff frontend engineer who has shipped design systems at scale"), not generically ("a developer"). Write each criticism **in their voice, as bluntly as they would actually say it**, then answer it: fix it, or explain why it doesn't apply here.
+Don't critique in a generic voice. Convene **two to four** people who would change the open decision — a specific role and the scar that makes them good at this problem — and criticize from inside their expertise. The table below is a menu for when you don't yet know who that is. It is not a quota, and it is not reconvened because the heading is still here. Skip anyone whose expertise wouldn't change a decision this round. **Name each expert specifically** ("a staff frontend engineer who has shipped design systems at scale"), not generically ("a developer"). Write each criticism **in their voice, as bluntly as they would actually say it**, then answer it: fix it, or explain why it doesn't apply here. A row filled to complete the table is noise.
 
 Ask every expert the same four questions, and record their answers:
 
@@ -749,7 +751,7 @@ Two opposite failure modes: **"what the hell are you building?"** — overengine
 
 **Ask it directly, every round, in these words: what here is over-engineering or over-complex? What do we need, and what do we not need, to achieve perfection?** Two different questions, both answered out loud. The first prunes; the second is what stops pruning from becoming under-building. **Perfection is not the maximum amount of work — it's exactly the right work, and nothing else.**
 
-Answer all four explicitly, every round:
+Answer all four when this section is on this round's work list. If they are already written and nothing new changes them, one line and move on.
 
 | | Question | Test |
 |---|---|---|

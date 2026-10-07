@@ -10,6 +10,28 @@ This prompt forces deep understanding before any code is written.
 
 TICKETPROBLEMCODE
 
+Before the rest of this prompt, classify the problem. The paragraphs below were written for a large-company engineering ticket. They apply when that is actually the class. They do not apply to a product problem, a piece of writing, an interview, or a research question — forcing that frame onto those is how the context comes out thin and wrong.
+
+Follow `RESEARCH.md` (**Name The Class**, **Distill**, **This Round's Job**):
+
+- Say the class: engineering, product, research, writing/interview/advocacy, or mixed (and which part is which).
+- Write two sentences: the product sentence (what a person would say they want) and the mechanism sentence (the engineering or decision problem with the product stripped off).
+- Say what "enough context" is for this class, and whether we have it. If we don't, getting it is the work — constraints, assumptions, biases, options, and the choice for an engineering problem; the person, the job, and what would make them switch for a product problem.
+- Pick a depth: Stop, Decide, or Go deep. If two options are close, present both and which is edging out. Don't pick silently.
+- Pick the expert panel out loud for this class — kept, dropped, why.
+- Walk the workflow: who uses this, first time, normal day, failure. List what it needs that wasn't asked.
+
+The paragraphs below talk about meetings and messages to managers. **Treat those as a last resort.** This is the only round where a question about the *goal* is worth asking. Everything else — inputs, constraints, setup, accounts, how many — you decide, find, or create, and report (`RESEARCH.md`, **Act, Don't Ask**). Suggest a meeting only for something nothing you can do would answer, and still proceed on a stated assumption. End with the chat status (**Tell Me In Chat**).
+
+For classes other than engineering, translate the transcript below before following it:
+
+| Transcript says | Product | ML / data | Writing / interview | Research |
+|---|---|---|---|---|
+| Principal engineer | Senior PM plus the user | ML lead plus whoever consumes the output | The reader or interviewer | The domain expert reviewer |
+| Repo, files, conventions | Product, analytics, competitors | Data, labels, baseline model | The brief, the audience, examples that worked | Prior work, datasets |
+| Over-engineering | Features nobody's workflow needs | Model complexity the baseline doesn't justify | Words that don't move the reader | Scope beyond the question |
+| PR / Git flow | Spec, rollout, metric | Eval plan, offline then online | Draft, cut, read aloud | Method, result, limits |
+
 Then this is the one to understand the problem:
 
 I want you to go into the problem statement and I want you to basically tell me what we you think you understand we should do, what we shouldn't do. What the things what over engineering is, what nitpicky is, what a principal engineer should do, what are really smart things and we could do, but before we even go into that let's just understand the problem statement what are the things that where the places where we can go beyond where the definition of what they are saying allows us to go beyond where the places where we should follow that strictly because it's a very hard rule to follow and going over that will actually be bad and make it worse. Look into that and then give me context on that.

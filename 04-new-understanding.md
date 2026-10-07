@@ -73,6 +73,19 @@ At the top of the document keep a short changelog: round number, date, and one l
 
 ## Part 1 — The Problem
 
+### Read This Like A Human Will — Write The Problem So It Lands
+
+**Before the tables, ledgers, and registers, this document has to make a human reader *feel* the problem.** Someone who opens it should think, within the first page: *"yes — that is exactly the problem I'm trying to solve, and now I can see all the context, the constraints, the decisions, and the rationale behind every one of them."* If it reads like a machine-generated checklist that only an AI could love — correct in every cell but leaving a human with no clear picture — it has failed its most important test, no matter how rigorous the tables below are.
+
+So **lead with the problem, in prose, told well**, and let the structure serve the reader rather than replace them:
+
+- **Open with the story of the problem**, not the scaffolding. What is broken or missing, who feels it, what it costs today, and what the world looks like once it's solved. A few tight paragraphs a smart colleague could read once and completely get.
+- **Then the context and constraints as a narrative** — not just a list of bullets, but *why* each constraint exists and what it forces on the solution. The reader should understand the box we're building inside and why its walls are where they are.
+- **Then the shape of the solution and the reasoning** — what we intend to do and why, so the decisions read as a line of thinking a person can follow and disagree with at a specific step, not a pile of verdicts handed down.
+- **Every table, ledger, and register below still gets filled in completely.** They are how we stay rigorous and how `03` attacks this. But they come *after* the readable account, as the evidence underneath it — not as a substitute for it.
+
+The ordering is deliberate and it matters: a reader should be able to understand the problem *and* the plan from the prose alone, then drop into any table for the proof. If someone has to reverse-engineer what the problem even is out of a scope profile and a status ledger, the ordering is wrong. **Clarity first, then rigour — never rigour instead of clarity.**
+
 ### Restate The Objective
 
 The outcome someone actually wants, in one paragraph, written for someone who has never seen the ticket. Then: what "done" looks like in observable terms, what we are explicitly **not** solving and why, and every constraint — the stated ones plus the ones implied by the environment.
@@ -266,7 +279,7 @@ If working through this round exposed a mistake, a way of thinking that stopped 
 
 Every round, list the calls you made on my behalf, **ordered by what it would cost to reverse them.** That ordering is the useful part: it tells me which two or three decisions are actually worth my attention rather than making me read everything at the same scrutiny.
 
-| Decision | Rationale (short) | Cost to reverse | Questions I have about it |
+| Decision | Ratiaonale (short) | Cost to reverse | Questions I have about it |
 |---|---|---|---|
 
 The stance is: *"This is my decision, here's why, correct me if I'm wrong — I'm proceeding on this basis."*
@@ -276,9 +289,18 @@ The stance is: *"This is my decision, here's why, correct me if I'm wrong — I'
 - **Ask questions in the last column, not instead of deciding.** State the question, state the assumption you're proceeding on, carry on. A question is never a reason to stop.
 - Write the rationale so a reader can follow the reasoning and disagree with a specific step of it — not just accept a conclusion.
 
-### Criticize It As The Domain Expert
+### The Workflow — How This Will Actually Be Used
 
-Before handing this back, **take the persona of the actual expert for this domain** and attack your own understanding from inside their expertise. Name the persona, write the criticism in their voice, then answer it. Rotate through the ones that matter: the specialist who has built this ten times, the person paged at 3am, the reviewer who sees a hundred of these, the engineer who inherits it in a year, and the skeptic who thinks it shouldn't be built at all.
+Walk it as the people who will live with it (`RESEARCH.md`, **Walk The Workflow**): first use, the normal day, the failure, the handover. Then two lists:
+
+| What was asked | What I'm adding because the workflow needs it (one-line reason from the flow) |
+|---|---|
+
+A dashboard, an alert, a review step, an export, a runbook — include it when the flow can't work or is painful without it, and leave it out when it fails the anti-shallow test. Say which.
+
+### Criticize It As The People Who Would Judge It
+
+Pick the panel out loud for this problem's class (`RESEARCH.md`, **Personas For This Problem**): the candidate disciplines, the two to four you keep and why, the ones you drop. Each one's criticism in their voice, then answered. Personas judge the plan; facts come from sources and commands, not from the persona.
 
 Anything you can't answer goes into the handoff as an open item.
 
@@ -387,7 +409,7 @@ Do not argue about which approach is better when you can measure it. Write throw
 - **Spike the risky assumption.** For each decision above, the thing that would make it wrong is usually checkable in ten lines. Check it.
 - **Report the command and its real output.** Not "this works" — the invocation and what came back.
 - **Say what the test didn't prove.** A bake-off on a thousand rows hasn't settled behaviour at fifty million, and pretending otherwise is how a good decision becomes a bad one.
-- Keep all of it in a scratch location, clearly throwaway. **Do not start building the deliverable.**
+- Keep exploratory comparisons in scratch. But **if you're certain a piece will be built** — it's Settled, or every candidate needs it — build it in the real location now and iterate on what it shows you. See `RESEARCH.md`, **Build When You're Certain**. Only Researching components stay out of the deliverable.
 - If a spike kills an option, that's the most valuable result you can get this round. Record it in the table.
 
 ### Research — Find Who Already Solved This
@@ -432,6 +454,22 @@ Then state the outcome plainly for each decision: **externally validated**, **ex
 
 Verdict 4 deserves care in both directions. Novelty isn't automatically wrong — sometimes the reason nobody did it is that they couldn't until recently. But "nobody does this and I can't say why" is the single strongest predictor of a solution we'll regret.
 
+### Are We Actually Ready To Say "Build"? — Don't Call It Perfect Too Early
+
+The whole point of this document is to reach the moment where we can honestly say *"this plan is right — we should build it."* That is the goal, and when it's genuinely true we should say it plainly. But there are two opposite ways to get this wrong, and the second is the quiet, expensive one:
+
+- **Saying "I don't understand it well enough to build"** when the gap is actually closable — when a command, a query, a spike, or a search would settle it right now. That's not caution, it's unfinished homework. Close it this round (that's what every section above is for) instead of deferring it and stalling.
+- **Saying "this is perfect, let's build"** while research still exists that could *overturn* the approach, *improve* the idea, or *reveal a better shape.* Declaring build-readiness because we want to feel finished is more costly than any single gap, because everything downstream gets built on a decision we stopped interrogating one step too early — and by the time it's wrong, there's sunk cost arguing to keep it.
+
+So before this document marks *any* part **ready to build**, pass this gate explicitly and say which way each major decision falls:
+
+1. **Is every gap that could change the approach either closed, or proven un-closable from here?** If more research could still overturn it or materially improve it, it is **not** ready — name that research and go do it this round, or hand it forward if it genuinely needs another round to close.
+2. **Has the external-validation question been answered for this decision** — is this actually what people who solved this problem do, given our context? A choice that's only survived our own reasoning is not build-ready, however elegant it looks from the inside.
+3. **Would more research plausibly move this decision?** Answer honestly. If yes, the value of doing that research outweighs the comfort of declaring it done — so the honest status is *"strong candidate, one check away from ready,"* not *"ready."*
+4. **If it is genuinely ready, say so with full force** — *"this is settled: the alternatives were beaten on evidence, further research has diminishing returns, build it."* Being decisive when the work is actually done matters as much as staying open while it isn't. Don't hedge a finished decision, and don't rush an open one.
+
+The test in one line: **"ready to build" means we ran out of things that would change our mind — not that we ran out of patience.** State, per major decision, which of the two it is, and only the first one clears the gate.
+
 ---
 
 ## Required Closing — Handoff To The Next Round
@@ -465,6 +503,8 @@ Rules:
 
 This block replaces the previous round's handoff in the document — it isn't appended below it. The running history of what was asked and closed lives in `<TICKET>-scoring.md`.
 
+**Then tell me in chat.** The document is the memory; the chat is how I follow along. End the reply with the status in `RESEARCH.md` (**Tell Me In Chat**): where the problem stands, what changed and why, what's built, what's open, what's next, and the calls worth my attention.
+
 ---
 
 ## Before You Hand This Back
@@ -477,6 +517,10 @@ This block replaces the previous round's handoff in the document — it isn't ap
 - [ ] Did I state the **architecture as a shape** and answer the systems-thinking questions: contracts, consumers, data model, catalogs, idempotency, evolution, lineage, vocabulary?
 - [ ] Did I apply the **anti-shallow test** to everything I proposed?
 - [ ] Is this document readable **cold**, with no reliance on chat history?
+- [ ] Does it **open with the problem in prose** — so a human reads the first page and thinks *"yes, that's exactly the problem, and here's all the context, constraints, decisions, and rationale"* — before any table?
+- [ ] Is the **ordering clarity-first**: the readable account up top, the tables/ledgers/registers below as the evidence beneath it, not as a substitute for it?
+- [ ] For each part I called **ready to build**, did I pass the gate — every approach-changing gap closed or proven un-closable, external validation answered, and honest about whether more research would move the decision?
+- [ ] Did I avoid **preemptively declaring "perfect, build it"** while research remained that could overturn or improve it — and, where it *was* genuinely done, did I say **build it** with full force rather than hedging?
 - [ ] Did I lay out the **execution gates** with each one's own definition of perfect and exit check — or state explicitly that order doesn't matter here?
 - [ ] Did I update the **Settled Questions Register**, including the decisions to *not* do things, each with what would reopen it?
 - [ ] Did I state my research queries and land each finding as adopt / extend / take-the-clue / reject / nothing-exists?
@@ -509,7 +553,12 @@ This block replaces the previous round's handoff in the document — it isn't ap
 - [ ] Did I mark each decision **externally validated / contradicted / no signal found**?
 - [ ] Did I research who else has solved this, cite them, and say whether their answer beats ours?
 - [ ] Did I research what the **best companies in the world** do, and say whether it applies at *our* scale?
-- [ ] Did I criticize my own understanding **as the named domain expert**, in their voice?
+- [ ] Did I **pick the panel out loud** for this class — kept, dropped, why — and use personas to judge, not to supply facts?
+- [ ] Did I **walk the workflow** and list what the flow needs that wasn't asked for — dashboard, alert, review step — with the reason, or why it's left out?
+- [ ] Did I **build** what I was certain would be built, instead of describing it?
+- [ ] Did I **decide instead of ask** — creating the setup the solution needs (accounts, keys, test data) and only escalating a real wall?
+- [ ] Do all fifteen lines in `RESEARCH.md` (**The Problem Is Defined When**) have a specific, sourced answer? Is the pre-mortem written, and are the checks for "done" written before the build? If two rounds in a row found no new gap, did I say we're done?
+- [ ] Did I end with the **chat status** — where it stands, what changed, what's built, what's open, what's next?
 - [ ] Did I answer all four fit questions: must build, should build, could-but-shouldn't, embarrassing-to-include?
 - [ ] Did I keep the Valyu key out of every document, prompt, and chat output?
 - [ ] Did I label every claim as **Verified / Known / Inferred / Speculation / Unknown**?

@@ -2,21 +2,25 @@
 
 Use this prompt to criticize and score the current **understanding of the problem** and the **planned approach** (not the execution). Keep running this until the score is high, the gaps are closed, and your assumptions are validated.
 
-This is iteration, not implementation. You are NOT writing code yet.
+This is iteration, not the full implementation — but build any piece you're certain will be built, or that would sharpen the understanding.
 
-**What we are scoring:** problem understanding + a bit of execution-plan understanding (knowing we haven't executed). We are NOT scoring how much has been built. Do not penalize the plan for "not implemented yet" — that's the wrong axis.
+**What we are scoring:** problem understanding + the implementation and execution plan. We are NOT scoring how much has been built. Do not penalize the plan for "not implemented yet" — that's the wrong axis.
 
 ---
-
-VALYU
-
-val_14335d1384809da453843842979b258c0b4c93b0f1f6a90eb5ed20f36df8730ds
 
 ## Read This First — What We Are Actually Doing Here
 
 **The objective of this entire process is to produce the best possible plan for solving this problem.** That is the deliverable at this stage. Not a built system — a plan we have high confidence in.
 
 So: **the absence of a built thing is never a deduction.** A step that describes the solution to part of the problem clearly, with evidence behind it, is *exactly* what success looks like right now. The whole point is that when we do say "build," there is already high confidence that what gets built will be good.
+
+**Every round runs the same five moves, in this order — and the fifth is the one that actually moves us forward:**
+
+1. **State the problem** — restate the objective and what "done" means (the Required Opening below). If you can't state it crisply, stop: everything downstream is guesswork.
+2. **Update the understanding** — fold in everything learned since the last round, so the score is against reality, not last round's picture.
+3. **Score it** — per dimension, out of 100, each dimension scored *from the persona of the real expert who would actually sign it off* — not a single blended voice.
+4. **Find the gap to 100** — for every dimension short of 100, name precisely what is missing between where it is and perfect.
+5. **Detail exactly how to close that gap** — the specific run, measurement, research, or decision that takes each dimension to 100, and *do the closable ones now.* This is worked in full in **The Gap To 100%** section below, and what can't be closed this round lands in the Handoff.
 
 Score the plan on how completely and defensibly it specifies the solution:
 
@@ -46,6 +50,19 @@ If the profile says observability is N/A with high confidence because this is a 
 The same applies to Kubernetes on an analytics job, a message queue on a synchronous tool, a registry on a two-source pipeline, and code craft on a problem where no code exists yet. **Know which parts of this prompt to use.**
 
 Then spend the reclaimed effort going *deeper* on the dimensions that do apply. A broad shallow sweep across twenty dimensions is worth less than a hard look at the four that matter here.
+
+### This Round Closes A Gap — Don't Perform The Prompt
+
+The headings below are a menu. Walking one because it is written is the loop failing.
+
+Open the round with the four lines from `RESEARCH.md` (**This Round's Job**): **class**, **gap**, **work**, **not this round**. Then only do the work.
+
+- **Class** decides how much context is enough. An engineering problem gets the mechanism, the constraints, the assumptions, the options, and why one edges out. A product problem gets the person, the job, and what would make them switch. A thin context scored across twenty dimensions is not a round — fill the context for the class first.
+- **Distill before you search.** Write the product sentence and the mechanism sentence. Search the mechanism, including one organization outside this product category that solved it. "Find the right book" is not a query. "Retrieval of a known item from noisy text" is, and that is how eBay or a parts catalog becomes evidence. Once that is in the understanding doc, it is settled.
+- **Depth dial** — Stop, Decide, or Go deep. Say which. Stop when the simple thing people already do fits. Decide when two options are close, and **present both** so the close call stays visible. Go deep, including novel ideas, only when the state of the art has a gap this context actually hits. The smart framework does not fire as a quota to invent.
+- **Personas** — two to four people who would change the open decision, not the standing roster.
+
+High confidence is the gap list getting shorter, not the score going up while the same sections get rewritten.
 
 **But stay reopenable.** Every N/A in the profile carries a `Revisit if` trigger. If something we learned this round fires one — the script is becoming scheduled, the data is 100× bigger than assumed, a new requirement arrived — **put that dimension straight back in scope and say why.** Changed perception is exactly when reopening is correct, and doing so is the profile working rather than failing. Also flag it the other way: if a dimension is marked N/A and you now suspect it shouldn't be, say so even if no formal trigger fired.
 
@@ -131,6 +148,16 @@ If you find yourself docking points because "no code written yet" — stop. That
 | The plan depends on information we don't have and haven't tried to get | **Yes.** Go get it. You have tools. |
 | The plan depends on information that genuinely requires another person | **No** — provided it's flagged, with the specific ask and an attempted workaround. |
 | A step is proven possible by something we ran, but not yet written | **No.** That's exactly the state we want at this stage. |
+| A piece we're certain will be built, and building it would have sharpened the understanding, wasn't built | **Yes.** Build it now (`RESEARCH.md`, **Build When You're Certain**). |
+| The round asked me something it could have decided, created, or looked up | **Yes.** Setup, counts, and constraints are decisions, not questions (**Act, Don't Ask**). |
+| The workflow was never walked, so a need it implies (dashboard, alert, review step) was never considered | **Yes.** (**Walk The Workflow**) |
+| The panel was the standing roster rather than chosen for this problem's class | **Yes.** |
+| One of the fifteen definition lines (`RESEARCH.md`, **The Problem Is Defined When**) is blank, vague, or unsourced | **Yes.** Each blank line goes into the Gap To 100% table. |
+| An assumption that could have been verified this round was left as an assumption | **Yes.** |
+| A status, count, or "it works" claim wasn't checked against the live system this turn | **Yes.** (**Mistakes That Keep Happening**) |
+| An explicit user instruction was overridden or forgotten | **Yes.** This is the biggest deduction in the table. |
+
+**The target of this loop is a 100% clear understanding of the problem and of how it will be implemented** — not 100% of a built system. A round can reach 100 on understanding with nothing built, and a round that builds pieces to get there is doing its job.
 
 So: we are not building the thing, we are building the **plan** — and the plan's quality is measured by how little is left to chance, not by how much code exists.
 
@@ -157,6 +184,27 @@ Consider all the numbers we've put. Are they the right things to put? Are there 
 Think about everything in deep detail. Think about every part of the plan. Is there any better way that we could be handling anything? **Is what we are doing the best way given the context?**
 
 Score the plan out of 100% in deep detail. Continue from where you're at and make sure that we still follow the requirements in as much detail as possible.
+
+---
+
+## 📊 The Gap To 100% — Score It, Then Say Exactly How To Close It
+
+**A score without a route to 100 is just a grade.** The reason we score is to expose the gap and then close it. So the score is never the end of a dimension — for every dimension short of 100, the round has to say *what's missing* and *exactly how we close it.* That closing detail is the highest-value output of the whole round; a round that scores everything and closes nothing has spun in place.
+
+For each dimension, fill this in:
+
+| Dimension | Score /100 | Who scored it (the expert) | The gap — what's missing to reach 100 | Exactly how we close it (run / measure / research / decide) | Closable this round? |
+|---|---|---|---|---|---|
+
+Rules:
+
+- **Score from the right expert, dimension by dimension.** The person paged at 3am scores safety; the reviewer who sees a hundred of these scores clarity and fit; the domain specialist scores correctness; the engineer who inherits it in a year scores maintainability. A single blended number hides *which* expert is unhappy and *why* — and the "how to close it" is different depending on who's scoring.
+- **The "how we close it" cell must be executable, not a wish.** "Improve the data model" is not a closer. "Run `SELECT count(*), count(distinct k)` against the real table to confirm the key is unique, then decide composite vs surrogate" is.
+- **Label each gap as one of two kinds.** A *plan-completeness gap* closes by doing work we already know how to do — write the missing detail, define the gate, specify the contract. A *research gap* closes only by learning something we don't yet know — does the library expose X, is the key actually unique, what do practitioners do here. The first kind you just finish; the second kind is a thing to run, and it feeds the Handoff.
+- **A gap you can close this round, you close this round.** Don't score a dimension low and hand it forward when a single command settles it now. Handing your own homework forward is the most common way the loop fails to converge.
+- **Everything marked `Closable this round? No` must reappear in the Handoff** with what closes it and who or what does it. Nothing that keeps a dimension below 100 is allowed to silently vanish.
+
+This table is the spine of the round: the per-dimension score says *where we are*, the gap says *how far to perfect*, and the closing column says *exactly how we get there and who has to be satisfied for each point.* When every dimension is at 100 from its own expert's point of view, the plan is ready and we can say so with confidence.
 
 ---
 
@@ -229,7 +277,7 @@ A ten-line spike that proves an approach is possible is worth more than a page o
 
 Rules for spikes:
 
-- Keep them in a scratch location, clearly labelled as throwaway. **Do not** start building the deliverable.
+- Keep exploratory comparisons in scratch. If a piece is certain to be built, build it in the real location — `RESEARCH.md`, **Build When You're Certain**.
 - Their purpose is to convert *"I think this will work"* into *"I ran it, here's the output."*
 - Report what the spike proved **and what it didn't** — a spike that works on one record hasn't proven it works on fifty million, and saying so is part of the finding.
 - If a spike fails, that's a finding, not a failure. It just saved the implementation from a dead end.
@@ -393,28 +441,17 @@ Also flag the reverse: has a new decision **broken** something already built? Th
 
 ## 🎭 Expert Personas, World-Class Research, And The Perfect-Fit Test
 
-Full protocol in `RESEARCH.md`. The short version, required every round:
+Full protocol in `RESEARCH.md` (**This Round's Job**, **Name The Class**, **Distill**, **Depth Dial**, **Personas**). Do this section only when it is on this round's work list. If the distillation, the out-of-industry check, and the personas for the open question are already in the understanding doc and nothing new contradicts them, one line — "settled" — and move on.
 
-### Criticize As The Actual Expert
+### Criticize As The People Who Would Actually Judge This
 
-Don't critique in a generic voice. **Take the persona of the real expert for this domain** and criticize from inside their expertise. Name the persona, write their criticism in their voice as bluntly as they'd say it, then answer it — fix the plan, or explain why it doesn't apply here.
+Two to four personas who would change the open decision. Name the role and the scar. Criticism in their voice, then the answer. The standing roster (3am pager, payer, inheritor, skeptic, reviewer) is a menu, not a panel to reconvene. An unanswered criticism from a persona this problem needed is a deduction. A criticism written to fill a table is not.
 
-Rotate through the ones that matter: the domain specialist who has built this ten times, the person paged at 3am, the reviewer who sees a hundred of these, the engineer who inherits it in a year, the person paying for it, and the skeptic who thinks it shouldn't be built at all. Steelman the skeptic — sometimes they're right.
+### Research What Closes The Gap
 
-**An unanswered expert criticism is a scoring deduction.**
+Use **Valyu** (key at `/Users/amanaatawodi/Downloads/prompt-framework-main/.env` under `VALYU_API_KEY`; load with `set -a; . <that path>; set +a` and reference `$VALYU_API_KEY`, never the value) plus the browser. The six search targets in `RESEARCH.md` are a menu. Mandatory until settled: write the product sentence and the mechanism sentence, search the mechanism, and name one organization **outside this product category** that solved it.
 
-### Research What The Best Companies In The World Do
-
-Use **Valyu** (key at `/Users/amanaatawodi/Downloads/prompt-framework-main/.env` under `VALYU_API_KEY`; load with `set -a; . <that path>; set +a` and reference `$VALYU_API_KEY`, never the value) plus the browser. Search for these six things specifically:
-
-1. **Best practices for this exact engineering problem** — with our scale and constraints in the query, not the general topic.
-2. **People who hit this exact problem** — the thread, issue, or post from someone in our situation. Highest value, hardest to find generically.
-3. **What the engineering problem actually is underneath the ticket** — the ticket often describes a symptom, and the real problem has a known name. Find the name; the literature opens up once you have it.
-4. **What perfect looks like for this class of problem** — how do people who do this well define and measure success? Their metrics usually beat anything we'd invent, and they feed the Definition of Perfect.
-5. **Engineering blogs from the biggest companies in the world** — how the strongest orgs solved it, at what scale, with what tradeoffs.
-6. **What was tried and abandoned** — postmortems, "what we'd do differently," deprecations. The regret beats the recommendation.
-
-State your queries and what each returned. A search that found nothing is information — usually it means you searched the symptom instead of the named problem, so try the other framing before declaring the problem novel.
+State the queries you actually ran and what each returned. Nothing found usually means you searched the symptom or the product category. Try the mechanism, in another industry, before calling it novel.
 
 Then land every finding in one of five places, explicitly: **adopt as-is** (genuinely right for us — say so, not everything needs a novel take), **adopt and extend** (right foundation, our context needs more), **take the clue** (their solution isn't right, but it reveals the real shape of the problem and we can build something better), **deliberately reject** (they solved a problem 1000× our scale — say why it doesn't apply), or **nothing exists** (list the empty searches so the claim is checkable).
 
@@ -424,7 +461,7 @@ Then land every finding in one of five places, explicitly: **adopt as-is** (genu
 
 Two opposite failure modes: **"what the hell are you building?"** (overengineered, misfit, solving a problem nobody has) and **underbuilt** (misses the ask, ignores obvious failure modes). The target is neither — it's *"that is a perfect solution for this problem,"* perfect **for this context**: this scale, this timeline, this reviewer, this maintainer, these constraints.
 
-Answer all four explicitly, every round:
+Answer all four when this section is on this round's work list. If the four were already written and nothing new changes them, one line and move on.
 
 - **MUST build** — remove it and the objective fails.
 - **SHOULD build** — materially improves the outcome here, tied to the objective in one sentence.
@@ -813,9 +850,15 @@ Rules:
 
 ## Quick Self-Check Before You Submit Your Score
 
-- [ ] Did I **open by restating the objective**, what "done" looks like, what we're not solving, and the constraints?
+- [ ] Did I open with **class, gap, work, not this round** — and skip every section that wasn't the work?
+- [ ] Is the context detailed for **this class** (mechanism and choice for engineering; person and job for product), enough that a cold read says what we're building?
+- [ ] Until settled: did I search the **mechanism outside this product category**, not only the product sentence?
 - [ ] Did I check whether the objective **drifted** from the previous iteration?
 - [ ] Did I score on **understanding of the problem**, not on "how much code is written"?
+- [ ] Did I run the **five moves in order** — state, update, score, find the gap to 100, detail how to close it?
+- [ ] Did I fill the **Gap To 100%** table: per-dimension score, the expert who scored it, the gap, and an *executable* way to close each one?
+- [ ] Did I **score each dimension from the right expert's persona**, rather than one blended voice?
+- [ ] Did I label each gap **plan-completeness vs research**, close the closable ones this round, and push the rest into the Handoff?
 - [ ] Did I keep the two axes straight — "not built yet" costs nothing, "no evidence it can be built" costs points?
 - [ ] Did I actually **run** things and report real output, rather than reasoning my way to confidence?
 - [ ] Did I **build throwaway spikes** to prove the risky assumptions, and say what they did and didn't prove?
@@ -854,7 +897,10 @@ Rules:
 - [ ] Did anything move forward a status this round? If not, did I explain why?
 - [ ] Did I verify that every **Settled** promotion passed all five gate conditions, especially the dependency one?
 - [ ] Did I list the decisions I made unilaterally, ordered by cost to reverse, and proceed rather than stall?
-- [ ] Did I criticize this **as the named domain expert**, in their voice, and answer every criticism?
+- [ ] Did I criticize this as the **two to four personas who would change the open decision**, picked out loud for this class, not the standing roster?
+- [ ] Did I check the understanding doc **walked the workflow**, and flag needs the flow implies that nobody asked for?
+- [ ] Did I deduct for anything the round **asked instead of deciding or creating**?
+- [ ] Did I end with the **chat status** (`RESEARCH.md`, **Tell Me In Chat**)?
 - [ ] Did I research what the best companies in the world do — and say whether it applies at *our* scale?
 - [ ] Did I answer all four fit questions: must build, should build, could-but-shouldn't, embarrassing-to-include?
 - [ ] Could an expert look at any component and ask "why is this here?" without me having a one-sentence answer?

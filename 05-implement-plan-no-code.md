@@ -57,7 +57,7 @@ Order the plan by the **Component Status Ledger** in the understanding doc. Comp
 
 Also state the plan against the **Definition of Perfect** in that document: which criteria this plan satisfies, which it doesn't yet, and what would close the gap.
 
-Research this like the expert in the domain would — use Valyu and the browser to find what the best companies in the world do about this exact problem, take the persona of that domain expert and criticize the plan through their eyes, and make sure what we're building is the perfect solution *for this context* rather than an impressive solution in the abstract. Say what we must build, what we shouldn't build, and what would be unnecessary here. See `RESEARCH.md`.
+Research this like the expert in the domain would — use Valyu and the browser, and follow `RESEARCH.md` (**This Round's Job**): class first, context detailed to that class, the mechanism searched outside this product category until that's settled, two to four personas who would change the open decision, and a depth dial. Stop when more machinery would be over-engineering. Present a close call instead of burying it. Novel ideas only when the state of the art has a gap this context hits. Say what we must build, what we shouldn't build, and what would be unnecessary here.
 
 ---
 

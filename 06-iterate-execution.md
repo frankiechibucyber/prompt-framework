@@ -45,7 +45,18 @@ Same for Kubernetes on an analytics job, a queue on a synchronous tool, a regist
 
 **But stay reopenable.** Every N/A carries a `Revisit if` trigger. If something you learned or measured this round fires one — it's becoming a scheduled job, the data is 100× bigger than assumed, a new requirement landed — put that dimension back in scope and say why. Changed perception is exactly when reopening is right. Flag it too if you suspect an N/A is wrong even without a formal trigger.
 
-Each round: take the meaning of this prompt, understand the **latest** state, and criticize **from there** into what's still unknown. What's wrong, what needs reassessing on new information, what's incomplete, what needs more context, and what's missing that nobody has raised.
+### This Round Closes A Gap — Don't Perform The Prompt
+
+The headings below are a menu. Walking one because it is written is the loop failing.
+
+Open the round with the four lines from `RESEARCH.md` (**This Round's Job**): **class**, **gap**, **work**, **not this round**. Then only do the work.
+
+- If the understanding doc still can't be read cold as "that's what we're building" for this class — mechanism and constraints for engineering, person and job for product — that is the gap. Don't score past it.
+- If the mechanism was never searched outside this product category, that search is the gap. Book search is retrieval; the evidence may be eBay, a catalog, a library, not another book app.
+- **Depth dial** — Stop, Decide, or Go deep. Stop when more design would be over-engineering. Decide when two options are close, and present both. Go deep, including a novel idea, only when the state of the art has a gap this context hits. The smart-assessment block further down fires on Go deep and on the steps that carry the weight, not as a quota to invent.
+- Personas: two to four who would change the open decision. Not the standing roster.
+
+Each round criticizes **from the latest state** into what is still unknown. A paragraph that restates a settled finding is not a round.
 
 ---
 
@@ -82,7 +93,9 @@ With detailed suggestions for improvement, with very, very detailed suggestions 
 
 ### 🚀 Smart Assessment
 
-Now spend all your time looking for easier smarter ways to do things that we are doing if it exists (for example someone was like do you know ftools? And then they were asking about properties of a module that we ended up recreating when the module has that property, I don't want any wtf why don't you just do this smarter much better thing, it's also possible that there is no improvement so review this whole thing please.
+This block fires when the depth dial is **Go deep**, or on a step that carries the weight of the plan. It does not fire as a search for cleverness on a problem whose answer is the simple thing people already do.
+
+Now spend the time looking for an easier, smarter way to do the thing we are actually doing, if one exists (for example someone was like do you know ftools? And then they were asking about properties of a module that we ended up recreating when the module has that property). I don't want any "why didn't you just do the smarter thing." It is also possible there is no improvement — say that, and what you checked.
 
 Still review the question again and make sure to at all improvements are inline with what they're asking from us and the constraints they've laid out.
 
@@ -419,28 +432,17 @@ Where code exists, take this down to the line: the query shape, the structure ho
 
 ## 🎭 Expert Personas, World-Class Research, And The Perfect-Fit Test
 
-Full protocol in `RESEARCH.md`. The short version, required every round:
+Full protocol in `RESEARCH.md`. Do this section only when it is on this round's work list. If it is already settled in the understanding doc, one line and move on.
 
-### Criticize As The Actual Expert
+### Criticize As The People Who Would Actually Judge This
 
-**Take the persona of the real expert for this domain** rather than critiquing in a generic voice. Name the persona, write their criticism in their voice as bluntly as they'd say it, then answer it — fix the plan, or explain why it doesn't apply here.
+Two to four personas who would change the open decision. Name the role and the scar. Criticism in their voice, then the answer. Don't reconvene the standing roster.
 
-Rotate through the ones that matter: the domain specialist who has built this ten times, the person paged at 3am, the reviewer who sees a hundred of these, the engineer who inherits it in a year, the person paying for it, and the skeptic who thinks it shouldn't be built at all. Steelman the skeptic.
+### Research What Closes The Gap
 
-**An unanswered expert criticism is a scoring deduction.**
+Use **Valyu** (key at `/Users/amanaatawodi/Downloads/prompt-framework-main/.env` under `VALYU_API_KEY`; load with `set -a; . <that path>; set +a` and reference `$VALYU_API_KEY`, never the value) plus the browser. The six targets in `RESEARCH.md` are a menu. Until it is settled: product sentence, mechanism sentence, one organization outside this product category that solved the mechanism.
 
-### Research What The Best Companies In The World Do
-
-Use **Valyu** (key at `/Users/amanaatawodi/Downloads/prompt-framework-main/.env` under `VALYU_API_KEY`; load with `set -a; . <that path>; set +a` and reference `$VALYU_API_KEY`, never the value) plus the browser. Search for these six things specifically:
-
-1. **Best practices for this exact engineering problem**, with our scale and constraints in the query.
-2. **People who hit this exact problem** — the thread, issue, or post from someone in our situation.
-3. **What the engineering problem actually is underneath the ticket** — find the real problem's known name; the literature opens up once you have it.
-4. **What perfect looks like for this class of problem** — how the people who do this well define and measure success.
-5. **Engineering blogs from the biggest companies in the world** — how they solved it, at what scale, with what tradeoffs.
-6. **What was tried and abandoned** — postmortems and "what we'd do differently." The regret beats the recommendation.
-
-State your queries and what each returned. Nothing found usually means you searched the symptom rather than the named problem — try the other framing before declaring it novel.
+State the queries you actually ran. Nothing found usually means you searched the symptom or stayed inside the product category.
 
 Land every finding in one of five places: **adopt as-is**, **adopt and extend**, **take the clue** (their answer isn't right, but it reveals the real shape of the problem and we can build better), **deliberately reject** (solves a problem 1000× our scale — say why), or **nothing exists** (list the empty searches).
 
@@ -450,7 +452,7 @@ Land every finding in one of five places: **adopt as-is**, **adopt and extend**,
 
 Two opposite failure modes: **"what the hell are you building?"** (overengineered, misfit) and **underbuilt** (misses the ask, ignores obvious failure modes). The target is *"that is a perfect solution for this problem"* — perfect **for this context**: this scale, this timeline, this reviewer, this maintainer, these constraints.
 
-Answer all four explicitly, every round:
+Answer all four when this section is on this round's work list. If the four were already written and nothing new changes them, one line and move on.
 
 - **MUST build** — remove it and the objective fails.
 - **SHOULD build** — materially improves the outcome here, tied to the objective in one sentence.
@@ -712,6 +714,7 @@ The purpose is: maximum outcome quality, maximum leverage, maximum intelligence,
 
 ## Quick Self-Check Before You Submit Your Score
 
+- [ ] Did I open with **class, gap, work, not this round**, and skip sections that weren't the work?
 - [ ] Did I actually **run** things this round, and report real output — not just reason about them?
 - [ ] Did I read the **actual error logs** rather than theorizing about failures?
 - [ ] Is every non-obvious claim carried by a falsifiable logic trail with a stated "this would be wrong if"?
@@ -764,8 +767,11 @@ The purpose is: maximum outcome quality, maximum leverage, maximum intelligence,
 - [ ] Did I check the **Component Status Ledger** and critique built components on their *real behaviour* rather than their description?
 - [ ] Did anything move forward a status this round? If not, did I explain why?
 - [ ] Did I list the decisions I made unilaterally, ordered by cost to reverse, and proceed rather than stall?
-- [ ] Did I criticize this **as the named domain expert**, in their voice, and answer every criticism?
-- [ ] Did I research what the best companies in the world do — and say whether it applies at *our* scale?
+- [ ] Did I criticize this as the **personas who would change the open decision**, and only research what this round's gap needed?
+- [ ] Does the plan cover the **workflow** end to end, including what it needs that wasn't asked for?
+- [ ] Did the plan **create the setup it needs** (accounts, keys, environments, data) instead of asking?
+- [ ] Did I check every item in `RESEARCH.md`, **Mistakes That Keep Happening**? Every number checked live this turn, project docs read before fixing, every cause diagnosed before fixing, the user's explicit instructions re-read before acting.
+- [ ] Did I end with the **chat status** (`RESEARCH.md`, **Tell Me In Chat**)?
 - [ ] Did I answer all four fit questions: must build, should build, could-but-shouldn't, embarrassing-to-include?
 - [ ] Could an expert look at any step and ask "why is this here?" without me having a one-sentence answer?
 - [ ] Did I open by executing the last round's handoff, and close with a new one?

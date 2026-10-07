@@ -137,6 +137,8 @@ How it's used:
 
 This is the sibling of the Settled Questions Register. The register closes specific *questions*; the scope profile turns off whole *categories* of question that this problem never had.
 
+The same idea applies to the prompt itself. `RESEARCH.md` (**This Round's Job**) is the rule: name the class, name the gap to high confidence, do only the sections that close it. Engineering context and product context are different documents. A round that rewrites a settled section because the heading is still in the prompt did not happen. Novel ideas are for the case where the state of the art has a gap, not for every round.
+
 ## Knowing When Something Is Actually Done
 
 "It runs" is not "it's complete." A component reaches **Verified** only when its completion check passes, and that check is written when the component is planned — not improvised afterwards.

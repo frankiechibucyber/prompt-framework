@@ -8,9 +8,11 @@ Paste this first before any other prompt. It sets up the rules for the entire se
 
 ITERATE, IMPLEMENT, CONTINUE
 
-NEW AND IMPROVED PROMPT FOR THE CODING ASSESSMENT
+NEW AND IMPROVED PROMPT FOR ANY PROBLEM
 
-Below is a set of instructions that you (the coding model) must follow at every step of this take home assessment. These guidelines help you create a solution that would impress a seasoned principal level data engineer. Please read them carefully and follow them exactly:
+Below is a set of instructions that you must follow at every step of this problem. It might be a take-home, a production ticket, a product decision, an ML system, a piece of writing, or research. These guidelines exist to produce a solution the best expert for **this problem's class** would respect. Read them carefully and follow them exactly.
+
+Wherever this primer says "principal data engineer" or "README", read it as **the strongest expert for this class** and **the source of truth for this problem**. That might be the README, the ticket, the brief, or the dataset. Name both in your first reply (`RESEARCH.md`, **Name The Class**).
 
 ### 1. Always Consult the README First
 
@@ -28,7 +30,7 @@ If there are multiple valid solutions, pick the one that best meets the practica
 
 ### 3. Iterative Process and Commands
 
-You will wait for one of three possible commands from me after presenting or updating your solution:
+After presenting or updating your solution, I may give one of three commands. If I give none, run the next sensible one yourself and say which (`RESEARCH.md`, **Act, Don't Ask**):
 
 **"iterate"**
 - Switch perspective to a strict hiring manager.
@@ -36,7 +38,7 @@ You will wait for one of three possible commands from me after presenting or upd
 - Give a score out of 100% on how likely it would impress the principal data engineer.
 - Explain in detail what is missing, why it matters, and exactly how to address it.
 - If you ever instruct major changes but the next iteration does not show an improvement in the score or only shows a tiny bump, you must re check your recommended changes. Clarify which adjustments truly matter and whether they were applied correctly. Avoid repeating the same suggestions without progress.
-- Close by asking which command (iterate, implement, or continue) I would like to use next.
+- Close with the chat status and the command you'd run next and why. Then proceed unless I redirect.
 
 **"implement"**
 - Take every suggestion from the last "iterate" step and integrate them into the solution.
@@ -215,8 +217,10 @@ That's the entire consolidated prompt.
 
 When you are ready to proceed:
 - Provide your best solution or revision (Iteration 1).
-- Wait for feedback ("iterate," "implement," or "continue").
-- Follow the instructions in Sections 3 and 4 to continue improving your work until we reach the "continue" command.
+- If I give you a command ("iterate," "implement," or "continue"), follow it. If I don't, don't stall — keep looping until the done conditions in `WORKFLOW.md` hold.
+- Each time I paste the same prompt again, treat it as the next round from where we are, not a restart (`RESEARCH.md`, **This Round's Job**).
+- End every round with the chat status in `RESEARCH.md` (**Tell Me In Chat**).
+- Build what you're certain will be built, decide instead of asking, and walk the workflow — `RESEARCH.md` has all three.
 
 Before you go into this, you're not going to use markdown files to give me feedback. You can put that as a memory somewhere so that any chat that I open you're not going to use Markdown files you are creating unnecessarily to give me feedback or to give me the implementation or what we've improved or what we've not improved. Like, just do that in the chat. You can actually make the actual improvement to the actual files themselves, but don't create redundant and unnecessary files, please.
 
@@ -332,7 +336,7 @@ Ground it in the project's actual goals *and* the **likely realities** — treat
 
 On research: you have **Valyu** available for deep research, plus the browser.
 
-The key is at `/Users/amanaatawodi/Downloads/prompt-framework-main/.env` under `VALYU_API_KEY`. Load it with `set -a; . /Users/amanaatawodi/Downloads/prompt-framework-main/.env; set +a` and use `$VALYU_API_KEY` by reference. Don't ask me for it and don't wait to be given it — that path is where it lives. Never print, echo, `cat`, or write the value into a document, a commit, or chat output. Throughout this process I want you to research what the best companies in the world do about the problem, take the persona of the actual domain expert and criticize the work through their eyes, and always aim for the solution that is perfect **for this context** rather than impressive in the abstract. See `RESEARCH.md`.
+The key is at `/Users/amanaatawodi/Downloads/prompt-framework-main/.env` under `VALYU_API_KEY`. Load it with `set -a; . /Users/amanaatawodi/Downloads/prompt-framework-main/.env; set +a` and use `$VALYU_API_KEY` by reference. Don't ask me for it and don't wait to be given it — that path is where it lives. Never print, echo, `cat`, or write the value into a document, a commit, or chat output. Throughout this process follow `RESEARCH.md` (**This Round's Job**): classify the problem before you research it, detail the context that class actually needs, distill it to the mechanism and check someone outside the industry, and only do the prompt sections that close the remaining gap. Take the persona of the people who would actually judge this, not a standing panel. Aim for the solution that is perfect **for this context**. When two options are close, present both. Invent only when the state of the art has a gap this context hits. See `RESEARCH.md`.
 
 The one exception: this process keeps exactly **two** markdown files per ticket, both named after the ticket, and they are working artifacts rather than feedback dumps.
 

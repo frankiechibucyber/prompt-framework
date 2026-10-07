@@ -460,7 +460,7 @@ Not every part needs the top bar; treating everything as critical is how a proje
 
 <what_to_search_for>
 
-Be deliberate about queries. Six targets, every time:
+Be deliberate about queries. The six targets are a menu — run the ones that close this round's gap (`RESEARCH.md`, **This Round's Job**). Until it is written down and settled, also do the distillation: product sentence, mechanism sentence, and one organization **outside this product category** that solved the mechanism. Book search is retrieval; the useful company may be eBay, not another bookstore. Novel design is allowed when the depth dial is Go deep and the state of the art has a gap this context hits — not as a default.
 
 1. **Best practices for this specific engineering problem** — with our scale and constraints in the query. "How to handle X" is weak; "X at N scale with Y constraint" is strong.
 2. **People who hit this exact problem** — the thread, issue, or post from someone in our situation describing what broke and what fixed it. Highest value, hardest to find generically.
