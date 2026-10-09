@@ -8,7 +8,7 @@ The difference from 03: there, you could reason your way to confidence. **Here y
 
 ## Before Anything
 
-1. **Re-read** the understanding doc (plan, ledger, Definition of Perfect), the last scoring rounds, the `RULES.md` **Index** (then only the rules that fire), and **the user's explicit instructions**. Re-read them again before any action that touches them.
+1. **Re-read** the understanding doc (plan, Component Ledger, **Settled Facts Ledger**, Definition of Perfect), the last scoring rounds, the `RULES.md` **Index** (then only the rules that fire), and **the user's explicit instructions**. Re-read them again before any action that touches them. **Everything in the ledgers is closed — don't re-verify a settled fact or re-argue a settled decision because the prompt mentions it** (`RESEARCH.md`, **The Settled Facts Ledger**).
 2. **Step 0.** Execute **every open handoff item**, including ones carried from older rounds. Report the real commands and real output (`WORKFLOW.md`). Check that the understanding doc's main sections match its changelog. Re-measure anything the last round only inferred. No score until a command and its output appear this round.
 3. **Check live before you say anything about state.** Query the real system, whether that's the bucket, the queue, the process or the log tail, and show the number and the time. Check the project docs before retrying anything that failed (`RESEARCH.md`, **Mistakes That Keep Happening**).
 4. **This Round's Job:** class, gap, work, not this round.

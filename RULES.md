@@ -21,6 +21,7 @@ This file is long. Don't re-read it all every round. Scan these headlines, open 
 - **R067** — Exercise every variant a component claims to support before calling it Verified; a recorder must fail loud, not drop
 - **R066** — When comparing mechanisms, quantify cost and latency per unit of work, not just capability
 - **R065** — Design the brief's stated focal point first, to code-from depth
+- **R079** — Before running any check the prompt names (verify a key, test a connection, confirm a version), ask whether it's already in the Settled Facts Ledger and whether a trigger has fired since — the instruction being present again is not a trigger; re-running settled work is a failed round
 - **R074** — When the loop plateaus (a round only improved the current approach), ask whether you climbed to the domain-free formal object and searched the unrelated fields that own it — a domain search returns the domain's players, the object search returns the frame-jump
 - **R075** — Before concluding an approach is good, ask how the biggest/best instances of this were actually found, by name, and whether your approach is how they'd have been found
 - **R076** — Before spending effort evenly, ask the EV of each choice (hit-rate × ceiling ÷ cost) — including which model to run — and abandon the near-solved and the too-expensive
@@ -98,6 +99,14 @@ This file is long. Don't re-read it all every round. Scan these headlines, open 
 **Fires when:** any detector/gate/oracle/scan validated only on negatives; any "clean sweep" over a target list; any list of addresses pulled from a registry, directory, or one-row-per-program table and then treated as the fund-holding / behaviour-bearing contracts.
 **Not this:** ~~"Always hand-pick every target."~~ Auto-deriving targets is right; the rule adds the identity check (is this the value-holder?) and the positive control, it does not ban automation.
 **Retire when:** never.
+
+## R079 — A re-pasted instruction is not a command to redo; check the Settled Facts Ledger first
+
+**Fires when** the prompt names a check you may have already done — verify the API key, test a connection, confirm a version or a data shape.
+
+A step is driven by whether its *work* is done, not by whether its *instruction* is present. Before re-running, look in the Settled Facts Ledger: if it's recorded and no trigger has fired, write "settled round N, unchanged" and move on. A trigger is a specific event (an error implicating the fact, a new session where it could have rotated, an explicit change) — never "the instruction is here again". Re-verifying a settled fact with no trigger is the exact dumb repetition this loop exists to prevent.
+
+**Not this:** "always verify before trusting." That reintroduces the repetition. Verify once, record it, trust until a trigger.
 
 ## R074 — When the loop plateaus, abstract to the domain-free object and search the fields that own it
 

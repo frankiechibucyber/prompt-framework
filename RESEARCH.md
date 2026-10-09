@@ -72,6 +72,26 @@ Use it for the things a plain web search does badly: finding the specific engine
 
 The same prompt comes back every round. That is the loop. It is not an instruction to perform every heading again.
 
+**A step is driven by whether its WORK is done, not by whether its INSTRUCTION is present.** The prompt text being in front of you again is not a command to redo it. Re-pasting "verify the API key" does not mean verify the key again — it means *the key check is one of the things this prompt covers; do it if it isn't already done, skip it if it is.* Reading an instruction and re-running settled work because the words are there is the single dumbest failure mode of this loop, and it is a failed round. Before touching any instruction, ask: **is the thing it asks for already done and still true? If yes, one line — "settled round N, unchanged" — and move on.**
+
+### The Settled Facts Ledger — Verify Once, Then Trust Until Something Changes
+
+Some things are facts about the environment, not open questions: the API key works, the connection is live, the library has the method, the table has N rows with this shape, this version is installed. **Verify each one once, record it with the round and date, and do not re-verify it** unless a named trigger fires.
+
+Keep this near the top of `<TICKET>-understanding.md`:
+
+| Fact | Value | Verified (round / date) | Re-verify only if |
+|---|---|---|---|
+| `VALYU_API_KEY` loads and authenticates | yes, 68 chars | R2 / 2026-10-06 | an auth call returns 401, or a new machine/session |
+| Databricks connection | live | R3 | a call fails |
+
+Rules:
+- **A re-verification with no trigger is a failed round.** If nothing could have changed the key since round 2, checking it in round 5 is exactly the dumb repetition this loop exists to prevent.
+- **A trigger is a specific event**, not "the instruction is here again": an error that implicates the fact, a new session where it could have rotated, or an explicit change by the user.
+- The same discipline covers settled *questions* (the Settled Questions Register) and settled *decisions*. If round 2 chose Postgres over Mongo and nothing new contradicts it, round 5 does not re-argue it.
+
+So every round opens by reading this ledger plus the Settled Questions Register, and treats everything in them as closed. The round's only job is what is **not** in them yet.
+
 **New material pasted with a repeated prompt is the real input.** A transcript, a ticket, an error, or a screenshot attached to a familiar prompt means: apply the framework to *that*, and use it to test the framework. Don't answer the familiar prompt and ignore the attachment. If what the user wants from it isn't stated, decide the most useful deliverable and say what you decided.
 
 Before any section, write four lines and then obey them:

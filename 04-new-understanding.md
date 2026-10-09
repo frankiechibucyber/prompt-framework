@@ -45,6 +45,7 @@ Lead with prose a human can read once and get. The tables come after, as evidenc
 3. **The fifteen definition lines** (`RESEARCH.md`, **The Problem Is Defined When**), each answered and sourced. Any blank line goes on the gap list.
 4. **Definition of Perfect** — Done and Perfect tiers, the check for each, and what moved this round. Give two numbers: confidence in the definition, and the score against it (`WORKFLOW.md`; check C8).
 5. **Scope Profile** — which dimensions apply, each with a `Revisit if` trigger.
+   **Settled Facts Ledger** (near the top) — environment facts verified once: the key, connections, versions, data shape, each with the round it was verified and the trigger that would force a re-check. Never re-verify these without a trigger (`RESEARCH.md`, **The Settled Facts Ledger**).
 6. **Progress** — plan completeness and build completeness, weighted by importance, plus whether what's left is harder than what's done.
 7. **Component Ledger** — Researching → Settled → Built → Verified. Promote a component only through the gate, and say which gate conditions were met.
 8. **The workflow** — walked as its users live it (`RESEARCH.md`, **Walk The Workflow**). Two lists: **what was asked**, and **what I'm adding because the flow needs it**, such as a dashboard, an alert, a review step, or an export, each with a one-line reason. Also list what you left out because it failed the anti-shallow test.

@@ -397,6 +397,7 @@ Score the **understanding and the plan**, not how much is built. "Not built yet"
 | A definition line (`RESEARCH.md`) is blank, vague, or unsourced | Yes |
 | An assumption verifiable this round was left as an assumption | Yes |
 | A status or count wasn't checked live this turn | Yes |
+| **A settled fact was re-verified, or a settled decision re-argued, with no trigger** | **Yes — this is the repetition the loop exists to prevent** |
 | **An explicit user instruction was overridden or forgotten** | **Yes — the biggest deduction** |
 
 Score each dimension **from the expert who would sign it off**. A blended number hides who is unhappy.
