@@ -103,7 +103,24 @@ Before any section, write four lines and then obey them:
 
 High confidence is not a score of 90. It is all of these: the context for this class is written so a cold reader can say "that's what we're building"; the underlying problem was named and checked outside our own industry; the people who would actually judge this have been answered; and the list of things that would still change the answer is empty or explicitly accepted. If the round didn't shrink that list, it didn't happen.
 
-**If a round only improved the current approach — the score barely moved, the same frame got a little better — that is a plateau, and a plateau is the signal to challenge the frame, not to polish it harder.** Run the five self-exploration audits in **The Five Self-Exploration Audits** below (abstract and transpose, best-practitioner audit, EV lens, mine the artifacts, re-derive the objective). Improving the frame you're in is exploiting; asking whether the frame is wrong is exploring, and only the second finds the next JEV. A loop that waits for the human to supply every frame-jump has this backwards.
+**A plateau forces the frame audits — and the trigger is structural, not a feeling.** You're on a plateau the moment **either** of these is true, and you check both every round:
+
+- The score moved less than ~3 points from last round, **or**
+- **Two rounds have passed with no new frame entered** — no abstraction climbed, no unrelated field searched, no option from outside the current approach added. Track this with one line in the scoring doc: *"Frames entered this round: none / <name>."* Two "none" in a row fires the audits regardless of score.
+
+The second trigger is the important one, because a model mid-exploit is the worst judge of whether it's plateauing — it always feels like progress. So the count, not the feeling, decides.
+
+When it fires, run the five audits in **The Five Self-Exploration Audits** below (abstract and transpose, best-practitioner audit, EV lens, mine the artifacts, re-derive the objective), and run them **with a second opinion** (see below). Improving the frame you're in is exploiting; asking whether the frame is wrong is exploring, and only the second finds the next JEV. A loop that waits for the human to supply every frame-jump has this backwards.
+
+### Get A Second Opinion — Required, Not Optional, On The Decisions That Matter
+
+A persona is still you arguing with yourself, and that's weak for the hardest calls (the PRISM finding). So for **a decision that is expensive to reverse, and for every frame audit on a plateau**, get an *actually independent* opinion:
+
+- Spawn a **fresh sub-agent with no shared context** (Cursor/Claude Code `Task`, Codex subagent) and give it the brief cold: here's the problem as a domain-free object, here's the approach we're about to commit to — attack it, and propose the frame we're missing.
+- Or hand it to a **different model** than the one that produced the plan.
+- Agreement from your own context is not independent and does not count. Record what the second opinion said and whether it changed the decision.
+
+This is mandatory for: the architecture choice, anything that would cost more than a rebuild to undo, and the plateau frame audits. It's skippable for cheap, reversible calls — say which.
 
 When two options are close, **present both** — which is edging out, why, and what would flip it. Don't bury the close call inside a finished answer. The human stays in the decision.
 
@@ -169,7 +186,7 @@ These aren't required every round. They're the moves that turn one framework int
 - **Diff against the world.** Find the closest existing solution (an open-source repo, a competitor, a paper), and write exactly what ours does differently and why.
 - **Write the artifact the next person needs.** A runbook for an ops problem, a decision record for an architecture problem, a demo script for a stakeholder problem.
 - **Teach it back.** Explain the solution in plain words to someone outside the field. Wherever the explanation needs jargon or hand-waving, the understanding has a gap.
-- **Get a second opinion.** For decisions that are expensive to reverse, have a different model or a fresh sub-agent with no shared context attack the plan. Agreement from your own context isn't independent.
+- **Get a second opinion.** Required on reverse-expensive decisions and plateau frame audits — see **Get A Second Opinion** above.
 - **Watch it after it ships.** Define what you'll look at in the first week (logs, a metric, user feedback) and the signal that means rolling back.
 - **Compound.** End each ticket by turning what was learned into a `RULES.md` question, so the next ticket starts smarter.
 
@@ -197,6 +214,7 @@ Updating the markdown is not telling me. End every round's chat reply with a sho
 - **What's still open** — the gap list, shortest first.
 - **What's next** — the next round's work.
 - **Calls I made for you** — only the ones worth your attention, most expensive to reverse first.
+- **The ceiling line** — exactly one of: **`Improvable: <technique> → <expected gain>`** or **`At ceiling: no expert-known process would improve this, because <reason>`**. Never claim a ceiling because budget, tooling, or evidence ran out — that's "Improvable" with the blocker named. Never round 99% to "good".
 
 ## Name The Class, Then Detail That Class
 
@@ -256,6 +274,10 @@ Pick one. Say why. Don't do all three.
 - **Go deep.** The difference between good and best is in the mechanism, or the state of the art has a gap our context actually hits. Think through the smart options. **Novel ideas are allowed here and only here** — name the gap in what exists, design past it, and say what would show the novelty is just unfamiliar complexity. The smart framework ("is there a shorter but a lot smarter way") fires on Go deep, and on the steps that carry the weight. It does not fire as a standing obligation to invent.
 
 "People do something simpler" is a Stop signal unless you can name the specific thing about our context theirs wouldn't handle. "Our situation is different" doesn't count until you say how.
+
+**Know the theoretical maximum before you judge what you have.** For the core of the problem, state the best a perfect solution could possibly achieve — the ceiling — with a source or a derivation. A score means nothing without it: 0.84 is excellent against a 0.85 ceiling and poor against 1.0. Report the gap to the ceiling, not just the number.
+
+**On Go deep, climb the tier ladder and reach for the top rung.** DUMB (repeats a known probe — never ship it) → SMART (systematic) → REALLY SMART (one result unlocks another surface) → SMARTER (result + tool + data) → UNFAIRLY SMART (the constraint itself becomes the solution). Name the tier of what you're about to do, and ask: *what is the unfairly-smart version of this?* This is where novel ideas belong — and only here. On a Stop problem, the smart version is adopting what works and moving on.
 
 ## Personas For This Problem, Not The Roster
 

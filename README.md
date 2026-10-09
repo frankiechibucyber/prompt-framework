@@ -131,8 +131,13 @@ prompt-framework/
     └── SCORE.md           # criticize, verify, score
 ```
 
+## Running It As An Autonomous Agent
+
+Paste **`00-agent-bootstrap.md`** as the first message in Cursor, Claude Code, or Codex. It gives the agent its posture (autonomous, full access to install and run and build), the tool mapping for all three harnesses, how to understand a problem to its theoretical maximum, when to dream and when not to, the loop, and the floor of things it must never do. It then runs `01`–`08` itself. Use it instead of `01-primer.md` when you want the agent to drive the whole loop without hand-holding.
+
 ## How The Files Divide The Work
 
+- **`00-agent-bootstrap.md`** is the autonomous-agent entry point: posture, cross-harness tools, and the Turn-1 protocol.
 - **Step prompts (01–08)** are short and in the user's own voice. That's why the originals worked: one job each, said plainly.
 - **`WORKFLOW.md`** holds the mechanics (handoff, ledger, definition of perfect, scope profile) and **The Checks** (C1–C15). The steps pick checks from that menu instead of repeating them.
 - **`RESEARCH.md`** holds the thinking rules: this round's job, act-don't-ask, build when certain, walk the workflow, the fifteen-line problem definition and stop rule, recurring mistakes, and the chat status.

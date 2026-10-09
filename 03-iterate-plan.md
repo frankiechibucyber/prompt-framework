@@ -61,7 +61,7 @@ Also from `RESEARCH.md`: the fifteen definition lines in **The Problem Is Define
 
 ## Where This Goes
 
-Append a round at the top of `<TICKET>-scoring.md`, and never edit earlier rounds. Include: the round, date, and score with per-dimension breakdown and change since last round; gaps closed since last round; what you ran and its real output; decisions attacked and whether they survived; what's still open and whether it matters; reversals and the evidence for each; and the handoff. **Don't edit the understanding doc from here.** That belongs to 04 and 05.
+Append a round at the top of `<TICKET>-scoring.md`, and never edit earlier rounds. Include: the round, date, and score with per-dimension breakdown and change since last round; gaps closed since last round; what you ran and its real output; decisions attacked and whether they survived; what's still open and whether it matters; reversals and the evidence for each; **"Frames entered this round: none / <name>"** (two "none" in a row fires C16); and the handoff. **Don't edit the understanding doc from here.** That belongs to 04 and 05.
 
 ## Close The Round
 

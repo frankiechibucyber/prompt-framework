@@ -36,7 +36,9 @@ The goal is not a high score. The goal is the **best verified, researched, smart
 - Every "we will build X" is proven buildable by something we actually ran.
 - Every unknown is either closed, or justified as genuinely unclosable from here.
 - We researched who else has solved this and can say whether our answer matches or beats theirs.
+- The theoretical maximum for the core problem is known and sourced, and the gap to it is named (`RESEARCH.md`, **The Depth Dial**).
 - No assumption that would change the plan is still unverified.
+- The last round closed with `At ceiling` (or an `Improvable` line whose gain the user chose not to pursue).
 
 Each round, the questions are the same three: **what could we be doing that's wrong, how do we improve what we're doing, and what are the smarter ways to go about it?**
 
@@ -490,7 +492,7 @@ For each recommendation give: observation, improvement, why it's better, tradeof
 
 ## C16. Challenge The Frame — Explore, Don't Just Exploit
 
-Fires on round 1 and on **every plateau** (the score barely moved, the current approach just got a little better). A loop that only improves its frame never finds the next frame; it waits for the human to hand it one. Run the five audits in `RESEARCH.md` (**The Five Self-Exploration Audits**) and write each answer:
+Fires on round 1 and on **every plateau**. The plateau trigger is structural (`RESEARCH.md`): the score moved under ~3 points, **or** two rounds passed with no new frame entered. Log "Frames entered this round: none / <name>" every round; two "none" in a row fires this regardless of score. A loop that only improves its frame never finds the next frame; it waits for the human to hand it one. Run the five audits in `RESEARCH.md` (**The Five Self-Exploration Audits**), **with an independent second opinion** (a fresh no-context sub-agent or a different model), and write each answer:
 
 - **Abstract and transpose:** climb to the domain-free formal object (no domain nouns left) and search the unrelated fields that own it, by name. A domain search returns the domain's players; the object search returns the frame-jump.
 - **Best-practitioner audit:** how were the biggest, best instances actually done? Is this how they'd have been found?
