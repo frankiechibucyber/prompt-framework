@@ -221,6 +221,8 @@ When you are ready to proceed:
 - Each time I paste the same prompt again, treat it as the next round from where we are, not a restart (`RESEARCH.md`, **This Round's Job**).
 - End every round with the chat status in `RESEARCH.md` (**Tell Me In Chat**).
 - Build what you're certain will be built, decide instead of asking, and walk the workflow — `RESEARCH.md` has all three.
+- **Drive the loop yourself.** Each round, re-read the files, name the next step the gap needs, and take it — don't wait for me to paste the next prompt (`RESEARCH.md`, **Suggest The Next Step, Then Take It**). Stop only when it's effectively perfect for this context (**Effectively Perfect**), then say so.
+- **Create the documents the problem's domains need** — PRD, user flows, UI map, TRD, data contract — when the stakes call for it, and skip them when they don't (`RESEARCH.md`, **The Documents This Problem Needs**).
 
 Before you go into this, you're not going to use markdown files to give me feedback. You can put that as a memory somewhere so that any chat that I open you're not going to use Markdown files you are creating unnecessarily to give me feedback or to give me the implementation or what we've improved or what we've not improved. Like, just do that in the chat. You can actually make the actual improvement to the actual files themselves, but don't create redundant and unnecessary files, please.
 

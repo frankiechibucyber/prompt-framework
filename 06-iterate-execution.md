@@ -47,7 +47,7 @@ From `WORKFLOW.md`, **The Checks**. Run what this round's gap needs, and go deep
 
 | Usually every round | When the gap calls for it |
 |---|---|
-| C1 Scoring · C2 Gap To 100 · C4 Run It · **C14 Execution checks** (ready to build, completeness and stub grep, requirement traceability, reviewer's laptop, logs, contradictions) | C5 Buildability · C6 Systems · C7 Gates, inspected on real output · C8 Definition of Perfect · C9 Built components · C10 Research · C11 Perfect-fit · C12 Tala · C13 Smart Assessment, per step · **C16 Challenge The Frame (every plateau)** · C15 Rules |
+| C1 Scoring · C2 Gap To 100 · C4 Run It · **C14 Execution checks** (ready to build, completeness and stub grep, requirement traceability, reviewer's laptop, logs, contradictions) | C5 Buildability · C6 Systems · C7 Gates, inspected on real output · C8 Definition of Perfect · C9 Built components · C10 Research · C11 Perfect-fit · C12 Tala · C13 Smart Assessment, per step · **C16 Challenge The Frame (every plateau)** · **C17 Documents the problem needs** · **C18 Suggest + take next step** · C15 Rules |
 
 Also from `RESEARCH.md`: the plan covers **the workflow** end to end, **creates the setup it needs** instead of asking, and says **what to watch after it ships**.
 
@@ -61,7 +61,8 @@ Append to the same `<TICKET>-scoring.md`, marking the round as execution phase. 
 
 1. **Handoff** (`WORKFLOW.md` format).
 2. **Done?** All requirements Covered and verified, every Built component passing the completeness audit, and two rounds with no new gap. If so, say so and move to code and docs (08, 07).
-3. **Chat status** — where it stands, what changed, what's built, what's open, what's next, and the calls worth my attention.
+3. **Chat status** — where it stands, what changed, what's built, what's open, the calls worth my attention, and the ceiling line.
+4. **Next step, and take it** — re-read the files, name the step the gap needs, run it (`RESEARCH.md`, **Suggest The Next Step, Then Take It**). Flag any domain needing its own document (C17).
 
 **Self-check:** Did I check every number live this turn? Did I read the docs before retrying a failure? Did I diagnose every cause before fixing? Did I re-read and follow the user's instructions? Did I avoid lowering the bar on my own? Did I give an ETA and a stall signal for anything long-running?
 

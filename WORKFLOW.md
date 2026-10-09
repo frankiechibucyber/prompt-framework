@@ -506,6 +506,14 @@ For each recommendation give: observation, improvement, why it's better, tradeof
 - **Contradictions:** does one step assume what another ruled out? Was a prior decision reversed silently?
 - **Code craft** (secondary): structure that reflects the domain, one vocabulary, comments that explain *why*, and code whose shape matches the plan.
 
+## C17. The Documents This Problem Needs
+
+Name the domains in play (engineering, product, UX/design, data/ML, ops) and select the artifacts each uses — PRD and user flows and success metrics for product; user flows, UI map, interaction spec for UX; TRD, ADR, implementation plan, API contract, data model for engineering; data contract, eval plan, model card for data/ML; runbook and rollback for ops (`RESEARCH.md`, **The Documents This Problem Needs**). Make only what the stakes call for — a one-line fix needs none; a "better than Apple" product is reached *through* the PRD, flows, UI map and TRD, not around them. Each artifact earns its place by a named reader and a decision. Small ones are sections in the understanding doc; a separate file only for a real lasting deliverable. Flag the domains a round surfaced.
+
+## C18. Suggest The Next Step And Take It
+
+End every round by re-reading the files yourself, naming the next step and why (the one the gap needs, not the next in sequence), and taking it — unless it's expensive to reverse or a scope decision, where you state the recommendation and proceed on a stated assumption (`RESEARCH.md`, **Suggest The Next Step, Then Take It**). Ending with "let me know which to run" when you could have run it is a deduction. Stop only when the stop rule or ceiling is genuinely met, then say so.
+
 ## C16. Challenge The Frame — Explore, Don't Just Exploit
 
 Fires on round 1 and on **every plateau**. The plateau trigger is structural (`RESEARCH.md`): the score moved under ~3 points, **or** two rounds passed with no new frame entered. Log "Frames entered this round: none / <name>" every round; two "none" in a row fires this regardless of score. A loop that only improves its frame never finds the next frame; it waits for the human to hand it one. Run the five audits in `RESEARCH.md` (**The Five Self-Exploration Audits**), **with an independent second opinion** (a fresh no-context sub-agent or a different model), and write each answer:

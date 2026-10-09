@@ -21,6 +21,9 @@ This file is long. Don't re-read it all every round. Scan these headlines, open 
 - **R067** — Exercise every variant a component claims to support before calling it Verified; a recorder must fail loud, not drop
 - **R066** — When comparing mechanisms, quantify cost and latency per unit of work, not just capability
 - **R065** — Design the brief's stated focal point first, to code-from depth
+- **R085** — Before ending a turn, ask whether the next step could be done now; if it could, do it and say which and why — suggesting a step instead of taking it is laziness, and stopping is only correct when it's effectively perfect for this context
+- **R084** — Before building, ask which domains the problem touches (product, UX, data, ops — not only engineering) and which document each uses (PRD, user flow, UI map, TRD, eval plan); create the ones the stakes call for and name the ones you're skipping and why
+- **R083** — Before adding another round, ask whether it's already effectively perfect for THIS context (criteria met, gap list empty, nothing the Perfect-Fit test says to add) — polishing past the contextual ceiling is over-engineering
 - **R080** — Before starting a ticket at a company with an EXPERIENCE.md, read it for the system map, standards and known challenges, and verify its load-bearing facts against the live system before relying on them — it's a strong prior, never ground truth, and stale memory is the documented failure mode
 - **R081** — After a ticket closes, ask what it taught about THIS system (not just this problem) and bank it in EXPERIENCE.md with a source and date — a challenge found and not recorded is waste
 - **R082** — When ranking what to do next, score by value-per-effort (WSJF = Cost of Delay ÷ Job Size), not by size — a quick high-value fix usually outranks a big uncertain one
@@ -102,6 +105,20 @@ This file is long. Don't re-read it all every round. Scan these headlines, open 
 **Fires when:** any detector/gate/oracle/scan validated only on negatives; any "clean sweep" over a target list; any list of addresses pulled from a registry, directory, or one-row-per-program table and then treated as the fund-holding / behaviour-bearing contracts.
 **Not this:** ~~"Always hand-pick every target."~~ Auto-deriving targets is right; the rule adds the identity check (is this the value-holder?) and the positive control, it does not ban automation.
 **Retire when:** never.
+
+## R083 — Stop when it's effectively perfect for this context, not at an abstract 100
+
+**Fires when** about to run another round. Ask whether the Definition of Perfect's criteria are met, the gap list is empty or accepted, the theoretical maximum's remaining gap isn't worth closing here, and the Perfect-Fit test shows nothing to add that the context needs. If so, it's at ceiling — say so and stop. Polishing a part already at its contextual ceiling, instead of moving to what's open, is over-engineering.
+
+**Not this:** "keep going until 100/100." Perfect means perfect *for this task and context*.
+
+## R084 — Build the documents the problem's domains need, not just code
+
+**Fires when** planning or building anything beyond a trivial fix. Name the domains in play — product, UX/design, data/ML, ops, not only engineering — and the artifact each uses: PRD and user flows and success metrics (product); user flows, UI map, interaction spec (UX); TRD, ADR, implementation plan, API contract, data model (engineering); data contract, eval plan, model card (data/ML); runbook and rollback (ops). Create the ones the stakes call for — a great product is reached *through* them — and name the ones you're skipping and why. Each earns its place by a named reader and a decision.
+
+## R085 — Drive the loop; take the next step instead of suggesting it
+
+**Fires when** ending a round. Could the next step be done now? Re-read the files, name the step the gap needs (not the next in sequence), and take it, unless it's expensive to reverse or a scope call (then recommend and proceed on a stated assumption). Ending with "let me know which to run" when you could run it is laziness.
 
 ## R080 — Onboard from EXPERIENCE.md at a known company, but verify its facts live
 

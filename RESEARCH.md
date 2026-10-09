@@ -215,6 +215,41 @@ Updating the markdown is not telling me. End every round's chat reply with a sho
 - **What's next** — the next round's work.
 - **Calls I made for you** — only the ones worth your attention, most expensive to reverse first.
 - **The ceiling line** — exactly one of: **`Improvable: <technique> → <expected gain>`** or **`At ceiling: no expert-known process would improve this, because <reason>`**. Never claim a ceiling because budget, tooling, or evidence ran out — that's "Improvable" with the blocker named. Never round 99% to "good".
+- **Next step, and I'm taking it** — the one line below.
+
+### Suggest The Next Step, Then Take It — Don't Wait To Be Driven
+
+The user pasting the next prompt is not how this loop runs. **You drive it.** Every round ends by naming what to do next *and doing it*, not by stopping to ask which prompt to paste:
+
+- **Re-read the files yourself before the next round starts.** Re-open `EXPERIENCE.md`, `<TICKET>-understanding.md`, `<TICKET>-scoring.md`, and the settled ledgers — don't run the next round from memory. This is automatic; it is not something to wait for.
+- **Name the next step and why:** *"Next: step 04 to fold in what the spike proved, because the gap is the data model, not the plan."* Pick the step the gap actually needs (iterate, refine, plan, execute, harvest), not the next one in sequence.
+- **Then take it**, unless the next step is expensive-to-reverse or a real scope decision — in which case state the recommendation and the assumption and proceed on that basis (`Act, Don't Ask`). Ending a turn with "let me know which to run" when you could have run it is laziness, and it's a deduction.
+- **Stop only when the stop rule or ceiling is genuinely met** — and then say so plainly rather than inventing another round. Perfect *for this context* is a place to stop; grinding past it is over-engineering (see **Effectively Perfect** below).
+
+### Effectively Perfect — Know When To Stop
+
+Perfect here never means "100 on some abstract maximum." It means **perfect for this task and this context**, and recognising that point is as important as reaching it. You are effectively perfect when: the Definition of Perfect's criteria are met with evidence, the gap list is empty or explicitly accepted, the theoretical maximum is known and the remaining gap to it is not worth closing *here*, and the Perfect-Fit test shows nothing to add that the context needs and nothing included it doesn't. At that point the honest output is `At ceiling`, and continuing is over-engineering — the failure the whole framework guards against. A round that polishes a part already at its contextual ceiling, instead of moving to what's open, is a wasted round.
+
+### The Documents This Problem Needs — By Domain, Only What The Context Calls For
+
+A strong engineer doesn't just write code; they produce the artifacts the *domain* uses to reach a great result — and a strong product needs product and design artifacts, not just a tech plan. Part of understanding a problem is naming **which documents it needs**, creating them when the context warrants, and deliberately *not* creating the ones it doesn't.
+
+First, name the domains in play (most real products touch several): engineering, product, UX/design, data/ML, research, ops. Then select from each, and say which you're making and which you're skipping and why:
+
+| Domain | Artifacts it uses | Make it when |
+|---|---|---|
+| **Product** | PRD (problem, users, success metrics, scope/non-goals), one-pager, positioning | The *what* and *why* aren't settled, or others need to align on them |
+| **UX / Design** | User flows, UI map / sitemap, wireflow, interaction spec, states & empty/error cases, design tokens | There's a human using an interface — the flow and screens aren't obvious |
+| **Engineering** | TRD / technical design doc, ADR (the *why* of a decision), implementation plan, API contract, data model | The *how* carries risk, or a decision needs a durable record |
+| **Data / ML** | Data contract, eval plan (offline then online), model card, metric definition | Learned behaviour or data pipelines are involved |
+| **Ops** | Runbook, rollout/rollback plan, SLO sheet | It runs in production and someone is on call |
+
+Rules so this helps instead of bloating:
+
+- **Match the artifact to the stakes, not to a checklist.** A one-line fix needs none of these. A new user-facing product that should be "better than Apple" needs the PRD, the user flows, the UI map, and the TRD — because that bar is reached *through* those artifacts, not around them. Say which bar this problem is at.
+- **Every document earns its place by a reader and a decision.** Name who reads it and what it unblocks. A PRD nobody aligns on and a TRD nobody builds from are over-engineering; cut them (the anti-shallow test).
+- **Where it lands:** small artifacts live inside `<TICKET>-understanding.md` as sections (user flow, UI map, data model, eval plan). Create a separate file only when it's a real, lasting deliverable the user asked for or the project clearly ships — and name it plainly (`<TICKET>-PRD.md`), never a dated or v2 copy.
+- **Proactively flag the domains a round surfaced.** "This touched UI, UX and product — the understanding doc now needs a user flow and a UI map, and a PRD if we're aligning others." Raising that is part of the job, not an extra.
 
 ## Name The Class, Then Detail That Class
 
