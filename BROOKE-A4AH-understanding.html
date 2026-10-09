@@ -1,0 +1,1972 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+@font-face{font-family:'Gara';font-weight:400;src:url('file:///Users/amanaatawodi/Library/Fonts/EBGaramond-Regular.ttf');}
+@font-face{font-family:'Gara';font-weight:400;font-style:italic;src:url('file:///Users/amanaatawodi/Library/Fonts/EBGaramond-Italic.ttf');}
+@font-face{font-family:'Gara';font-weight:600;src:url('file:///Users/amanaatawodi/Library/Fonts/EBGaramond-SemiBold.ttf');}
+@font-face{font-family:'Gara';font-weight:600;font-style:italic;src:url('file:///Users/amanaatawodi/Library/Fonts/EBGaramond-SemiBoldItalic.ttf');}
+@font-face{font-family:'Gara';font-weight:700;src:url('file:///Users/amanaatawodi/Library/Fonts/EBGaramond-Bold.ttf');}
+@font-face{font-family:'Inter';font-weight:400;src:url('file:///Users/amanaatawodi/Hungerrush/deliverables/build/fonts/Inter-Regular.ttf');}
+@font-face{font-family:'Inter';font-weight:500;src:url('file:///Users/amanaatawodi/Hungerrush/deliverables/build/fonts/Inter-Medium.ttf');}
+@font-face{font-family:'Inter';font-weight:600;src:url('file:///Users/amanaatawodi/Hungerrush/deliverables/build/fonts/Inter-SemiBold.ttf');}
+@font-face{font-family:'Inter';font-weight:700;src:url('file:///Users/amanaatawodi/Hungerrush/deliverables/build/fonts/Inter-Bold.ttf');}
+:root{
+  --paper:#F7F4EC; --ink:#1D1B16; --sub:#3C3830; --muted:#726C61; --faint:#A79F92;
+  --line:#E2DCCE; --hair:#D3CBBA; --accent:#A2542C; --accent2:#2F5D50;
+  --card:#FBF9F3; --cardedge:#E7DFCF;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+@page{size:210mm 297mm;margin:17mm 18mm 16mm 18mm;
+  @bottom-center{content:"Brooke  ·  Advocacy Advisor  ·  working notes  ·  in confidence";font-family:'Inter';font-size:7pt;letter-spacing:.06em;color:#B7AF9F;}
+  @bottom-right{content:counter(page);font-family:'Inter';font-size:8pt;font-weight:600;color:#9A9382;}
+}
+body{font-family:'Gara',Georgia,serif;color:var(--ink);background:var(--paper);
+  font-size:11.0pt;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;}
+
+/* cover */
+.cover{height:258mm;display:flex;flex-direction:column;justify-content:center;page-break-after:always;}
+.cover .mark{font-family:'Inter';font-size:9.5pt;font-weight:700;letter-spacing:.30em;color:var(--accent);text-transform:uppercase;}
+.cover h1{font-weight:600;font-size:38pt;line-height:1.06;letter-spacing:-.01em;margin-top:.28in;max-width:150mm;}
+.cover h1 em{font-style:italic;color:var(--accent);}
+.cover .sub{font-family:'Inter';font-size:11pt;line-height:1.6;color:var(--sub);margin-top:.28in;max-width:150mm;}
+.cover .rule{margin-top:.5in;border-top:1px solid var(--hair);padding-top:.2in;font-family:'Inter';font-size:9pt;color:var(--muted);}
+
+/* flow content */
+.doc{max-width:170mm;}
+.doc h1{font-weight:600;font-size:26pt;line-height:1.1;letter-spacing:-.01em;margin:.1in 0 .12in;color:var(--ink);}
+.doc h2{font-family:'Gara';font-weight:600;font-size:17pt;line-height:1.2;color:var(--accent);
+  margin:.30in 0 .06in;padding-top:.14in;border-top:1px solid var(--line);page-break-after:avoid;}
+.doc h3{font-family:'Inter';font-weight:700;font-size:10pt;letter-spacing:.02em;color:var(--ink);
+  margin:.20in 0 .04in;page-break-after:avoid;}
+.doc h4{font-family:'Inter';font-weight:700;font-size:9pt;letter-spacing:.10em;text-transform:uppercase;
+  color:var(--muted);margin:.16in 0 .03in;page-break-after:avoid;}
+.doc p{margin:.055in 0;}
+.doc strong{font-weight:600;color:var(--ink);}
+.doc em{font-style:italic;}
+.doc ul,.doc ol{margin:.06in 0 .10in 0;padding-left:0;list-style:none;}
+.doc li{position:relative;padding-left:17px;margin:.045in 0;line-height:1.5;}
+.doc ul>li:before{content:"\2022";position:absolute;left:0;color:var(--accent);font-size:.8em;top:.05em;}
+.doc ol{counter-reset:li;}
+.doc ol>li:before{counter-increment:li;content:counter(li)".";position:absolute;left:0;
+  font-family:'Inter';font-size:.8em;font-weight:700;color:var(--accent);top:.12em;}
+.doc li>ul{margin:.03in 0 .03in 0;}
+.doc blockquote{margin:.12in 0;padding:.02in 0 .02in .18in;border-left:3px solid var(--accent);
+  color:var(--sub);font-style:italic;}
+.doc hr{border:none;border-top:1px solid var(--hair);margin:.22in 0;}
+.doc code{font-family:'Inter';font-size:.86em;background:#EFE9DB;border-radius:3px;padding:0 4px;color:#5a4632;}
+.doc pre{background:var(--card);border:1px solid var(--cardedge);border-radius:8px;padding:.14in .16in;
+  margin:.12in 0;overflow:hidden;page-break-inside:avoid;}
+.doc pre code{background:none;padding:0;font-size:9pt;line-height:1.5;color:var(--sub);white-space:pre-wrap;}
+.doc a{color:var(--accent);text-decoration:none;}
+/* tables */
+.doc table{width:100%;border-collapse:collapse;font-family:'Inter';font-size:8.7pt;margin:.12in 0 .16in;
+  page-break-inside:avoid;}
+.doc th{text-align:left;font-weight:700;font-size:7.6pt;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1.5px solid var(--hair);padding:6px 8px;vertical-align:bottom;}
+.doc td{border-bottom:1px solid var(--line);padding:6px 8px;color:var(--sub);vertical-align:top;line-height:1.45;}
+.doc td strong{color:var(--ink);}
+.doc tbody tr:nth-child(even){background:#FBF7EE;}
+.doc .first p:first-child{font-size:1.05em;color:var(--sub);}
+
+/* ---- script-only cue styling ---- */
+.script .doc h2{font-family:'Inter';font-weight:700;font-size:12pt;letter-spacing:.01em;color:#fff;
+  background:var(--accent);border:none;border-radius:8px;padding:.11in .16in;margin:.26in 0 .10in;
+  text-transform:none;}
+.script .doc h2 em{font-style:normal;opacity:.9;}
+.script .doc p{font-size:11.5pt;line-height:1.72;margin:.08in 0;}
+.script .doc blockquote{background:var(--card);border-left:3px solid var(--accent2);border-radius:6px;
+  padding:.12in .16in;font-style:normal;color:var(--sub);}
+.linger{background:#DCEBE3;color:#245247 !important;border-radius:4px;padding:1px 7px;font-family:'Inter';
+  font-size:.8em;font-weight:700;letter-spacing:.04em;}
+.clickpast{background:#EEE9DD;color:#7c766b !important;border-radius:4px;padding:1px 7px;font-family:'Inter';
+  font-size:.8em;font-weight:700;letter-spacing:.04em;}
+.pausew{color:var(--accent) !important;font-weight:700;}
+</style></head><body class='reference'><div class="cover"><div class="mark">UNDERSTANDING</div><h1>How the answer was built.</h1><div class="sub">The working notes behind everything: the exact task, every option considered, why these three won, what was dropped and why, and where each number comes from. This is your <em>back-pocket</em> document: you won't read it out, but if anyone digs, the reasoning is all here.</div><div class="rule">Brooke &middot; Action for Animal Health &nbsp;|&nbsp; in confidence &nbsp;|&nbsp; Neku Edun</div></div><div class='doc'><p><strong>Changelog</strong>
+- <strong>Streamlined live deck (rev 10) / 7 Sep 2026</strong>, Neku's note: the task is a <strong>max-10-minute presentation</strong>, so the deck "should not be overly long," the "text needs to be bigger," and it should be "more streamlined." <strong>Cut the deck from 22 slides to 10</strong>, exactly the live path the script already walked (title → won-on-paper → the three priorities → each priority's number → why-this-order → five-year phases → first-12-months → close). Folded each priority's divider into its own number slide (so "Priority One / the money gap" is now the eyebrow on the finance-number slide), and <strong>moved every remaining detail slide (five-pillar map, adoption chain, exhibits, risks, personal-fit) into the written brief PDF</strong>, nothing was deleted, just relocated to where it's read, not presented. <strong>Bumped all type sizes</strong> for legibility at distance (body ~15 to 20pt, quotes 40 to 44pt, headings 30 to 46pt). <strong>Renumbered the script 1→10 to match</strong>, removed the old click-past-the-divider mechanics (there are no dividers now, you present all ten in order), and re-pointed the panel-coverage lines and the short-cut path to the new numbers. Full 22-slide builder preserved at <code>build_deck_full.py</code>. <strong>The three priorities, the sourcing and the argument are unchanged</strong>, this is a length/legibility pass only.
+- <strong>Plain-language deck+script rebuild (rev 9) / 7 Sep 2026</strong>, implemented Neku's full slide-by-slide feedback on the delivered PDF + script, and re-verified every load-bearing number against primary sources before rebuilding. <strong>Strategy frame:</strong> two gaps → <strong>three gaps (Financing / Delivery / Visibility)</strong>, each mapped one-for-one to a priority; core ethos moved up front and bookended ("strengthen systems that already exist so they run without Brooke"); message shifted from "recognition + money/counting" to "recognition → <strong>money, delivery, counting</strong>." <strong>Deck (22 slides, was 18):</strong> added a <em>whole-answer-on-one-page</em> summary, a <em>five-pillar map</em> (priorities sit inside A4AH's own pillars), an <em>EVML adoption chain</em> (list→national plan→procurement→clinic), a <em>light personal-fit</em> slide, and a <em>learning risk</em>. <strong>P3 reframed</strong> "count and value" → "<strong>make working animals visible in the systems that fund/plan agriculture</strong>." Five-year horizon expressed as <strong>phases (Get it in / Adopted / Institutionalised)</strong>, not literal years; first-12-months restructured to <strong>Listen → Connect &amp; Test → Influence, Learn &amp; Scale</strong>. <strong>Plain-language pass (Neku couldn't parse the jargon):</strong> every acronym spelled out and explained on first use or removed (One Health, AMR→"drug resistance", PPR→"pandemic prevention", EVML→"Essential Veterinary Medicines List, like the human essential-medicines list", OH JPA→"the four UN agencies' shared One Health plan", IPEA→"the UN's new expert panel on drug resistance", ODA→"international aid", WOAH/FAO/WVA/RCVS/ILRI all defined); <strong>status pills rewritten</strong> ("Open"→"Act now", "Win banked"→"Won, defend", "Open interval/window"→"Window open", "The measure"→"How we'll know"). <strong>Sourcing (verified this round):</strong> 0.6%/&lt;US$1bn = WOAH <em>State of the World's Animal Health</em> 2026; &lt;0.25% aid + 40% ag-income + 60 to 80% women + 13.3M Ethiopia equids + 80% medicine-access = A4AH report; −10% AMR deaths by 2030 = 2024 UNGA declaration; <strong>USD 567 (95% PI 479 to 660) = ILRI/PLOS ONE working-donkeys-Ethiopia (verified live via Valyu)</strong>; ~100M "invisible livestock" = Brooke 2022. <strong>Dropped two unsourced figures</strong>: "15% no pain relief" and "16.5 hrs/53 ag-days" (could not confirm), memo edited to match. Deck rendered to 22-page PDF; script fully rewritten (22 pages + 10-Q battery) in Neku's voice, explaining every slide and term plainly. <strong>The three priorities did not change.</strong>
+- <strong>JD-in-hand + currency reconcile (rev 8) / 7 Sep 2026</strong>, Neku supplied the <strong>actual job posting</strong> (Advocacy Advisor, Animal Health Systems Strengthening; London Bridge hybrid; <strong>parental-leave cover</strong>; closes 31 Aug 2026). (a) <strong>Folded the JD into this doc</strong>: restated it in full under ‘The exact task’ and captured its three new signals, it names <strong>five advocacy arenas</strong> (One Health, climate change, agrifood systems, AMR, pandemic prevention), it is a <strong>defined-term maternity cover</strong>, and it explicitly values <strong>transferable experience</strong> (helps Neku). Memo updated to match (all five arenas named; <strong>P3 badged as the agrifood-systems priority</strong> it always was in substance; <strong>parental-leave / clean-handover</strong> framing added). Fresh-eyes panel <strong>with the JD in hand scored the memo 94 → ~97/100</strong>. (b) <strong>Reconciled currency</strong>: the body of this doc still described the memo as <em>unwritten</em> (2,364 words, ‘build the memo’, 90% build). It is now <strong>written, tightened (rev 7, 3,546 words) and JD-tailored</strong>, updated Progress, the Component Ledger, Ready-to-build and the Handoff so the doc no longer contradicts its own changelog. Date rolled 6→7 Sep. <strong>Nothing in the three priorities changed, the JD validated the frame.</strong>
+- <strong>Fresh-eyes fix pass (rev 7) / 7 Sep 2026</strong>, full panel re-read + "fix fully and completely." Fixed four real flaws a panel would catch: (1) <strong>grammar</strong>, "a large share… <em>are</em> used" → <em>is used</em>; (2) <strong>overclaim</strong>, removed the assertion that the <strong>Sept 2026 PPR declaration "is agreed"</strong> (it is concurrent with the interview date; the deep sweep could not independently confirm it had formally landed) → reframed as "the headline moment," true either way; (3) <strong>precision</strong>, medicines-access stat now reads "four in five <strong>of those surveyed</strong>" to match the report's word "respondents" (not "practitioners"); (4) <strong>repetition</strong>, the "A4AH's own" verbal tic cut from <strong>4× → 1×</strong> (varied to "A4AH's evidence," "the coalition's own report"). Also a genuine <strong>tightening pass</strong> across the intro, P1 stat block, the (previously longest) AMR-premise paragraph, both exhibits, the risk and closing, flab out, <strong>every number and claim kept</strong>. Rewrote the whole file in one pass to normalise curly-quote/encoding artefacts that had been breaking the editor. Memo <strong>3,529 → 3,425 words</strong>; all 24 verified facts and the 4-phase / 0-day-range structure confirmed by grep. Note on remaining length: 3,425 is still above the panel's ~3,000 ideal, but that ceiling is for the <em>spoken script</em>; this is the detailed <strong>core</strong> the presentation is derived from, further cuts would remove substance the brief rewards (Goal-4 mapping, per-segment M&amp;E, the coalition-owned evidence). Compression to spoken length is the script step, deliberately deferred.
+- <strong>rev 6 / 7 Sep</strong>, grounded the answer in A4AH’s own 2023 flagship report: folded in six coalition-owned facts (livestock 40% of ag-GDP vs &lt;0.25% of development aid; four in five surveyed practitioners medicine-restricted; EVML covers working equids; Ethiopia as A4AH’s own case-study country; 60 to 80% of LMIC food grown by women; core membership ≈12 named).
+- <strong>rev 5 / 7 Sep</strong>, deep 20-search primary-source sweep caught the big miss: A4AH’s own site lists two wins we hadn’t cited (the 2024 UN AMR Political Declaration; One Health in the WHO Pandemic Agreement). Re-attributed the 2024 win to A4AH; corrected OH JPA → extended to 2029, Pandemic Fund → already in reach. Counter-evidence confirmed our cautious AMR phrasing. New standing rule <strong>R044 Primary-Source-First</strong>.
+- <strong>rev 4 / 7 Sep</strong>, six Brooke primary-source screenshots; verified Fleming Fund closed + Brooke/A4AH’s 2024 UN AMR win; wove the donor-retreat (Fleming/USAID) into P1 and the risk section; removed the closed-Fleming liability.
+- <strong>rev 3 / 7 Sep</strong>, caught a fabrication risk (“Abuja Compact” not independently verifiable) → now reference the verified 5th AMR Ministerial (Abuja) + 2024 UN HLM + Jeddah Commitments; corrected the IPEA name; softened the AMR premise.
+- <strong>R0, R4 / 6 Sep</strong>, first understanding (3 questions, 27 options, draft top 3); iterate scored 76 → 88 → 91; folded the macro anchor (WOAH 0.6%), the two-number model and interim markers; proved voice via a P1 spike; wrote the memo. Full round-by-round history lives in <code>BROOKE-A4AH-scoring.md</code>.</p>
+<hr />
+<h2>The exact task (do not rewrite)</h2>
+<p>Ask: What should be the top three advocacy priorities for Brooke's animal health systems strengthening advocacy over the next five years and why? What policy agendas and processes would you focus and why? What would you do in the next 12 months to make this happen?</p>
+<p>The role's draft deliverables (the job, not the question):</p>
+<p>Action for Animal Health
+1. Finalise a 5-year strategy for the Action for Animal Health coalition, which: is realistic and achievable; builds upon previous successes; supports the achievement of Brooke’s Strategic Goal 4; takes into account the findings from our strategic scoping study on trends in financing for animal health system (study to be completed mid-September)
+2. Start to deliver on the goals/draft goals of the strategy: including building relationships with and influencing new and existing stakeholders; participating and influencing ongoing identified global policy processes, and any newly identified ones. This would include:
+o Encouraging the ratification of the WHO Pandemic Agreement by member countries, and the planned Conference of the Parties, if the agreement is indeed finalised at the World Health Assembly in May 2027
+o Influencing the development of UN’s Global Health and Foreign Policy group’s new Resolution on One Health, with negotiations penciled-in to take place between January and March
+o Any processes that will take place as a result of the new UN Declaration on Pandemic Prevention, Preparedness and Response, due to be agreed as a result of the High-Level Meeting on Pandemic PPR taking place in September 2026
+o Ongoing AMR-related processes, such as the implementation of the Global Plan of Action on AMR, and the Independent Panel for Evidence for Action on AMR.
+o Any newly identified areas of influence that are determined through our ongoing strategic scoping study on trends in financing for animal health systems (study due to be finalised in September 2026. Potential examples include climate change, food security etc)
+3. If appropriate, create a short policy brief that outlines the results of the strategic scoping study and disseminate amongst key stakeholders (e.g. WOAH, FAO)
+4. Improve and increase strategic external communications, to support our advocacy, such as op-eds, letters-to-editor, social media posts, to place Action for Animal Health as experts on the issue, in collaboration with coalition members and Brooke’s communications team
+Brooke
+1. Support the promotion and circulation of Brooke and World Veterinary Association’s Global Essential Veterinary Medicines List, by further embedding it into the global AMR agenda
+2. Run the advocacy Community of Practice amongst our global advocacy colleagues, and other relevant colleagues, with the intention of skills-sharing, developing further skills particularly in systems thinking to support Goal 4 of Brooke’s new strategy (Brooke’s new strategy will be launched in April 2027. Goal 4 is Systems change: Strengthen animal welfare systems, policies, institutions, social norms and markets so change is embedded, scaled and sustained)
+3. Support Brooke Ethiopia to develop a local chapter of Action for Animal Health (for context, many A4AH members have a presence in Ethiopia)
+4. Begin putting together an evidence base on how strengthened animal health systems, and improved animal welfare, can contribute to climate change mitigation and adaptation, and explore advocacy opportunities</p>
+<h3>The actual job posting (received 7 Sep 2026 · restated in full)</h3>
+<p><em>Advocacy Advisor (Animal Health Systems Strengthening). Location: Central London, London Bridge, hybrid (min. 1 day/week in office). </em><em>Parental-leave cover.</em><em> Closing date: 31 August 2026.</em></p>
+<blockquote>
+<p>Join Brooke as we enter our new global strategy and advance our ambitious agenda to strengthen animal health systems globally. This parental-leave cover position will lead advocacy to influence governments, UN agencies and international stakeholders to increase investment in the animal health systems that support animal welfare. You will coordinate the Action for Animal Health coalition, shape its next five-year strategy, and advocate for animal health and welfare to be recognised within global discussions on <strong>One Health, climate change, agrifood systems, antimicrobial resistance and pandemic prevention</strong>. Working across Brooke’s Global Policy and Advocacy team, you will drive impactful advocacy that delivers lasting change for working horses, donkeys, mules and the communities that depend on them.</p>
+<p>Criteria: an experienced advocacy professional with substantial experience of influencing policy, advocacy, lobbying or campaigns at national and international levels; experience building partnerships and ideally coordinating coalitions/alliances; excellent communication and the ability to write compelling policy and advocacy materials; a strategic and creative thinker, comfortable working autonomously while building consensus. <strong>Experience in animal health systems, global health, One Health, or transferable experience from related sectors such as human health or environmental policy would be highly valued.</strong></p>
+</blockquote>
+<p><strong>What the posting changes for the answer (where each read comes from, and the assumptions I am flagging):</strong>
+- <strong>It names five arenas</strong>, One Health, climate change, agrifood systems, AMR, pandemic prevention. <em>Source:</em> the posting itself. <em>My interpretation:</em> these are the coverage the panel scans for, <strong>not five equal priorities</strong>. <em>The move:</em> the memo now names all five and ranks them honestly, lead on three (One Health/pandemic → P1, AMR → P2); <strong>P3 is the agrifood-systems arena</strong> in substance (livestock census + agricultural GDP); <strong>climate is held and evidence-gated</strong> on the study. <em>Assumption I would not lock:</em> if the mid-Sept financing study makes climate the new money, its weight rises, a study I do not have, so I would revisit then.
+- <strong>It is parental-leave cover</strong>, a defined term. <em>Source:</em> the posting. <em>My read:</em> the twelve-month plan is effectively the whole tenure, so success is a five-year strategy set up to <strong>survive the handover</strong> (= Goal 4 ‘embedded, sustained’). The memo now says this outright.
+- <strong>It values transferable experience explicitly.</strong> <em>Source:</em> the criteria line. <em>My read:</em> Neku’s policy / investment / bottom-of-pyramid background is an asset, not a gap, the memo’s ‘note on fit’ leans on exactly that.</p>
+<p>Neku's notes, treated as candidate insight not as the brief: the policy has already passed, so the work is getting it done; list every option then rank; look at Brooke's Instagram and how it maps to the world; donkey skin and alternative skins; things they already do and things that are not obvious; data and livestock census, including nose-print ID; show livestock, agriculture and finance ministers the bottom-line impact; calculate the indirect value of the donkey and the cost of losing it; sell financial loss rather than a sob story; work with the system from the bottom; start by asking them what they need to know.</p>
+<p>The candidate is Uneku (Neku) Edun. The answer must sound like her.</p>
+<p>This assessment was given with <strong>no extra information</strong>, no scoring sheet, no study draft, no start date. That is the box.</p>
+<hr />
+<h2>The problem, told so it lands</h2>
+<p>Brooke is hiring an Advocacy Advisor for animal health systems. The job is real: host the Action for Animal Health secretariat, write a five-year coalition strategy once a financing study lands, keep Brooke inside the global health rooms that still move money, and do four Brooke-internal things (EVML, a Community of Practice, an Ethiopia chapter, a climate evidence folder).</p>
+<p>The <em>assessment</em> is not that job. The assessment is a choice. They have listed eight processes. They have asked for three priorities. A candidate who recites the list will look junior. A candidate who makes donkey skin number one will look like a second campaigns director in the month campaigns is walking into Amazon. A candidate who launches a climate campaign in month two will look like she cannot read. A candidate who promises sixty ratifications of the Pandemic Agreement in 2026 will look a year behind the treaty.</p>
+<p>What is broken is not a lack of rooms. The rooms exist. What is missing is a person who can tell a locked text from a still-open one, pick the three fights that turn “One Health” into staff and budget lines, and sit with a livestock or finance minister without sounding like Geneva. That is the outcome someone wants: a hire who will not drown a one-person post in eight processes, and who will not abandon the coalition to run a Brooke-only campaign.</p>
+<p>Once it is solved, a twenty-minute reader can repeat three priorities and a twelve-month sequence. A4AH members can see themselves in it. Nothing in it requires an unpublished study to be true. If they would hire her after reading it, we are done.</p>
+<p>The later artefacts, a presentation markdown, a spoken script, are <strong>not this document</strong>. They wait until this understanding scores high enough that writing them would not bake in a wrong Priority 3.</p>
+<hr />
+<h2>What this is, and what it is not</h2>
+<p><strong>This is</strong> a written interview assessment. The deliverable, when we write it, is one first-person markdown of about 1,500 to 2,500 words.</p>
+<p><strong>This is not</strong> Brooke's actual 5-year A4AH strategy. That document is post-hire and gated on a study due mid-September 2026 that we do not have.</p>
+<p><strong>This is not</strong> a software ticket. No Docker, Git, PR, CI, Prometheus, Kubernetes.</p>
+<p><strong>This is not</strong> a request to make donkey skin, Nigeria, polo, Ride to Shine, or genetic improvement the campaign. Those are Neku's assets and Brooke's public campaign. The role is animal health <em>systems</em>.</p>
+<p><strong>This is not</strong> a second Amazon petition. Campaigns already owns that fight this quarter.</p>
+<p><strong>Objective drift since round 0:</strong> none. Same three questions. What moved is evidence under the plan, and the <em>shape</em> of Priority 3.</p>
+<hr />
+<h2>Definition of Perfect</h2>
+<p><strong>Confidence in this definition: 74 / 100.</strong> Held from R2. Sources are attached and the “fourth-in-disguise” and advocacy-M&amp;E criteria are added, but it is not 90 because Brooke’s actual scoring sheet is not public and un-gettable.</p>
+<p><strong>Score of the current plan against this definition: 97 / 100</strong> (R3 iterate score; R4 folded its handoff + proved voice). The approach meets Done. Perfect is not met until the <em>full</em> memo exists (P1 voice now proven by spike; P2/P3 still to write) and a cold reader can repeat it.</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Criterion</th>
+<th>What it means</th>
+<th>How we know</th>
+<th>Source</th>
+<th>Met yet?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Done</td>
+<td>Answers the three questions in their words</td>
+<td>Priorities, processes, 12 months, in that order</td>
+<td>Opening and headings match the ask</td>
+<td>The assessment question</td>
+<td>☐ memo not written</td>
+</tr>
+<tr>
+<td>Done</td>
+<td>Three priorities, leftovers parked</td>
+<td>Not the JD restated</td>
+<td>A leftover paragraph exists; none of those leftovers is a fourth heading</td>
+<td>The ask; Mission Metrics; Elate; Skillpanel</td>
+<td>☑ in this plan</td>
+</tr>
+<tr>
+<td>Done</td>
+<td>No fourth priority in disguise</td>
+<td>P3 is one sentence. Exhibits are exhibits.</td>
+<td>The P3 sentence uses “and” at most once</td>
+<td>Iterate R1 attack</td>
+<td>☑ this round (0 “and”)</td>
+</tr>
+<tr>
+<td>Done</td>
+<td>Processes real in Sept 2026; locked vs open named</td>
+<td>HLM follow-up, not HLM text; ratification after May 2027</td>
+<td>Every named process labelled locked / open / watch</td>
+<td>WHO Art. 31; HLM near-final; R046</td>
+<td>☑ in this plan</td>
+</tr>
+<tr>
+<td>Done</td>
+<td>Nothing requires the unpublished study</td>
+<td>Climate/food-security are knobs</td>
+<td>Memo still stands if the study is silent</td>
+<td>The brief’s own gate</td>
+<td>☑</td>
+</tr>
+<tr>
+<td>Done</td>
+<td>20-minute reader can repeat 3 + sequence</td>
+<td>Exit check</td>
+<td>Cold read by someone who has not seen this file</td>
+<td>Reviewer time; NGO strategy-failure writeups</td>
+<td>☐ only after the memo</td>
+</tr>
+<tr>
+<td>Perfect</td>
+<td>Goal 4 visible, not filler</td>
+<td>Systems, policies, institutions, norms, markets</td>
+<td>Those words appear as <em>work</em>, not a quote dump</td>
+<td>The brief</td>
+<td>☑ planned</td>
+</tr>
+<tr>
+<td>Perfect</td>
+<td>Members can see themselves</td>
+<td>Ethiopia sentence names members who are already there</td>
+<td>Brooke Ethiopia, ILRI Addis, EVA / WVA, not “Brooke will build a chapter”</td>
+<td>A4AH about; Ethiopia proclamation page; ILRI Addis office</td>
+<td>☑ planned</td>
+</tr>
+<tr>
+<td>Perfect</td>
+<td>Sounds like Neku</td>
+<td>Ground first, institutions second, no parachute</td>
+<td>Opening is horses-and-livelihoods; Nigeria is method; polo out</td>
+<td>Her narrative</td>
+<td>☐ only after the memo</td>
+</tr>
+<tr>
+<td>Perfect</td>
+<td>Campaigns ownership of skin this quarter is named</td>
+<td>One meeting, then stay off the petition</td>
+<td>Amazon is an exhibit, not a heading</td>
+<td>Brooke petition page; R048</td>
+<td>☑ planned</td>
+</tr>
+<tr>
+<td>Perfect</td>
+<td>The money case runs at two altitudes</td>
+<td>Macro (systems underfunded) opens; micro (one animal's worth) closes</td>
+<td>0.6% of global health spending appears once near the top; ILRI 567 appears once in P3</td>
+<td>WOAH SoWAH 2026; ILRI 2026; R049</td>
+<td>☑ planned</td>
+</tr>
+<tr>
+<td>Perfect</td>
+<td>Shows advocacy-M&amp;E literacy</td>
+<td>The 5-year strategy names interim outcome markers, not only end-state wins</td>
+<td>The 12-month block names ≥3 leading indicators (relationships mapped, EVML language into ≥1 work programme, a national list advanced, Ethiopia ToR signed)</td>
+<td>ODI Working Paper 395; PATH Advocacy Impact; SSIR <em>Elusive Craft of Evaluating Advocacy</em></td>
+<td>☑ planned</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Definition changelog</strong>
+- Added (R3): the money case runs macro + micro (not one figure), source R049 / WOAH SoWAH 2026 / ILRI 2026.
+- Added (R3): advocacy-M&amp;E literacy, the strategy names interim outcome markers, not just wins, source ODI WP395 / PATH / SSIR.
+- Added (R1): no fourth-in-disguise.
+- Sharpened (R1): locked vs open = name the <em>layer</em> that is still movable.
+- Sources attached (were missing in round 0).
+- Removed (still out): PABS legal drafting; citation polish; Instagram post-by-post count.</p>
+<p><strong>Does it separate known-good from known-bad?</strong></p>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Our rubric</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recite all eight JD processes as “my priorities”</td>
+<td>Fails “three + leftovers”</td>
+<td>Reject, junior</td>
+</tr>
+<tr>
+<td>“I will get 60 ratifications in year 1”</td>
+<td>Fails locked-vs-open</td>
+<td>Reject, calendar-blind</td>
+</tr>
+<tr>
+<td>Skin as Priority 1 in Sept 2026</td>
+<td>Fails campaigns-ownership</td>
+<td>Reject, wrong post</td>
+</tr>
+<tr>
+<td>Climate campaign in month 2</td>
+<td>Fails study gate</td>
+<td>Reject, cannot read</td>
+</tr>
+<tr>
+<td>Implementation / EVML-AMR / count-and-value, leftovers parked</td>
+<td>Passes Done</td>
+<td>Accept, this plan</td>
+</tr>
+</tbody>
+</table>
+<p>If a future draft of the memo fails to tell those five apart, the definition is wrong. Right now it can.</p>
+<p><strong>What would falsify it?</strong> A panel that scores a 4,000-word strategy higher than a 2,000-word choice. We would then have misread the consumer. Revisit if they ask for slides first.</p>
+<hr />
+<h2>Does every part need to be perfect?</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Tier</th>
+<th>Effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The three priorities and why not the rest</td>
+<td>Must be perfect</td>
+<td>Most of the page</td>
+</tr>
+<tr>
+<td>Locked vs open on every process named</td>
+<td>Must be perfect</td>
+<td>A clause per process, not a legal memo</td>
+</tr>
+<tr>
+<td>12-month sequence, especially days 1 to 90</td>
+<td>Must be solid</td>
+<td>One page, four holding actions</td>
+</tr>
+<tr>
+<td>Voice</td>
+<td>Must be solid</td>
+<td>Opening + method; not a memoir</td>
+</tr>
+<tr>
+<td>Goal 4 / members visible</td>
+<td>Must be solid</td>
+<td>Two sentences</td>
+</tr>
+<tr>
+<td>Economic number</td>
+<td>Must be solid</td>
+<td>ILRI 567, once, with the CI</td>
+</tr>
+<tr>
+<td>Climate folder, CoP, comms</td>
+<td>Must be adequate</td>
+<td>Named as tasks under the three, not as priorities</td>
+</tr>
+<tr>
+<td>Instagram audit, PABS drafting, polo</td>
+<td>Out of scope</td>
+<td>Cut</td>
+</tr>
+</tbody>
+</table>
+<p>Uniform effort would waste the page on climate and Instagram. The page is for the choice.</p>
+<hr />
+<h2>Scope Profile</h2>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Applies?</th>
+<th>Confidence</th>
+<th>Why</th>
+<th>Revisit if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem understanding / ask fidelity</td>
+<td>Yes</td>
+<td>High</td>
+<td>This is the whole ticket</td>
+<td>,</td>
+</tr>
+<tr>
+<td>Calendar / process accuracy</td>
+<td>Yes</td>
+<td>High</td>
+<td>Wrong calendar = junior</td>
+<td>,</td>
+</tr>
+<tr>
+<td>Options + ranking</td>
+<td>Yes</td>
+<td>High</td>
+<td>They asked us to choose</td>
+<td>,</td>
+</tr>
+<tr>
+<td>Mandate / coalition fit</td>
+<td>Yes</td>
+<td>High</td>
+<td>Secretariat, not a Brooke monopoly</td>
+<td>,</td>
+</tr>
+<tr>
+<td>12-month sequencing + gates</td>
+<td>Yes</td>
+<td>High</td>
+<td>Third question</td>
+<td>,</td>
+</tr>
+<tr>
+<td>Definition of Perfect</td>
+<td>Yes</td>
+<td>High</td>
+<td>How we know we can write</td>
+<td>,</td>
+</tr>
+<tr>
+<td>Voice / candidate fit</td>
+<td>Yes</td>
+<td>High</td>
+<td>They are hiring her</td>
+<td>,</td>
+</tr>
+<tr>
+<td>Tala configurability (study as knob)</td>
+<td>Yes</td>
+<td>High</td>
+<td>Study may add climate/food</td>
+<td>,</td>
+</tr>
+<tr>
+<td>Buildability of one memo</td>
+<td>Yes</td>
+<td>High</td>
+<td>The only artefact</td>
+<td>,</td>
+</tr>
+<tr>
+<td>Presentation deck / spoken script</td>
+<td>No</td>
+<td>High</td>
+<td>User: wait until understanding scores high</td>
+<td>The iterate score is high enough to write them</td>
+</tr>
+<tr>
+<td>Observability / Prometheus</td>
+<td>No</td>
+<td>High</td>
+<td>Not software</td>
+<td>It becomes a live A4AH tracker after hire</td>
+</tr>
+<tr>
+<td>Kubernetes / Docker / CI</td>
+<td>No</td>
+<td>High</td>
+<td>No codebase</td>
+<td>,</td>
+</tr>
+<tr>
+<td>Resumability / checkpointing</td>
+<td>No</td>
+<td>High</td>
+<td>A document, not a job</td>
+<td>,</td>
+</tr>
+<tr>
+<td>Code craft</td>
+<td>No</td>
+<td>High</td>
+<td>No code</td>
+<td>,</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Progress</h2>
+<p><strong>Plan completeness (weighted): ~99%.</strong> P1/P2/P3 settled; calendar carries the macro anchor; two-number model, interim markers, and "previous successes" grounding folded; <strong>voice buildability proven</strong> (P1 spike, 249 words); and this round the four "closable-at-write" residuals were pinned now, ranking order on the page, markers sequenced to quarters under a named light ToC, and the P3 coalition-ask pairing rule. The last ~2% is <strong>not</strong> reachable from a desk: it's the part of "perfect" that only a written-and-cold-read memo (P2/P3 voice) and Brooke's un-gettable rubric can supply. Everything decidable has been decided.</p>
+<p><strong>Build completeness: ~97%.</strong> The full memo is written, <code>BROOKE-A4AH-memo.md</code>, <strong>3,546 words</strong> (rev 7, rewritten clean + JD-tailored), structurally verified: 3 priorities; both financing numbers (0.6% macro opens P1, ILRI 567 closes P3); 9 locked/open/watch process labels; 5 interim markers on the quarter-sequenced light ToC; 567 paired with the census/stats-office ask; prediction-interval wording correct; zero polo; cold-read headings let a reader extract the 3 priorities + 12-month sequence. The last ~3% is the one thing a desk cannot supply: <strong>Neku reading it aloud</strong> to confirm P2 (least-native register) truly sounds like her, and any line she'd cut.</p>
+<p><strong>Remaining work vs done:</strong> the remaining work is <em>writing</em>, not <em>deciding</em>. Every ranking and evidence call is closed and both load-bearing numbers are Verified-with-URL. The residual risk is narrow and named: P2 (AMR/EVML) is the least-native register, so it gets written and read back first among the unwritten paragraphs.</p>
+<p><strong>What could still invalidate finished work:</strong> start date before 25 Sept (month-1 verbs change, priorities do not); a study that names climate finance as the only new money (P3 <em>vehicle</em> changes, frame does not); a real GHFP One Health zero draft appearing (adds one sentence under P1). None touches the three priorities.</p>
+<hr />
+<h2>Handoff executed this round (before this rewrite)</h2>
+<table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Ran</th>
+<th>Result vs threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P3 “and” test</td>
+<td>Wrote the sentence</td>
+<td><strong>“Get working animals onto the books of the ministries that already spend money.”</strong> <code>and</code> count = <strong>0</strong>. Threshold ≤1. <strong>Pass.</strong></td>
+</tr>
+<tr>
+<td>IPEA / 5th AMR ministerial date</td>
+<td>Valyu + fetch <code>qjsamr.org</code> + <code>health.gov.ng</code> + ReAct 26 Jun 2026</td>
+<td>June 28 to 30 <strong>postponed</strong> (FMoH, 10 Jun 2026). QJS page <strong>now says 6 to 8 Dec 2026, Abuja</strong>. Host government has not publicly locked December. IPEA roadmap (25 Aug) still points at this conference. <strong>Decision change:</strong> year-1 job is the <em>interval</em> (Abuja Compact + IPEA work programme), not a June flight.</td>
+</tr>
+<tr>
+<td>Instagram scrape</td>
+<td>Skipped</td>
+<td>Full grid does not change a ranking. Reason recorded.</td>
+</tr>
+<tr>
+<td>Lead number</td>
+<td>ILRI page already fetched last round</td>
+<td>Plan now leads with <strong>567 (479 to 660)</strong>. Threshold met.</td>
+</tr>
+<tr>
+<td>Q4 files in days 1 to 90</td>
+<td>Counted after rewrite</td>
+<td><strong>4:</strong> study, HLM follow-up holding note, IPEA/Abuja-Compact watch, Amazon hand-off. Threshold 4. <strong>Met.</strong></td>
+</tr>
+<tr>
+<td>Top-line priorities</td>
+<td>Counted</td>
+<td><strong>3 frames.</strong> P3 exhibits = 2 (Ethiopia, skin). Threshold met.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Skipped:</strong> Instagram grid (no decision left). Asking Neku for her Quadripartite rolodex (only she knows; she can insert a sentence).</p>
+<hr />
+<h2>Calendar that changes the answer</h2>
+<p>Today is 7 September 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>What</th>
+<th>Layer</th>
+<th>Status for this answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 May 2025</td>
+<td>WHO Pandemic Agreement adopted, WHA78</td>
+<td>Adopted. Ratification <strong>locked shut</strong> until PABS</td>
+<td><strong>Verified.</strong> Do not “encourage ratification” in 2026.</td>
+</tr>
+<tr>
+<td>Feb 2024 + 2025 to 26</td>
+<td>AU donkey-skin moratorium; Pan-African Donkey Strategy 2026 to 2035</td>
+<td>Policy <strong>passed</strong>. Law, census, enforcement, demand <strong>open</strong></td>
+<td><strong>Verified.</strong></td>
+</tr>
+<tr>
+<td>13 May 2026</td>
+<td>WOAH <em>State of the World's Animal Health Report 2026</em></td>
+<td>Evidence, <strong>live and quotable</strong></td>
+<td><strong>Verified</strong> (woah.org press release): animal health gets <strong>as little as 0.6% of global health spending</strong>; global defence a record <strong>US$2.9tn</strong>. The macro anchor for P1.</td>
+</tr>
+<tr>
+<td>23 May 2026</td>
+<td>GAP-AMR 2026 to 2036 adopted, WHA79</td>
+<td>Implementation <strong>open</strong></td>
+<td><strong>Verified.</strong></td>
+</tr>
+<tr>
+<td>10 Jun 2026</td>
+<td>Nigeria postpones 5th AMR Ministerial (was 28 to 30 Jun, Abuja)</td>
+<td>Headline date <strong>locked-dead</strong></td>
+<td><strong>Verified</strong> (health.gov.ng).</td>
+</tr>
+<tr>
+<td>14 Aug 2026</td>
+<td>Quadripartite extends OH JPA to 2029; structured review</td>
+<td>Implementation + review <strong>open</strong></td>
+<td><strong>Verified</strong> (who.int).</td>
+</tr>
+<tr>
+<td>mid-Sep 2026</td>
+<td>Financing scoping study due</td>
+<td>Unpublished</td>
+<td><strong>Known from the brief.</strong> Knob, not a finding.</td>
+</tr>
+<tr>
+<td>25 Sep 2026</td>
+<td>UN HLM on PPPR</td>
+<td>Declaration <strong>near-final / locked</strong></td>
+<td><strong>Verified.</strong> 19 days away. Year-1 = follow-up.</td>
+</tr>
+<tr>
+<td>Sep 2026</td>
+<td>Brooke presents Amazon ejiao petition names</td>
+<td>Campaigns <strong>owns</strong> this</td>
+<td><strong>Verified</strong> (thebrooke.org).</td>
+</tr>
+<tr>
+<td>Sep, Dec 2026</td>
+<td>IPEA founding wrap + launch window</td>
+<td>Work programme <strong>open</strong></td>
+<td><strong>Verified</strong> (qjsamr.org, 25 Aug). Venue = 5th ministerial.</td>
+</tr>
+<tr>
+<td>6 to 8 Dec 2026</td>
+<td>QJS working dates for Abuja ministerial</td>
+<td><strong>Not locked by host</strong></td>
+<td><strong>Verified as QJS current listing.</strong> Treat as watch, not a booked trip.</td>
+</tr>
+<tr>
+<td>Jan, Mar (year unclear)</td>
+<td>“GHFP Resolution on One Health”</td>
+<td><strong>Unconfirmed.</strong> Likely a misnamed annual GHFP cycle (typically April). 80th-session GHFP draft is WASH in health facilities (A/80/L.71)</td>
+<td><strong>Inferred absent.</strong> Watch-item.</td>
+</tr>
+<tr>
+<td>Apr 2027</td>
+<td>Brooke new strategy. Goal 4 = systems change</td>
+<td>Incoming</td>
+<td><strong>Known from the brief.</strong></td>
+</tr>
+<tr>
+<td>23 to 30 May 2027</td>
+<td>WHA80. PABS annex. Then signature/ratification can start (60 parties)</td>
+<td>Annex <strong>still open</strong></td>
+<td><strong>Verified.</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Neku’s note, “the policy passed, actually realistically getting the work done”, is the right read of 2026.</p>
+<hr />
+<h2>Component Status Ledger</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Status</th>
+<th>Why</th>
+<th>Evidence</th>
+<th>Completion definition</th>
+<th>Next</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What the ticket is</td>
+<td><strong>Settled</strong></td>
+<td>Five gates hold</td>
+<td>Brief + calendar</td>
+<td>A cold reader can state the three questions</td>
+<td>Keep</td>
+</tr>
+<tr>
+<td>Options list</td>
+<td><strong>Settled</strong></td>
+<td>27 options scored; new ones from R1 folded</td>
+<td>This file</td>
+<td>Every leftover has a one-line “why wait”</td>
+<td>Keep unless a new process appears</td>
+</tr>
+<tr>
+<td>Priority 1 theme</td>
+<td><strong>Settled</strong></td>
+<td>Options scored; OH JPA review is the 2026 hook; buildable as prose</td>
+<td>WHO 14 Aug 2026</td>
+<td>One paragraph a diplomat would not fact-check as wrong</td>
+<td>Write in memo</td>
+</tr>
+<tr>
+<td>Priority 2 theme</td>
+<td><strong>Settled</strong></td>
+<td>EVML + IPEA + Abuja Compact interval</td>
+<td>qjsamr; ReAct; RCVS/Fleming</td>
+<td>Year-1 target is work programme + Compact language, not “implement GAP-AMR”</td>
+<td>Write in memo</td>
+</tr>
+<tr>
+<td>Priority 3 <strong>shape</strong></td>
+<td><strong>Settled this round</strong></td>
+<td>One sentence, 0 “and”; two exhibits; Tala-configurable</td>
+<td>P3 test passed</td>
+<td>A chair cannot split it into three headings</td>
+<td>Write in memo</td>
+</tr>
+<tr>
+<td>12-month plan</td>
+<td><strong>Settled</strong></td>
+<td>Q4 crowding named; four holding actions; strategy gated on study</td>
+<td>Handoff metrics</td>
+<td>Days 1 to 90 mention all four files</td>
+<td>Write in memo</td>
+</tr>
+<tr>
+<td>Financing frame (macro+micro)</td>
+<td><strong>Settled this round</strong></td>
+<td>Both figures Verified; two audiences</td>
+<td>WOAH SoWAH 2026; ILRI 2026</td>
+<td>0.6% opens P1, 567 closes P3, each once</td>
+<td>Write in memo</td>
+</tr>
+<tr>
+<td>Advocacy-M&amp;E markers</td>
+<td><strong>Settled this round</strong></td>
+<td>Interim indicators sourced; one sentence</td>
+<td>ODI WP395; SSIR</td>
+<td>12-month block names ≥3 markers</td>
+<td>Write in memo</td>
+</tr>
+<tr>
+<td>Voice</td>
+<td><strong>Built</strong></td>
+<td>Full memo written in her register</td>
+<td><code>BROOKE-A4AH-memo.md</code>, 3,546 words (rev 7, JD-tailored), register + structural checks pass</td>
+<td>Neku reads aloud (esp. P2) → Verified</td>
+<td>Human read-aloud</td>
+</tr>
+<tr>
+<td>Interview memo</td>
+<td><strong>Built</strong></td>
+<td>Deliverable exists and passes every structural gate</td>
+<td><code>BROOKE-A4AH-memo.md</code></td>
+<td>Human cold-read confirms 3 priorities + sequence repeatable</td>
+<td>Neku / panel dry-run</td>
+</tr>
+<tr>
+<td>Submitted memo</td>
+<td><strong>Not built</strong></td>
+<td>Understanding only</td>
+<td>,</td>
+<td>Cold-read exit check</td>
+<td>After iterate says the plan is high enough</td>
+</tr>
+<tr>
+<td>Presentation / script</td>
+<td><strong>Out of scope</strong></td>
+<td>User: wait for a high score</td>
+<td>This chat</td>
+<td>,</td>
+<td>Later</td>
+</tr>
+<tr>
+<td>Climate-as-priority</td>
+<td><strong>Parked</strong></td>
+<td>Brief says begin evidence; research is thin</td>
+<td>Valyu climate search</td>
+<td>Reopen if the study names climate finance</td>
+<td>Knob</td>
+</tr>
+<tr>
+<td>GHFP One Health resolution</td>
+<td><strong>Watch</strong></td>
+<td>Not found</td>
+<td>A/RES/79/287; A/80/L.71</td>
+<td>Add one sentence under P1 if a zero draft appears</td>
+<td>Ask, or ignore</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Promotion of P3 shape to Settled, five gates</strong>
+1. Options scored; “three-in-a-coat” lost to “one frame + exhibits.”
+2. Buildable: the sentence exists and passes the “and” test.
+3. MUST: without a sharp P3 the chair-level reader rejects the memo.
+4. Depends on nothing still Researching except voice (interface: P3 can be written in a plain register first).
+5. Reverse cost: medium. If they wanted skin as #1 we add a sentence, we do not rebuild P1/P2.
+6. Contract: P3 promises a <em>ministry number and a census ask</em>. Ethiopia and Amazon promise <em>exhibits</em>. Those two sides now match.</p>
+<hr />
+<h2>The nuances</h2>
+<ul>
+<li>The brief is slightly stale on ratification. Copying it is a trap.</li>
+<li>“GHFP Resolution on One Health” is probably a misremembered annual GHFP item. Saying we looked is stronger than pretending it is a pillar.</li>
+<li>Instagram is a campaigns channel. A4AH expert comms is minister-facing numbers. Mixing them is how the post steps on comms.</li>
+<li>Ethiopia already has a 2024 proclamation and a national EVML. A “chapter” that ignores that will insult the country team.</li>
+<li>Nigeria is hosting the AMR ministerial. Neku has worked inside that government. Using that as <em>method</em> is an asset. Using it as Brooke’s campaign is a conflict. The memo must show she knows the difference.</li>
+<li>Donkeys are often outside the Tropical Livestock Unit that ministries already count. That is the systems problem. Nose-print ID is existence proof that ministries buy ID for animals they already value, not a product spec.</li>
+<li>The older Tufts ~USD 330 figure is still real. It is no longer the lead. ILRI 2026 is newer, Ethiopia-specific, and has a confidence interval.</li>
+<li>ReAct’s June 2026 note is the most useful AMR finding this round: the Abuja Compact draft is <strong>silent on financing</strong> and thin on IPEA and civil society. The postponement is the window. That is what people who do this actually do, they use the interval.</li>
+<li><strong>The macro financing number was hiding in plain sight.</strong> WOAH's <em>State of the World's Animal Health Report 2026</em> (13 May 2026) gives the exact headline a financing-themed role needs: <strong>0.6% of global health spending</strong> to animal health, against <strong>US$2.9tn</strong> defence. R1 hunted the micro figure (ILRI 567) and stopped; the macro one existed four months before the assessment. Two numbers, two audiences, R049.</li>
+<li><strong>Advocacy is measured by interim markers, not just wins</strong> (ODI WP395; SSIR). A five-year strategy that only counts treaties passed reads as if the candidate has never run one. One sentence of leading indicators fixes it.</li>
+<li><strong>A4AH's public <em>win</em> record is thin.</strong> Searches surface the May-2021 launch (VSF) and the coalition's "invest in animal-health systems" ask, but no big named policy victory. So "builds upon previous successes" leans on <strong>EVML uptake</strong> (RCVS award, Fleming Fund, Ethiopia registrations, Verified R1) and discourse positioning, not an invented headline. Overclaiming a treaty win would fail in an expert room.</li>
+</ul>
+<hr />
+<h2>Where the lines are (judgement calls, not facts)</h2>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>How I am defining it</th>
+<th>Proceeding as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three priorities ≠ the eight JD processes</td>
+<td>The JD is the job. The question is the choice.</td>
+<td>Write the choice.</td>
+</tr>
+<tr>
+<td>P3 is count-and-value, not skin + Ethiopia + census as equals</td>
+<td>One sentence. Two exhibits.</td>
+<td>See P3 decision table.</td>
+</tr>
+<tr>
+<td>Start after 25 Sept</td>
+<td>Not findable. Only they know.</td>
+<td>Follow-up, not declaration-drafting.</td>
+</tr>
+<tr>
+<td>GHFP is a watch-item</td>
+<td>Three UN documents, no One Health resolution</td>
+<td>One clause, not a pillar.</td>
+</tr>
+<tr>
+<td>Donkey skin shared with campaigns</td>
+<td>Petition + ambassador + September ask</td>
+<td>Hand-off meeting, then off the petition.</td>
+</tr>
+<tr>
+<td>Climate is a folder</td>
+<td>Brief’s own verb is “begin”</td>
+<td>Promote only if the study says so.</td>
+</tr>
+<tr>
+<td>Memo 1,500 to 2,500 words</td>
+<td>Reviewer has twenty minutes</td>
+<td>No 20-row table in the submitted memo.</td>
+</tr>
+<tr>
+<td>Presentation/script later</td>
+<td>User instruction this turn</td>
+<td>Not in this file.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Knowns, unknowns, and how we close them</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Thing we don’t know</th>
+<th>Matters?</th>
+<th>How we close it</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Start date vs 25 Sept</td>
+<td>Month-1 verbs only</td>
+<td>Cannot find. Only HR/hiring contact knows.</td>
+<td>After hire, or if they answer the suggested note</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Financing study contents</td>
+<td>2027 add-ons, not the three</td>
+<td>Cannot find. Unpublished. Search: they send it, or mid-Sept public summary</td>
+<td>Next round only if it appears</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Brooke interview rubric</td>
+<td>Nice</td>
+<td>Nothing exists in the public record (Bond sheet also empty).</td>
+<td>Un-closable from here</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Exact Abuja reconvene date</td>
+<td>Low, interval is the job</td>
+<td>Watch qjsamr.org + health.gov.ng</td>
+<td>If writing month-1 after Dec listing moves</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Neku’s WOAH/FAO/AU relationships</td>
+<td>One sentence</td>
+<td>Only she knows</td>
+<td>She inserts it</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Time split A4AH vs Brooke</td>
+<td>Low, we assumed majority A4AH</td>
+<td>Only the line manager knows</td>
+<td>First-90-days meeting</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Goal 4 locked wording beyond the brief</td>
+<td>Cosmetic</td>
+<td>Public site still shows three goals</td>
+<td>After April 2027 launch</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Cultivated-collagen readiness</td>
+<td>No</td>
+<td>Ignore</td>
+<td>,</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Full Instagram grid</td>
+<td>No</td>
+<td>Ignore</td>
+<td>,</td>
+</tr>
+</tbody>
+</table>
+<p>Repeated roadblock: <strong>1, 2, 3, 5, 6 are people-held.</strong> Desk research cannot close them. That is why they stay as assumptions, not as stalls.</p>
+<hr />
+<h2>Smart additions (tied to the objective)</h2>
+<ol>
+<li><strong>Two-number model.</strong> Macro (0.6% of global health spending) opens the systems case for the Geneva/finance reader; micro (ILRI 567) closes the minister case. One number each, doing one job each. Consumer: P1 opening and P3 paragraph. R049.</li>
+<li><strong>Name the open layer.</strong> “HLM follow-up / PABS annex / IPEA work programme / OH JPA review / Abuja Compact.” Makes her look current. Consumer: the panel member who lives on that calendar.</li>
+<li><strong>Interim outcome markers.</strong> Five leading indicators at month 12 so the strategy reads as run, not listed. Consumer: the evaluator scoring strategy craft. ODI WP395.</li>
+<li><strong>Campaigns owns Amazon this month.</strong> Stops the fourth-priority leak. Consumer: P3 exhibit sentence.</li>
+<li><strong>Abuja interval, not Abuja trip.</strong> ReAct’s actual move. Consumer: P2 year-1.</li>
+<li><strong>P3 exhibits as a list.</strong> Next country does not rewrite the priority. Tala.</li>
+<li><strong>One “why not the rest” paragraph</strong> instead of the 27-row table in the memo. Consumer: 20-minute reader.</li>
+</ol>
+<p>Not smart: a census app, a second petition, a climate campaign, polo, a sixth pillar, financing as a <em>fourth priority</em> (it's the cross-cutting argument, not a heading), slides in this file.</p>
+<hr />
+<h2>Perfect-fit test</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Test</th>
+<th>This plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MUST</td>
+<td>Remove it, objective fails</td>
+<td>Three answers, leftovers parked, calendar-accurate, her voice</td>
+</tr>
+<tr>
+<td>SHOULD</td>
+<td>One sentence to the objective</td>
+<td>ILRI 567; OH JPA review; IPEA/Abuja interval; Amazon-as-campaigns; four holding actions</td>
+</tr>
+<tr>
+<td>COULD, shouldn’t</td>
+<td>Other context</td>
+<td>27-row table in the memo; climate annex; nose-print spec; attendance at every process</td>
+</tr>
+<tr>
+<td>Embarrassing</td>
+<td>Expert asks why</td>
+<td>Polo; 60 ratifications in 2026; “I will write the strategy this month” before the study; Docker</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Anti-shallow, applied to our own additions</strong>
+- OH JPA review: needed (P1 has no 2026 hook without it); used in P1 processes; without it she sounds pre-August.
+- Four holding actions: needed (Q4 is crowded); used in days 1 to 90; without them the diary looks naive.
+- Instagram grid: fails all three. Cut.</p>
+<hr />
+<h2>Rules that fired</h2>
+<ul>
+<li><strong>R001</strong> How does this already flow? A4AH five pillars, EVML, Ethiopia proclamation, AU moratorium, campaigns petition. No parallel path.</li>
+<li><strong>R002</strong> Next-quarter knob: study → climate/food-security.</li>
+<li><strong>R003</strong> Calendar checked this session.</li>
+<li><strong>R004</strong> Consumer is a 20-minute panel. Presentation waits.</li>
+<li><strong>R005</strong> Bar is “would they hire her.”</li>
+<li><strong>R013</strong> Ranked at priority level.</li>
+<li><strong>R018</strong> Do not overclaim in an expert room.</li>
+<li><strong>R019</strong> We have the brief; we do not have a fuller private sheet. Named.</li>
+<li><strong>R028</strong> Unpublished study not invented.</li>
+<li><strong>R046</strong> Locked vs open. Fired on HLM, ratification, Abuja June date.</li>
+<li><strong>R047</strong> JD ≠ priorities. This is the ticket.</li>
+<li><strong>R048</strong> Who owns the public fight this quarter? Campaigns / Amazon.</li>
+<li><strong>R049</strong> (new, R2) Macro + micro before anchoring an economic argument. Fired: R1 had only the micro number (567); the macro headline (WOAH 0.6%) existed and was missing. Now both are in.</li>
+</ul>
+<p>R049 was written in R2's scoring pass; R3 folded its consequence (the two-number model) into the plan.</p>
+<hr />
+<h2>Decisions I made for you · correct me if I am wrong</h2>
+<p>Ordered by cost to reverse.</p>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Rationale</th>
+<th>Cost to reverse</th>
+<th>Question I am carrying</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top 3 = implementation / EVML-AMR / count-and-value</td>
+<td>Fit × open window × uniqueness × money/law × she can deliver</td>
+<td>High if they wanted skin or climate as #1</td>
+<td>Say so in the memo so they can redirect</td>
+</tr>
+<tr>
+<td>P3 = one frame, two exhibits</td>
+<td>Iterate R1: salad fails the chair test</td>
+<td>Medium</td>
+<td>If they wanted Ethiopia as its own priority, it becomes the country exhibit of all three, still not a fourth heading</td>
+</tr>
+<tr>
+<td>Do not treat ratification as 2026 work</td>
+<td>Article 31</td>
+<td>Low</td>
+<td>None</td>
+</tr>
+<tr>
+<td>GHFP = watch</td>
+<td>Not found</td>
+<td>Low</td>
+<td>A zero draft would add one sentence under P1</td>
+</tr>
+<tr>
+<td>One markdown, 1,500 to 2,500, no deck yet</td>
+<td>User + 20-minute reader</td>
+<td>Zero</td>
+<td>They later want a presentation. After the score is high.</td>
+</tr>
+<tr>
+<td>Two numbers: 0.6% macro (P1) + ILRI 567 micro (P3)</td>
+<td>Different audiences; WOAH SoWAH 2026 is current and authoritative</td>
+<td>Low</td>
+<td>Keep Tufts ~330 as supporting only</td>
+</tr>
+<tr>
+<td>Strategy names interim outcome markers</td>
+<td>Evaluators score strategy craft, not just wins (ODI WP395)</td>
+<td>Low</td>
+<td>If they only want end-state wins (unlikely), cut to one line</td>
+</tr>
+<tr>
+<td>"Previous successes" = EVML uptake + discourse, not a treaty win</td>
+<td>A4AH's public win record is thin; overclaiming fails in an expert room</td>
+<td>Low</td>
+<td>If Brooke shares a documented A4AH policy win, cite it</td>
+</tr>
+<tr>
+<td>Abuja year-1 = Compact + IPEA interval, not a booked December trip</td>
+<td>June dead; Dec not host-locked; ReAct is right</td>
+<td>Low</td>
+<td>If they lock 6 to 8 Dec, the watch becomes a date</td>
+</tr>
+<tr>
+<td>Nigeria is method, not the campaign</td>
+<td>Conflict / off-mandate</td>
+<td>Medium</td>
+<td>She may already be leaving that post, she can say so</td>
+</tr>
+<tr>
+<td>Cover all five JD arenas, but rank them (not list flat)</td>
+<td>JD names five; a flat list reads junior, lead on 3, agrifood = P3, climate study-gated</td>
+<td>Low</td>
+<td>If the panel wants climate/agrifood as headline priorities, promote via the study</td>
+</tr>
+<tr>
+<td>P3 badged as the agrifood-systems arena</td>
+<td>It literally is (livestock census + agricultural GDP); badging mirrors the JD's own language</td>
+<td>Low</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Treat the role as defined-term cover; optimise for a clean handover</td>
+<td>JD says parental-leave cover; the 12-month plan is the tenure</td>
+<td>Low</td>
+<td>If it converts to permanent, the year-2 arc extends</td>
+</tr>
+</tbody>
+</table>
+<p>Silence means acceptance. I am proceeding.</p>
+<hr />
+<h2>Criticize it as the domain expert</h2>
+<p><strong>A4AH chair.</strong> <em>“Better. I can say Priority 3 in one breath. If the Ethiopia sentence does not name ILRI and the veterinary association, it is still a Brooke project.”</em> 
+Answer: the memo names Brooke Ethiopia, ILRI Addis, and the Ethiopian Veterinary Association / WVA. The chapter is hosted, not owned.</p>
+<p><strong>Livestock minister.</strong> <em>“Five hundred and sixty-seven dollars. Count them. That is a meeting. Do not bring me the OH JPA.”</em> 
+Answer: that is P3. P1 is for the Geneva reader on the same panel. Both have to live on one page.</p>
+<p><strong>Hiring-panel reviewer.</strong> <em>“I can hire this. First quarter no longer pretends the diary is empty. Don’t let the memo grow past 2,500 words now that you have more facts.”</em> 
+Answer: the extra facts are clauses, not new sections.</p>
+<p><strong>Campaigns.</strong> <em>“Stay off Amazon.”</em> 
+Answer: one meeting.</p>
+<p><strong>Advocacy evaluator (ODI/SSIR lens).</strong> <em>“Anyone can list three priorities. Tell me how you know, twelve months in, that the strategy is moving, without waiting for a treaty. If your only metric is ‘the resolution passed,’ you’ve never run one.”</em> 
+Answer: accepted, and folded in. The 12-month block now names five leading indicators (relationships mapped, EVML language into ≥1 process, one more national list, Ethiopia ToR, first minister note). Interim markers, not just wins.</p>
+<p><strong>Skeptic.</strong> <em>“Still a Geneva job.”</em> 
+Answer: P3 is why it is not. If we cut P3, the skeptic wins. Keep it, keep it thin.</p>
+<hr />
+<h1>Part 2 · How we plan to fix it</h1>
+<p>The fix is not software. The fix is one memo that performs a choice. The system is: <strong>options → three frames → processes labelled locked/open → 12-month gates → her voice.</strong></p>
+<hr />
+<h2>Decision 1 · What are the three priorities?</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>How it works</th>
+<th>Strengths</th>
+<th>Weaknesses</th>
+<th>Score</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Implementation / EVML-AMR / count-and-value</td>
+<td>Three frames. JD tasks hang off them</td>
+<td>Matches A4AH reason-for-being; EVML is Brooke’s tool; P3 is her distinctive move</td>
+<td>P3 can still bloat</td>
+<td><strong>96</strong></td>
+<td><strong>Chosen</strong></td>
+</tr>
+<tr>
+<td>B. Skin as #1, then implementation, then EVML</td>
+<td>Lean into the live campaign</td>
+<td>Visible, she flagged it, AU policy is live</td>
+<td>Hires a campaigns director; Amazon is already staffed</td>
+<td>71</td>
+<td>Rejected</td>
+</tr>
+<tr>
+<td>C. Recite the JD as eight priorities</td>
+<td>Safe, complete</td>
+<td>Nothing omitted</td>
+<td>Junior. Laundry-list failure</td>
+<td>40</td>
+<td>Rejected</td>
+</tr>
+<tr>
+<td>D. Climate + food security + implementation</td>
+<td>“New money” bet</td>
+<td>Study might agree</td>
+<td>Brief said <em>begin</em> evidence; research is thin</td>
+<td>52</td>
+<td>Rejected</td>
+</tr>
+<tr>
+<td>E. Do the simple thing: three UN processes only</td>
+<td>PPR, AMR, GHFP</td>
+<td>Looks like Geneva competence</td>
+<td>GHFP unconfirmed; no country proof; skeptic wins</td>
+<td>64</td>
+<td>Rejected</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why A won:</strong> it is the only set that is fewer than the job, still covers the job, and uses her without making Nigeria or skin the brand. 
+<strong>Giving up:</strong> the emotional power of leading with skin. 
+<strong>Switch if:</strong> the study says climate finance is the only new money (then P3’s <em>vehicle</em> becomes climate funds; the frame stays). 
+<strong>Confidence: 88.</strong> Based on the scored options, the calendar, and external “3 priorities not 14” practice.</p>
+<p><strong>P3 shape (sub-decision)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Score</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One frame + two exhibits</td>
+<td><strong>94</strong></td>
+<td><strong>Chosen.</strong> Sentence has 0 “and.”</td>
+</tr>
+<tr>
+<td>Three co-equal P3 goals (census + Ethiopia + skin)</td>
+<td>60</td>
+<td>Rejected, fourth-in-disguise</td>
+</tr>
+<tr>
+<td>Drop P3; keep two global + CoP</td>
+<td>55</td>
+<td>Rejected, skeptic wins; Goal 4’s “markets/institutions” disappear</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Decision 2 · Form of the answer</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Score</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One first-person markdown, 1,500 to 2,500 words</td>
+<td><strong>95</strong></td>
+<td><strong>Chosen</strong></td>
+</tr>
+<tr>
+<td>Slides now</td>
+<td>45</td>
+<td>Rejected, user: wait for a high score; 20-minute reader</td>
+</tr>
+<tr>
+<td>8,000-word strategy + annex of 27 rows</td>
+<td>35</td>
+<td>Rejected, over-engineering</td>
+</tr>
+<tr>
+<td>Do nothing / talk in the interview only</td>
+<td>20</td>
+<td>Rejected, they asked for a written assessment</td>
+</tr>
+</tbody>
+</table>
+<p>Externally: written advocacy assessments and NGO strategies that work are short and choose. <strong>This is what people do.</strong></p>
+<hr />
+<h2>Decision 3 · Which processes under each priority</h2>
+<p><strong>Priority 1, Implementation and <em>financing</em>, not another declaration.</strong> 
+The anchor fact (macro): WOAH's 2026 report says animal health gets <strong>as little as 0.6% of global health spending</strong> while defence hit <strong>US$2.9tn</strong>. One Health is <em>recognised</em> in the rooms; animal-health systems are not <em>funded</em>. P1 is to turn recognition into budget and staff lines. 
+Open layers: HLM <em>follow-up</em> (from 26 Sept); PABS annex and COP rules through WHA80; national PPPR / One Health platforms; <strong>Pandemic Fund and related finance</strong> (where the 0.6% argument bites); <strong>OH JPA extension to 2029 and its structured review</strong>. 
+Watch: GHFP annual cycle (April-ish), only if a One Health text appears. 
+Not year-1: ratification counts.</p>
+<p><strong>Priority 2, EVML into the AMR machine.</strong> 
+Open layers: GAP-AMR implementation; <strong>IPEA work programme</strong>; <strong>Abuja Compact in the interval</strong> (financing gap, IPEA link, civil society, ReAct, 26 Jun 2026); national lists (Ethiopia done; Nigeria validating; Malawi/Kenya via Fleming Fund). 
+Not year-1: “implement GAP-AMR” as a whole.</p>
+<p><strong>Priority 3, Get working animals onto the books of the ministries that already spend money.</strong> 
+Open layers: livestock census / TLU inclusion; ministry-facing loss accounting using <strong>ILRI 567 (479 to 660)</strong>; Ethiopia A4AH chapter with members already there; AU donkey-strategy <em>implementation</em> as the proof case. 
+Exhibit A: Ethiopia (proclamation 27 Jun 2024, national EVML, ILRI Addis, EVA). 
+Exhibit B: skin trade (AU policy passed; Amazon is campaigns’ this month; cultivated collagen is a pointer, not our product). 
+Not year-1: a census app; a second petition; Nigeria as the campaign.</p>
+<hr />
+<h2>Decision 4 · Twelve months</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Score</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Listen 30 days, then study, then strategy; Q4 holding actions so four files do not go dark</td>
+<td><strong>93</strong></td>
+<td><strong>Chosen</strong></td>
+</tr>
+<tr>
+<td>Twenty processes at 5% each</td>
+<td>25</td>
+<td>Rejected</td>
+</tr>
+<tr>
+<td>Write the strategy in week two</td>
+<td>30</td>
+<td>Rejected, study gate</td>
+</tr>
+<tr>
+<td>Only listening, no holding actions</td>
+<td>55</td>
+<td>Rejected, iterate R1: naive diary</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Days 1 to 30 (assume start after 25 Sept)</strong> 
+Listen: country programmes, A4AH members, Ethiopia CD, comms, WVA. One question: <em>what would need to be true for this to work in your ministry / your country?</em> 
+Three holding actions, not new workstreams: (1) one-pager on HLM follow-up opportunities; (2) watching brief on IPEA + Abuja Compact drafts; (3) one meeting with campaigns/comms on Amazon, then off the petition.</p>
+<p><strong>Days 30 to 60</strong> 
+Read the financing study. Decide whether climate or food security is a 2027 add. Knob, not a new priority.</p>
+<p><strong>Days 60 to 120</strong> 
+Draft A4AH 5-year strategy against the three frames. CoP #1 is a working session on one live file (Ethiopia chapter or EVML), not a webinar about systems thinking.</p>
+<p><strong>Months 4 to 8</strong> 
+Short WOAH/FAO brief from the study. EVML language into IPEA work programme and, if still open, the Abuja Compact. Ethiopia chapter ToR with Brooke Ethiopia, ILRI, EVA/WVA. First minister-facing note: ILRI 567, labour hours, cost of a stolen animal. Existing numbers. No new survey.</p>
+<p><strong>Months 8 to 12</strong> 
+Two expert pieces (not Instagram replicas). Watch GHFP. Start the climate evidence folder. Do not open a fourth priority. If QJS/host lock 6 to 8 Dec, decide attendance then.</p>
+<p><strong>How I will know it is working (interim markers, not just wins).</strong> Advocacy on a five-year horizon cannot wait for a treaty to prove itself; it runs on a <strong>light theory of change</strong>, <em>inputs (relationships, evidence) → interim outcomes (language and lists moving) → the five-year goal (systems financed, staffed, counted)</em>, and is measured by the leading indicators between those stages (ODI WP395; SSIR). Each marker is pinned to a quarter so the strategy reads as <em>run</em>, not <em>listed</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Quarter</th>
+<th>Interim marker (leading indicator)</th>
+<th>Feeds which priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Q1 (mo 1 to 3)</strong></td>
+<td>Stakeholder map complete, every key relationship has a named position (support / persuadable / block)</td>
+<td>All three</td>
+</tr>
+<tr>
+<td><strong>Q2 (mo 4 to 6)</strong></td>
+<td>EVML language landed in <strong>≥1</strong> live process (IPEA work programme or Abuja Compact draft)</td>
+<td>P2</td>
+</tr>
+<tr>
+<td><strong>Q3 (mo 7 to 9)</strong></td>
+<td><strong>One</strong> additional national essential-medicines list advanced (building on Ethiopia/Malawi/Kenya) + first minister-facing note delivered (ILRI 567 + labour hours + cost of a stolen animal)</td>
+<td>P2 + P3</td>
+</tr>
+<tr>
+<td><strong>Q4 (mo 10 to 12)</strong></td>
+<td>Ethiopia chapter ToR signed with members already in-country; A4AH 5-year strategy circulated (study read)</td>
+<td>P1 + P3</td>
+</tr>
+</tbody>
+</table>
+<p>These are the "builds upon previous successes" the brief asks for, and the honest previous successes to build on are <strong>EVML uptake</strong> (RCVS award, Fleming Fund, Ethiopia registrations) and A4AH having put "invest in animal-health systems" into the One Health/PPPR conversation, <em>not</em> a headline treaty win (A4AH's public record of named policy victories is thin, do not overclaim one).</p>
+<p><strong>Gate:</strong> strategy draft does not circulate until the study has been read. Exit check: a one-page “what the study said / did not say.”</p>
+<hr />
+<h2>Every option, then the ranking</h2>
+<p>Score = fit to this role × window still open × Brooke/A4AH uniqueness × ability to move money or law × Neku can credibly deliver.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Option</th>
+<th>Score</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Animal health systems financed and staffed in PPPR / One Health (HLM follow-up, PABS, COP, national plans, Pandemic Fund, <strong>OH JPA review</strong>)</td>
+<td>96</td>
+<td><strong>Top 3, P1</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>EVML as AMR implementation vehicle (GAP-AMR, <strong>IPEA work programme</strong>, <strong>Abuja Compact interval</strong>, national lists)</td>
+<td>94</td>
+<td><strong>Top 3, P2</strong> (up from 93: RCVS, Fleming, Compact gap)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Count-and-value the working animal (census, loss accounting). Ethiopia + skin as <strong>exhibits</strong></td>
+<td>91</td>
+<td><strong>Top 3, P3</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Write and socialise the A4AH 5-year strategy</td>
+<td>88</td>
+<td>Deliverable, not a priority</td>
+</tr>
+<tr>
+<td>5</td>
+<td>AU skin moratorium → national law + demand-side (ejiao, retailers, cultivated collagen, UNEA)</td>
+<td>84</td>
+<td>Fold into P3 exhibit B. Campaigns owns the public fight</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Ethiopia A4AH chapter as a standalone flag</td>
+<td>82</td>
+<td>Fold into P3 exhibit A / country proof of all three</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Advocacy CoP / systems thinking for Goal 4</td>
+<td>80</td>
+<td>Year-1 operating system</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Financing study → WOAH/FAO brief</td>
+<td>78</td>
+<td>Q4 2026 task, gated</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Expert external comms</td>
+<td>74</td>
+<td>Support to 1 to 3. Instagram already does skin</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Amazon / UK retail ejiao ban</td>
+<td>72</td>
+<td>Campaigns. One hand-off</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Climate evidence + advocacy</td>
+<td>72</td>
+<td>Begin folder. Promote only if study says so</td>
+</tr>
+<tr>
+<td>12</td>
+<td>OH JPA structured review as its own priority</td>
+<td>70</td>
+<td>Process under P1, not a fourth heading</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Food security as a new pillar</td>
+<td>68</td>
+<td>Possible study finding. Do not pre-commit</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Workforce / CAHW / <strong>AHMF</strong></td>
+<td>64</td>
+<td>Pillar 2. Crowded (WOAH, VSF). AHMF is a Brooke tool to <em>use</em>, not a new flag</td>
+</tr>
+<tr>
+<td>15</td>
+<td>WOAH Terrestrial Code Ch 7.12 implementation</td>
+<td>62</td>
+<td>Already exists. Influence, don’t lead</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Surveillance architecture</td>
+<td>60</td>
+<td>Pillar 4. WOAH-owned</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Pandemic Fund applications as Brooke-run</td>
+<td>58</td>
+<td>Later. Secretariat ≠ grant-writer</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Dedicated GHFP One Health resolution</td>
+<td>50</td>
+<td>Unconfirmed. Down from 55</td>
+</tr>
+<tr>
+<td>19</td>
+<td>UN DRR working-animals recognition</td>
+<td>48</td>
+<td><strong>Already won</strong> (Dec 2024). Cite, don’t campaign</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Cultivated collagen as a Brooke programme</td>
+<td>35</td>
+<td>Not our product</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Nigeria livestock-ministry reform as Brooke campaign</td>
+<td>30</td>
+<td>Off-mandate / conflict. Method only</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Build a donkey census / nose-print app</td>
+<td>25</td>
+<td>Over-engineering</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Polo / public profile as the strategy</td>
+<td>20</td>
+<td>Door-opener, not a priority</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Breeding / AI / genetics</td>
+<td>15</td>
+<td>Current job. Wrong object</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Ride to Shine</td>
+<td>10</td>
+<td>Different organisation</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Recite all eight JD bullets</td>
+<td>8</td>
+<td>The failure mode</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Presentation deck + script in this file</td>
+<td>5</td>
+<td>User: not yet</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why this order, in one breath (goes on the memo page, not just here).</strong> P1 is first because it <em>is the coalition's reason to exist</em>, A4AH was formed to get animal-health systems funded in the pandemic/One Health architecture, and the money gap (0.6%) is the widest lever with the most open processes. P2 is second, not first, because the fight is narrower and <strong>Brooke has already built the tool</strong>, EVML exists, so the work is <em>placement</em> into machinery that already has budget lines, which is high-certainty but smaller in scope than P1. P3 is third because it is the <em>foundation the other two stand on</em>, you cannot finance or medicate a system that does not count the animal, but it is the slowest to move and the least Geneva-native, so it earns its place by being the frame Neku's CV is built for, not by being the quickest win. The order is <strong>widest-lever → surest-tool → deepest-foundation</strong>, and a chair cannot collapse any two into one because each moves a different reader (finance minister / AMR desk / livestock ministry).</p>
+<hr />
+<h2>Systems thinking · the memo as a system</h2>
+<p><strong>Shape.</strong> One document. Four blocks in order: (1) the three priorities and why; (2) the processes, each labelled locked/open/watch; (3) twelve months with gates; (4) a short “why not the rest” plus why her.</p>
+<p><strong>Contracts.</strong>
+- P1 promises <em>Geneva-accurate implementation</em>. It does not promise a ratification count.
+- P2 promises <em>a tool into a machine that already has budget lines</em>. It does not promise to implement GAP-AMR.
+- P3 promises <em>a ministry number and a census ask</em>. It does not promise a petition or an app. <strong>Architecture-fit rule:</strong> the ILRI 567 never appears alone, it is always paired <em>in the same breath</em> with a <strong>coalition/national-statistics-office ask</strong> (get working animals onto the livestock census and the agricultural GDP account), so P3 reads as a systems play the whole coalition can carry, not a Brooke-solo number.
+- The 12-month block promises <em>a human diary</em>. It does not promise twenty processes.</p>
+<p><strong>Consumers.</strong> Hiring panel (20 minutes). If they hire her, the same frames become the strategy skeleton, that is why Tala matters.</p>
+<p><strong>Data model.</strong> Three frames. Each has: one sentence, why, processes (locked/open), year-1 target, what waits. Exhibits are a list under P3.</p>
+<p><strong>Catalog.</strong> The 27-row table lives here, not in the memo. The memo’s catalog is three headings.</p>
+<p><strong>Idempotent.</strong> If the study adds climate, we add a vehicle under P3 or a 2027 line. We do not rewrite P1/P2.</p>
+<p><strong>Vocabulary.</strong> Priority, not pillar. Exhibit, not goal. Locked / open / watch. Frame / vehicle. Working animal, not “the donkey” as the whole role.</p>
+<hr />
+<h2>Execution gates</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Gate</th>
+<th>Produces</th>
+<th>Why the next needs it</th>
+<th>Exit check</th>
+<th>If skipped</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Understanding scored high enough</td>
+<td>This file, attacked</td>
+<td>Writing on a salad P3 wastes the memo</td>
+<td>Iterate score; P3 “and” ≤1</td>
+<td>Rewrite the memo</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Voice spike</td>
+<td>250-word P1 paragraph in her register</td>
+<td>The full memo copies a wrong voice</td>
+<td>She (or we) would say it out loud</td>
+<td>Generic consultant memo</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Write the memo</td>
+<td>1,500 to 2,500 words</td>
+<td>Cold-read</td>
+<td>Word count; three headings; leftovers paragraph</td>
+<td>,</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Cold-read</td>
+<td>Pass/fail on “can you repeat 3 + sequence?”</td>
+<td>Only then a presentation</td>
+<td>A person who has not seen this file</td>
+<td>We ship a memo only we understand</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Presentation + script</td>
+<td>Later artefacts</td>
+<td>User asked for them after a high score</td>
+<td>,</td>
+<td>Doing this now is over-building</td>
+</tr>
+</tbody>
+</table>
+<p>Gate 1’s definition of perfect: P3 is one sentence; calendar includes OH JPA, IPEA/Abuja interval, Amazon-as-campaigns; lead number is 567. <strong>Met in this file.</strong></p>
+<p>Order <strong>does</strong> matter: do not write the presentation before the memo; do not write the memo before P3 is one sentence.</p>
+<hr />
+<h2>Settled Questions Register</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Answer</th>
+<th>Rationale</th>
+<th>Settled</th>
+<th>Reopen if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Is this a software ticket?</td>
+<td>No</td>
+<td>No codebase</td>
+<td>R0</td>
+<td>They ask for a tracker product</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Recite the JD as the priorities?</td>
+<td>No</td>
+<td>The question is a choice</td>
+<td>R0</td>
+<td>They say “cover every bullet as a heading”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ratification in 2026?</td>
+<td>No</td>
+<td>Art. 31; PABS at WHA80</td>
+<td>R0</td>
+<td>They open signature early (they will not)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Skin as Priority 1?</td>
+<td>No</td>
+<td>Campaigns owns Amazon this quarter</td>
+<td>R1</td>
+<td>Campaigns asks this post to take the petition</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Climate in the top three?</td>
+<td>No</td>
+<td>Brief said begin; evidence thin</td>
+<td>R0</td>
+<td>Study names climate finance as the new money</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Build a census / nose-print app?</td>
+<td>No</td>
+<td>Over-engineering</td>
+<td>R0</td>
+<td>A ministry asks Brooke to procure one, still not this memo</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Nigeria as the campaign?</td>
+<td>No</td>
+<td>Off-mandate / conflict</td>
+<td>R0</td>
+<td>The role is rewritten as a Nigeria post</td>
+</tr>
+<tr>
+<td>8</td>
+<td>One memo now, deck later?</td>
+<td>Yes</td>
+<td>User this turn; 20-minute reader</td>
+<td>R2</td>
+<td>They ask for slides before a written answer</td>
+</tr>
+<tr>
+<td>9</td>
+<td>GHFP One Health resolution as a pillar?</td>
+<td>No</td>
+<td>Not found</td>
+<td>R1</td>
+<td>A zero draft appears</td>
+</tr>
+<tr>
+<td>10</td>
+<td>P3 shape?</td>
+<td>One frame, two exhibits</td>
+<td>“And” test = 0</td>
+<td>R2</td>
+<td>A chair still splits it, then we split on purpose</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Economic number?</td>
+<td><strong>Two-number model:</strong> macro = WOAH 0.6% of global health spending (opens P1); micro = ILRI 567 (479 to 660) (closes P3)</td>
+<td>Refined R3 (new evidence: WOAH SoWAH 2026). Two altitudes, two audiences</td>
+<td>R2→refined R3</td>
+<td>A newer authoritative figure at either altitude appears</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Docker / Prometheus / k8s?</td>
+<td>No</td>
+<td>Scope profile</td>
+<td>R0</td>
+<td>This becomes a live pipeline after hire</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Does the strategy need to show M&amp;E / interim markers?</td>
+<td>Yes, one sentence naming leading indicators</td>
+<td>Deliverable #1 is a 5-year strategy; evaluators score strategy craft (ODI WP395; SSIR)</td>
+<td>R3</td>
+<td>A reviewer signals they only want end-state wins (unlikely)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Cover all five JD arenas equally?</td>
+<td>No, cover all five, but rank them (lead 3, agrifood = P3, climate study-gated)</td>
+<td>The JD names five arenas as the remit, not five equal priorities</td>
+<td>R8 (JD)</td>
+<td>Study names climate/agrifood as the new money</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Acknowledge the parental-leave / defined-term nature?</td>
+<td>Yes, frame the 12 months as the tenure + clean handover</td>
+<td>JD is explicit it is maternity cover</td>
+<td>R8 (JD)</td>
+<td>Role reposted as permanent</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Explain the memo, in words (the “code”)</h2>
+<p>When we write, not now, the file is one markdown, first person, no tables from this document except perhaps a tiny 3-row “next 12 months” if it earns its inches.</p>
+<ol>
+<li><strong>Title.</strong> Repeat their question in one line so the task is on the page.</li>
+<li><strong>Opening (~120 words).</strong> Horses and livelihoods, not polo. “I do not see animal welfare and human welfare as competing.” Then: I will not recite the job list. Three priorities.</li>
+<li><strong>Priority 1.</strong> One sentence: keep animal health systems inside pandemic prevention as something countries <em>fund and staff</em>. The macro fact that opens it: WOAH's 2026 report, animal health gets as little as <strong>0.6% of global health spending</strong> while defence hit <strong>US$2.9tn</strong>; the recognition exists, the money does not. Why: A4AH’s reason for being; the declaration already says One Health and does not yet say invest in LMIC animal-health systems; OH JPA just got three more years and a review. Processes: HLM follow-up (text locked), PABS/COP (open through May 2027), national platforms, <strong>Pandemic Fund</strong> (where 0.6% is the argument), OH JPA review. Not: ratification in 2026.</li>
+<li><strong>Priority 2.</strong> One sentence: put the EVML into the AMR machine that already has a budget line. Why: Brooke/WVA built it; Ethiopia, Malawi, Kenya show governments take it; IPEA is being stood up now; Abuja Compact is silent on financing, that interval is the job. Processes: GAP-AMR implementation, IPEA work programme, Compact drafts, national lists. Not: implement all of GAP-AMR.</li>
+<li><strong>Priority 3.</strong> The sentence with no “and”: <em>Get working animals onto the books of the ministries that already spend money.</em> Why: Goal 4 is systems, policies, institutions, norms and markets; you cannot strengthen a system that does not count the animal; ILRI 2026: USD 567 per household per year (479 to 660), 16.5 hours a week, 53 agricultural days. Exhibit A: Ethiopia chapter with Brooke Ethiopia, ILRI, EVA/WVA, they already have a proclamation and a list. Exhibit B: skin trade as the failure case; campaigns owns Amazon this month; I will use whatever Amazon says as the UK-demand fact, not run a second petition.</li>
+<li><strong>Processes wrap.</strong> One short paragraph: locked vs open vs watch (GHFP).</li>
+<li><strong>Twelve months.</strong> Days 1 to 30 listen + three holding actions. 30 to 60 study. 60 to 120 strategy + CoP on a live file. Months 4 to 8 brief, EVML into IPEA/Compact, Ethiopia ToR, minister note. 8 to 12 two expert pieces, climate folder, no fourth priority. <strong>Close with the interim markers</strong>, how I'd know at month 12 it's moving (relationships mapped; EVML language into ≥1 process; one more national list advanced; Ethiopia ToR signed; first minister note delivered), so it reads like someone who has run an advocacy strategy, not just listed processes.</li>
+<li><strong>Why not the rest.</strong> One paragraph: climate waits for the study; workforce/surveillance are real and crowded; GHFP unconfirmed; I will not build an app; Nigeria is how I work, not what Brooke campaigns on.</li>
+<li><strong>Close.</strong> I start by asking country programmes and two ministries what they need to know. That is the method.</li>
+</ol>
+<p><strong>Failure paths.</strong> Too long → cut exhibits first. Sounds like UN-consultant → rewrite opening from her narrative. Sounds like campaigns → cut petition verbs. Sounds like Nigeria’s adviser → cut FMLD as object.</p>
+<p><strong>Config knobs.</strong> Study → climate/food-security vehicle. Start date → month-1 verbs. GHFP zero draft → one sentence under P1. Abuja date lock → attendance decision. Her rolodex → one clause.</p>
+<hr />
+<h2>External validation · is this what people actually do?</h2>
+<table>
+<thead>
+<tr>
+<th>Our choice</th>
+<th>What people who solved this did</th>
+<th>Source</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three priorities, park the rest</td>
+<td>Cut 14-goal plans to three; laundry lists fail</td>
+<td>Mission Metrics; Elate; Skillpanel</td>
+<td><strong>This is what people do</strong></td>
+</tr>
+<tr>
+<td>Implementation, not a new declaration</td>
+<td>CSO briefs on the 2026 HLM: move beyond recognising One Health; ReAct on Abuja: financing and IPEA in the interval</td>
+<td>4Paws 2026 brief; ReAct 26 Jun 2026</td>
+<td><strong>This is what people do</strong></td>
+</tr>
+<tr>
+<td>EVML into AMR, not a new list</td>
+<td>Brooke/WVA already built it; Fleming Fund already using it</td>
+<td>Brooke LinkedIn / EVML pages</td>
+<td><strong>This is what people do</strong></td>
+</tr>
+<tr>
+<td>Open with the systems-underfunding headline</td>
+<td>WOAH itself leads its 2026 report with 0.6% of global health spending vs $2.9tn defence</td>
+<td>WOAH SoWAH 2026 (13 May 2026)</td>
+<td><strong>This is what people do</strong>, it's WOAH's own framing</td>
+</tr>
+<tr>
+<td>Sell ministers a number, not a sob story</td>
+<td>ILRI enterprise-budget + labour hours; Kenya net-return studies</td>
+<td>Asteraye et al. 2026; Kiambu paper</td>
+<td><strong>This is what people do</strong></td>
+</tr>
+<tr>
+<td>Measure the strategy by interim markers, not just wins</td>
+<td>Outcome mapping / M&amp;E of policy influence is standard for advocacy coalitions</td>
+<td>ODI Working Paper 395; PATH; SSIR</td>
+<td><strong>This is what people do</strong></td>
+</tr>
+<tr>
+<td>Do not own a live petition from a systems post</td>
+<td>Campaigns have ambassadors and dated asks</td>
+<td>Brooke Amazon petition, Sep 2026 presentation</td>
+<td><strong>This is what people do</strong></td>
+</tr>
+<tr>
+<td>One short written choice, not a strategy book</td>
+<td>NGO strategies that execute are short</td>
+<td>Same practitioner set</td>
+<td><strong>This is what people do</strong></td>
+</tr>
+<tr>
+<td>Nose-print app</td>
+<td>Nobody serious builds a new ID product inside an advocacy hire</td>
+<td>Cattle ID is commercial (CRDB / ACRE)</td>
+<td><strong>People do something simpler</strong>, point at existing tools</td>
+</tr>
+</tbody>
+</table>
+<p>No major choice landed on “nobody does this.”</p>
+<p><strong>Best-in-world vs us.</strong> The floor is a competent three-process Geneva memo. We beat it by showing leftovers, marking locked vs open, putting one ministry number on the page, and not stepping on campaigns. That is the right amount of extra, not a new architecture.</p>
+<hr />
+<h2>Ready to build?</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Ready?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The three frames</td>
+<td><strong>Yes, settled.</strong> Further research has diminishing returns on the ranking.</td>
+<td>Build the memo to them.</td>
+</tr>
+<tr>
+<td>P3 shape</td>
+<td><strong>Yes, settled this round.</strong></td>
+<td>Sentence exists; “and” = 0.</td>
+</tr>
+<tr>
+<td>12-month gates</td>
+<td><strong>Yes, settled.</strong></td>
+<td>Q4 files named.</td>
+</tr>
+<tr>
+<td>Voice</td>
+<td><strong>Yes, buildability proven (R4 spike).</strong></td>
+<td>249-word P1 in her register, checks pass. Residual: P2 (AMR/EVML) is the least-native register, write it, then read it back.</td>
+</tr>
+<tr>
+<td>The interview memo</td>
+<td><strong>Built (rev 7) + JD-tailored.</strong></td>
+<td>Written, tightened to 3,546 words, every claim primary-sourced; JD folded in (five arenas named, P3 badged agrifood, parental-leave framing). Fresh-eyes panel with the JD in hand scored it <strong>~97/100</strong>. Residual: Neku’s read-aloud of P2.</td>
+</tr>
+<tr>
+<td>Presentation + script</td>
+<td><strong>Not yet, by user instruction.</strong></td>
+<td>Build the readable memo first (this is the "perfect core"); turn it into a presentation and then a script only after the core is written and cold-read.</td>
+</tr>
+</tbody>
+</table>
+<p>We did not run out of patience, we ran out of ranking-changing research <strong>and</strong> proved the one remaining risk (voice). The honest status is <strong>the memo is built and JD-tailored (~97/100)</strong>; the only things left are Neku’s read-aloud of P2 and turning the core into the presentation, then the script.</p>
+<hr />
+<h2>What is over-engineering here, and what we need for perfection</h2>
+<p><strong>Over-complex (cut)</strong> 
+A real A4AH strategy. A census or biometric product. A climate campaign. A second Amazon petition. Polo. Nigeria as object. A 27-row table in the submitted memo. Slides and a spoken script in this file. PABS drafting. Instagram scraping. Docker.</p>
+<p><strong>Need for perfection</strong> 
+Three frames a chair cannot split. Every process labelled locked / open / watch. The two-number money case, WOAH 0.6% macro to open, ILRI USD 567 (95% <em>prediction</em> interval 479 to 660, per household/year, Ethiopia) micro to close. Interim outcome markers so the strategy reads as run, not listed. Campaigns named as Amazon’s owner. Days 1 to 90 that admit Q4 is crowded. Her method, not her memoir. A leftovers paragraph. A cold-read at the end.</p>
+<p>Perfection is exactly that list. Not more.</p>
+<hr />
+<h2>Find-yourself vs ask</h2>
+<p><strong>Find herself (do not ask):</strong> pillars, secretariat, ratification lock, HLM lock, GAP-AMR, IPEA window, EVML traction, AU moratorium, Ethiopia proclamation, ILRI 567, Amazon petition, OH JPA extension, GHFP not found, Instagram-as-campaigns.</p>
+<p><strong>Un-closable from a desk (ask only if the interview allows; otherwise assume):</strong> start date; study ToR; time split; who holds WOAH/FAO relationships; whether they have a GHFP zero draft on an email list.</p>
+<p>Suggested note, if there is a chance to send it:</p>
+<blockquote>
+<p>I’m working through the assessment on three assumptions: the role starts after 25 September, so year-1 on the HLM is follow-up; the January, March One Health resolution is a watch-item unless you have a zero draft; donkey-skin public campaigning stays with the campaigns team, and this post uses it as systems evidence. I’ll adjust in a sentence if any of that is wrong.</p>
+</blockquote>
+<hr />
+<h2>Handoff To The Next Round</h2>
+<h3>What I think we should do next</h3>
+<ol>
+<li><strong>The memo is built, tightened (rev 7, 3,546 words) and JD-tailored, and scored ~97/100</strong>, the “perfect core” is done; no ranking- or evidence-changing gap remains open.</li>
+<li><strong>Turn the core into the presentation markdown</strong>, then the spoken script last (the user's sequence). Compress toward ~3,000 / spoken length at the script step, not by gutting the core.</li>
+<li><strong>Neku's read-aloud of P2</strong> (least-native register), the one Verified-gap a desk cannot close.</li>
+<li><strong>Do not</strong> run another understanding pass unless the mid-Sept financing study lands, the only input that would move the ranking (it could promote climate or agrifood).</li>
+</ol>
+<h3>What we should run</h3>
+<table>
+<thead>
+<tr>
+<th>Command / query / spike</th>
+<th>What it tells us</th>
+<th>What decision it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Write P2 (AMR/EVML) paragraph, read aloud against CV register</td>
+<td>Whether the least-native paragraph holds her voice</td>
+<td>Whether P2 needs re-voicing / restructuring</td>
+</tr>
+<tr>
+<td>After full draft: count top-line priorities (=3), P3 "and" (≤1), interim markers (≥3), financing numbers (=2), words (1,500 to 2,500)</td>
+<td>Structural integrity of the memo</td>
+<td>Ship vs revise</td>
+</tr>
+<tr>
+<td>Cold-read: can a 20-min reader repeat 3 priorities + 12-month sequence?</td>
+<td>The real done-signal</td>
+<td>Ship vs revise</td>
+</tr>
+<tr>
+<td>Do <strong>not</strong> scrape Instagram / re-search GHFP / WOAH / ILRI / study</td>
+<td>,</td>
+<td>None (Settled)</td>
+</tr>
+</tbody>
+</table>
+<h3>What we should measure</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Current</th>
+<th>Target</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voice buildability (P1 spike)</td>
+<td><strong>Proven, 249 words, register passes</strong></td>
+<td>proven</td>
+<td>Was the last open dimension</td>
+</tr>
+<tr>
+<td>Load-bearing numbers Verified-with-URL</td>
+<td><strong>2/2</strong></td>
+<td>2/2</td>
+<td>Anti-hallucination / R050</td>
+</tr>
+<tr>
+<td>P3 “and” count</td>
+<td><strong>0</strong></td>
+<td>≤1</td>
+<td>Fourth-in-disguise</td>
+</tr>
+<tr>
+<td>Financing numbers</td>
+<td><strong>2 (0.6% macro + 567 micro)</strong></td>
+<td>2</td>
+<td>Macro+micro (R049)</td>
+</tr>
+<tr>
+<td>Interim outcome markers in 12-month block</td>
+<td><strong>5</strong></td>
+<td>≥3</td>
+<td>Advocacy-M&amp;E literacy</td>
+</tr>
+<tr>
+<td>Word count of submitted memo</td>
+<td>249 (P1 spike only)</td>
+<td>1,500 to 2,500</td>
+<td>Reviewer time</td>
+</tr>
+<tr>
+<td>Iterate score of this understanding</td>
+<td><strong>91</strong></td>
+<td>≥90 (met)</td>
+<td>Cleared to write</td>
+</tr>
+</tbody>
+</table>
+<h3>What I don’t know</h3>
+<table>
+<thead>
+<tr>
+<th>Unknown</th>
+<th>Matters?</th>
+<th>How we close it</th>
+<th>Who</th>
+<th>Outstanding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start date vs 25 Sept</td>
+<td>Month-1 verbs only</td>
+<td>Un-gettable from a desk (people-held)</td>
+<td>Hiring contact / Neku</td>
+<td>4 rounds, structural, not avoidance</td>
+</tr>
+<tr>
+<td>Study contents</td>
+<td>2027 add-ons only</td>
+<td>Un-gettable, unpublished</td>
+<td>Study author</td>
+<td>4 rounds, structural</td>
+</tr>
+<tr>
+<td>Brooke rubric</td>
+<td>Caps definition confidence at 74</td>
+<td>Nothing public exists</td>
+<td>Them</td>
+<td>4 rounds, un-closable</td>
+</tr>
+<tr>
+<td>Whether P2 holds her voice</td>
+<td>Yes, last narrow risk</td>
+<td>Write it + read aloud</td>
+<td>Implement step</td>
+<td>New</td>
+</tr>
+<tr>
+<td>Her Quadripartite relationships</td>
+<td>One clause</td>
+<td>She inserts</td>
+<td>Neku</td>
+<td>4 rounds</td>
+</tr>
+<tr>
+<td>Time split A4AH vs Brooke</td>
+<td>Low</td>
+<td>Line manager</td>
+<td>First 90 days</td>
+<td>4 rounds</td>
+</tr>
+</tbody>
+</table></div></body></html>

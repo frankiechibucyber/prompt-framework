@@ -181,6 +181,8 @@ Any blank line is a gap.
 - Read names and identities from the source.
 - Give long jobs an ETA and a stall signal you check yourself.
 
+**Challenge the frame, don't just exploit it.** Improving the current approach is exploiting. Asking whether the approach is the wrong frame is exploring — and only exploring finds the next big idea instead of waiting for the user to hand it over. On round 1 and on every plateau (the score barely moved, the same frame got a little better), run five audits: (a) **abstract and transpose** — rewrite the problem with no domain nouns left (an optimization / inference / search / allocation / detection / control problem), name the unrelated fields that own that object, and search *those* by name; a domain search only returns the domain's players; (b) **best-practitioner audit** — how were the biggest, best instances actually found, and is this how they'd have been found; (c) **EV lens on your own choices** — hit-rate × ceiling ÷ cost, applied to targets, tools, and which model to run; abandon the near-solved and the too-expensive; (d) **mine the artifacts** the user, repo or environment already produced before searching outward; (e) **re-derive the true objective** as the outcome wanted, not the literal task.
+
 **Tell me in chat, every round.** End with: where it stands, what changed and why, what's built, what's open, what's next, and the calls worth my attention. The markdown files are the memory; the chat is how I follow along.
 
 </round_rules>

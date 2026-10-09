@@ -1,0 +1,216 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+@font-face{font-family:'Inter';font-weight:400;src:url('file:///Users/amanaatawodi/Hungerrush/deliverables/build/fonts/Inter-Regular.ttf');}
+@font-face{font-family:'Inter';font-weight:400;font-style:italic;src:url('file:///Users/amanaatawodi/Hungerrush/deliverables/build/fonts/Inter-Italic.ttf');}
+@font-face{font-family:'Inter';font-weight:500;src:url('file:///Users/amanaatawodi/Hungerrush/deliverables/build/fonts/Inter-Medium.ttf');}
+@font-face{font-family:'Inter';font-weight:600;src:url('file:///Users/amanaatawodi/Hungerrush/deliverables/build/fonts/Inter-SemiBold.ttf');}
+@font-face{font-family:'Inter';font-weight:700;src:url('file:///Users/amanaatawodi/Hungerrush/deliverables/build/fonts/Inter-Bold.ttf');}
+
+:root{
+  --paper:#FFFFFF; --ink:#17141A; --sub:#3C333F; --muted:#6B626D; --faint:#ABA2AC;
+  --line:#EAE4EA; --hair:#DED6DE;
+  --aub:#772953; --orange:#E95420; --accent:#E95420;
+  --dbg:#2C001E; --dtext:#F4EEF1; --dmuted:#C8AEBE; --dline:#4A1E3B; --dacc:#F08b5b;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+@page{size:13.333in 7.5in;margin:0;}
+body{font-family:'Inter',-apple-system,Segoe UI,sans-serif;color:var(--ink);
+  -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;}
+
+.slide{position:relative;width:13.333in;height:7.5in;background:var(--paper);
+  padding:.82in 1.05in .72in 1.15in;display:flex;flex-direction:column;
+  page-break-after:always;overflow:hidden;}
+.slide:last-child{page-break-after:auto;}
+.slide.dark{background:var(--dbg);color:var(--dtext);}
+.slide.dark::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.13in;background:var(--orange);}
+
+.eyebrow{font-weight:600;font-size:11pt;letter-spacing:.22em;text-transform:uppercase;color:var(--aub);}
+.dark .eyebrow{color:var(--dacc);}
+.eyebrow .accent{color:var(--accent);}
+.kick{margin-bottom:.40in;}
+.foot{position:absolute;left:1.15in;right:1.05in;bottom:.44in;display:flex;
+  justify-content:space-between;align-items:center;font-size:8.5pt;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--faint);padding-top:10px;border-top:.5px solid var(--hair);}
+.dark .foot{color:var(--dmuted);border-top:.5px solid var(--dline);}
+
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;}
+.body.top{justify-content:flex-start;}
+
+h1{font-weight:700;font-size:44pt;line-height:1.06;letter-spacing:-.014em;}
+.quote{font-weight:600;font-size:38pt;line-height:1.20;letter-spacing:-.008em;max-width:11.3in;}
+.lead{font-size:20pt;line-height:1.5;color:var(--sub);max-width:10.6in;margin-top:.28in;}
+.take{font-size:18pt;line-height:1.46;color:var(--sub);max-width:11.1in;margin-top:.26in;}
+.take strong{color:var(--ink);font-weight:600;}
+.dark .take{color:var(--dmuted);} .dark .take strong{color:var(--dtext);}
+em{font-style:italic;} strong{font-weight:600;}
+.accent{color:var(--accent);}
+.hair{width:.7in;height:3px;background:var(--orange);margin:.28in 0;}
+
+.src{font-size:9.5pt;line-height:1.4;letter-spacing:.01em;color:var(--faint);
+  margin-top:.26in;font-weight:400;max-width:11.4in;}
+.dark .src{color:var(--dmuted);}
+
+.pnum-tag{font-size:11pt;font-weight:600;letter-spacing:.20em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:.14in;}
+.phead{font-weight:700;font-size:29pt;line-height:1.14;letter-spacing:-.008em;max-width:11.5in;margin-bottom:.06in;}
+.phead .accent{color:var(--accent);}
+
+.nums{display:flex;gap:.7in;align-items:flex-start;margin:.26in 0 .06in;flex-wrap:nowrap;}
+.fig{display:flex;flex-direction:column;flex:1;}
+.fig .n{font-weight:700;font-size:50pt;line-height:.92;height:.80in;display:flex;align-items:flex-end;
+  letter-spacing:-.03em;color:var(--orange);font-feature-settings:"tnum";}
+.fig .n.neutral{color:var(--aub);}
+.fig .cap{font-size:14pt;line-height:1.34;color:var(--muted);margin-top:.18in;max-width:3.4in;}
+
+.rows{margin-top:.16in;display:flex;flex-direction:column;max-width:11.7in;}
+.row{display:grid;grid-template-columns:1fr auto;gap:.45in;align-items:center;
+  padding:.19in 0;border-top:1px solid var(--hair);}
+.row:last-child{border-bottom:1px solid var(--hair);}
+.row .t{font-size:17.5pt;line-height:1.26;}
+.row .t small{display:block;font-style:italic;font-size:13.5pt;color:var(--muted);margin-top:5px;}
+.pill{font-size:9.5pt;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  padding:6px 13px;border-radius:3px;white-space:nowrap;align-self:center;
+  border:1px solid var(--orange);color:var(--orange);}
+
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7in;margin-top:.36in;}
+.col h3{font-size:11pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);
+  margin-bottom:.14in;padding-bottom:.12in;border-bottom:1px solid var(--hair);}
+.col .h{font-size:21pt;font-weight:700;line-height:1.12;margin-bottom:.12in;letter-spacing:-.006em;color:var(--aub);}
+.col p{font-size:14.5pt;line-height:1.42;color:var(--muted);}
+
+.stage{display:grid;grid-template-columns:3.3in 1fr;gap:.5in;padding:.18in 0;
+  border-top:1px solid var(--hair);align-items:baseline;}
+.stage:last-child{border-bottom:1px solid var(--hair);}
+.stage .lab{font-size:12pt;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--aub);}
+.stage .lab .a{color:var(--orange);}
+.stage .txt{font-size:16.5pt;line-height:1.32;}
+
+.title-mark{font-size:11pt;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--dmuted);}
+.title-wrap{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:.30in;}
+.title-wrap .q{font-size:52pt;font-weight:700;line-height:1.05;letter-spacing:-.016em;max-width:11.5in;}
+.title-wrap .sub{font-size:18pt;line-height:1.46;color:var(--dmuted);margin-top:.06in;max-width:10in;}
+.byline{margin-top:.40in;font-size:13pt;font-weight:500;letter-spacing:.02em;color:var(--dtext);}
+.byline span{color:var(--dmuted);font-weight:400;}
+.pwhy{font-size:20pt;line-height:1.46;color:var(--dmuted);margin-top:.30in;max-width:10.6in;}
+.pwhy em{color:var(--dtext);}
+</style></head><body><section class="slide dark">
+<div class="title-mark">An introduction to Canonical</div>
+<div class="title-wrap">
+  <div class="q">Trusted open source,<br>from the host to the AI cluster<span class="accent">.</span></div>
+  <div class="hair"></div>
+  <div class="sub">How Canonical's products solve the problems already on your infrastructure roadmap &mdash; at your pace, not on day one.</div>
+  <div class="byline">Oghene Akpoyibo</div>
+</div><div class="foot"><div>Canonical &middot; Oghene Akpoyibo</div><div>01 &nbsp;of&nbsp; 15</div></div></section><section class="slide">
+<div class="eyebrow kick">How I'll use our 20 minutes</div>
+<div class="body">
+  <div class="quote">I'll introduce Canonical through the <span class="accent">problems you're already facing</span> &mdash; not a product tour.</div>
+  <div class="take"><strong>Four problems shape most infrastructure roadmaps in 2026.</strong> For each, I'll show where Canonical fits, what you'd <em>keep</em>, and what you'd change &mdash; fitting around the estate you already run, never a big-bang day one.</div>
+</div><div class="foot"><div>Canonical &middot; Oghene Akpoyibo</div><div>02 &nbsp;of&nbsp; 15</div></div></section><section class="slide">
+<div class="eyebrow kick">Where you probably are today</div>
+<div class="body">
+  <div class="rows">
+    <div class="row"><div class="t"><strong>1 &nbsp; Security &amp; end-of-life debt</strong><small>CVEs pile up, LTS releases age out, CentOS is gone, and audits demand FIPS / CIS you don't have.</small></div><div class="pill">Patch &amp; comply</div></div>
+    <div class="row"><div class="t"><strong>2 &nbsp; Cost &amp; lock-in shock</strong><small>VMware / Broadcom repricing, per-socket licences, and cloud bills that only go up.</small></div><div class="pill">Spend</div></div>
+    <div class="row"><div class="t"><strong>3 &nbsp; Operational burden</strong><small>Too many bespoke stacks, no paved path, platform teams drowning in day-2 toil.</small></div><div class="pill">Toil</div></div>
+    <div class="row"><div class="t"><strong>4 &nbsp; AI-readiness</strong><small>GPU scheduling, an MLOps path to production, and protecting the model and data while in use.</small></div><div class="pill">AI</div></div>
+  </div>
+  <div class="take" style="margin-top:.22in">These are <em>problems</em>, not products. Everything after this connects back to one of them.</div>
+</div><div class="foot"><div>Canonical &middot; Oghene Akpoyibo</div><div>03 &nbsp;of&nbsp; 15</div></div></section><section class="slide">
+<div class="eyebrow kick">The one idea</div>
+<div class="body">
+  <div class="quote">Standardize the layer you're already fighting &mdash; the <span class="accent">OS and its security</span> &mdash; then extend the same operating model up the stack, at your pace.</div>
+  <div class="take"><strong>You don't rip anything out on day one.</strong> Make what you already run secure and supported, then grow into Kubernetes, AI and private cloud on the <em>same</em> model, from the same vendor.</div>
+</div><div class="foot"><div>Canonical &middot; Oghene Akpoyibo</div><div>04 &nbsp;of&nbsp; 15</div></div></section><section class="slide">
+<div class="eyebrow kick">Who Canonical is</div>
+<div class="body">
+  <div class="phead">Canonical publishes Ubuntu &mdash; and supports the whole stack, <span class="accent">from the kernel to AI</span>.</div>
+  <div class="nums">
+    <div class="fig"><div class="n">~90%</div><div class="cap">Of public-cloud workloads run on Linux &mdash; and Ubuntu is the most popular Linux on the cloud, with optimized images on AWS, Azure, Google, IBM and Oracle.</div></div>
+    <div class="fig"><div class="n neutral">26.04 LTS</div><div class="cap">&ldquo;Resolute Raccoon,&rdquo; the latest long-term-support release, shipped April 2026 &mdash; a predictable, dated cadence you can plan a fleet around.</div></div>
+    <div class="fig"><div class="n neutral">20+ yrs</div><div class="cap">Canonical has published and commercially supported Ubuntu since 2004 &mdash; a platform you can standardize on for the long term.</div></div>
+  </div>
+  <div class="take" style="margin-top:.22in">One supported stack, from the smallest device to the largest cloud &mdash; <strong>one vendor, one contract.</strong></div>
+  <div class="src">Source: FOSS Post, 2026 (public-cloud Linux share).</div>
+</div><div class="foot"><div>Canonical &middot; Oghene Akpoyibo</div><div>05 &nbsp;of&nbsp; 15</div></div></section><section class="slide">
+<div class="pnum-tag">Product one &middot; security &amp; compliance</div>
+<div class="body">
+  <div class="phead">Ubuntu Pro turns the Ubuntu you <span class="accent">already run</span> into a patched, compliant fleet.</div>
+  <div class="nums">
+    <div class="fig"><div class="n">5 &rarr; 10 yr</div><div class="cap">Free Ubuntu LTS gives 5 years of fixes; Pro extends that to 10 &mdash; across Main <em>and</em> the 23,000+ Universe packages.</div></div>
+    <div class="fig"><div class="n">0 reboots</div><div class="cap">Livepatch fixes kernel CVEs on the running machine &mdash; now on Arm64 too. Reboots become planned, not forced.</div></div>
+    <div class="fig"><div class="n neutral">FIPS</div><div class="cap">NIST-certified crypto, plus CIS / DISA-STIG hardening built in &mdash; the controls your auditors ask for.</div></div>
+  </div>
+  <div class="take" style="margin-top:.22in">Priced <strong>per machine, not per socket</strong> &mdash; and a single physical-host subscription also covers every Ubuntu guest running on it.</div>
+</div><div class="foot"><div>Canonical &middot; Oghene Akpoyibo</div><div>06 &nbsp;of&nbsp; 15</div></div></section><section class="slide">
+<div class="pnum-tag">Product one &middot; how it actually works</div>
+<div class="body top">
+  <div class="phead">One command attaches the fleet. Then <span class="accent">four streams</span> keep it patched and audit-ready.</div>
+  <div class="stage"><div class="lab"><span class="a">1 &middot; Attach</span></div><div class="txt"><code>pro attach &lt;token&gt;</code> &mdash; turns the streams on for a machine you already run. No reinstall, no migration.</div></div>
+  <div class="stage"><div class="lab"><span class="a">2 &middot; ESM</span></div><div class="txt">esm-infra patches the core OS packages (Main); esm-apps patches the 23,000+ community packages (Universe) &mdash; both to 10 years.</div></div>
+  <div class="stage"><div class="lab"><span class="a">3 &middot; Livepatch</span></div><div class="txt">High/Critical <em>kernel</em> CVEs patched on the running kernel; the rest of the OS is ESM's job.</div></div>
+  <div class="stage"><div class="lab"><span class="a">4 &middot; Comply &amp; manage</span></div><div class="txt">The Ubuntu Security Guide (USG) applies DISA-STIG / CIS hardening. FIPS-certified modules ship on the already-certified LTSes (22.04 today) &mdash; so a FIPS need guides your LTS choice. Landscape manages the fleet.</div></div>
+</div><div class="foot"><div>Canonical &middot; Oghene Akpoyibo</div><div>07 &nbsp;of&nbsp; 15</div></div></section><section class="slide">
+<div class="pnum-tag">Product two &middot; Kubernetes &amp; AI</div>
+<div class="body top">
+  <div class="phead">The same trusted open source, now for <span class="accent">Kubernetes and AI</span> &mdash; on a base built for GPUs.</div>
+  <div class="rows">
+    <div class="row"><div class="t"><strong>Canonical Kubernetes &amp; MicroK8s</strong><small>Conformant K8s laptop&rarr;data centre; the Kubernetes LTS gets <strong>10 years</strong> of security patching.</small></div><div class="pill">Platform</div></div>
+    <div class="row"><div class="t"><strong>26.04 is built for AI</strong><small>Native NVIDIA CUDA <em>and</em> AMD ROCm in the repos &mdash; GPU toolchains ship supported, not bolted on.</small></div><div class="pill">GPU-ready</div></div>
+    <div class="row"><div class="t"><strong>Charmed Kubeflow</strong><small>Supported MLOps on NVIDIA DGX, serving NVIDIA's packaged models (NIMs) through KServe &mdash; GPU to served model.</small></div><div class="pill">MLOps</div></div>
+    <div class="row"><div class="t"><strong>Confidential computing</strong><small>26.04 host+guest confidential VMs on Intel TDX / AMD SEV &mdash; protect model + data in use.</small></div><div class="pill">Confidential AI</div></div>
+  </div>
+</div><div class="foot"><div>Canonical &middot; Oghene Akpoyibo</div><div>08 &nbsp;of&nbsp; 15</div></div></section><section class="slide">
+<div class="pnum-tag">Product three &middot; your own cloud</div>
+<div class="body top">
+  <div class="phead">Canonical private cloud: the <span class="accent">whole stack from bare metal to Kubernetes</span> &mdash; one model, one contract.</div>
+  <div class="stage"><div class="lab"><span class="a">Bare metal</span> &middot; MAAS</div><div class="txt">Provision physical servers like cloud instances.</div></div>
+  <div class="stage"><div class="lab"><span class="a">Private cloud</span> &middot; MicroCloud / OpenStack</div><div class="txt">Your own cloud on your own hardware &mdash; no per-socket tax. MicroCloud for the edge, OpenStack at scale.</div></div>
+  <div class="stage"><div class="lab"><span class="a">Storage</span> &middot; Ceph</div><div class="txt">Software-defined storage under it all, supported on the same base.</div></div>
+  <div class="stage"><div class="lab"><span class="a">Automation + apps</span> &middot; Juju, Kubernetes</div><div class="txt">Juju automates the run-and-upgrade work as reusable code; containers and AI on top.</div></div>
+  <div class="take" style="margin-top:.16in">This is what a Canonical field team actually deploys. What competitors sell as <strong>four products from four vendors</strong>, Canonical supports as one.</div>
+</div><div class="foot"><div>Canonical &middot; Oghene Akpoyibo</div><div>09 &nbsp;of&nbsp; 15</div></div></section><section class="slide">
+<div class="eyebrow kick">How it fits what you already run</div>
+<div class="body">
+  <div class="cols">
+    <div class="col"><h3>Your clouds</h3><div class="h">Already there.</div><p>Optimized Ubuntu images on AWS, Azure, Google, IBM and Oracle Cloud &mdash; and on-prem. Same OS everywhere, one Pro subscription across all of it.</p></div>
+    <div class="col"><h3>Your identity</h3><div class="h">Your directory.</div><p>authd (new in 26.04) authenticates Ubuntu against Entra ID, Google IAM or any OIDC provider &mdash; no new identity infrastructure.</p></div>
+    <div class="col"><h3>Your other Linux</h3><div class="h">Coexist first.</div><p>Ubuntu sits alongside your RHEL and VMware. You standardize new and renewing estate onto it &mdash; you don't rip out what works.</p></div>
+  </div>
+  <div class="take" style="margin-top:.28in">The whole point: Canonical fits <em>around</em> your estate. Change happens at renewal and at your pace &mdash; never a big-bang day one.</div>
+</div><div class="foot"><div>Canonical &middot; Oghene Akpoyibo</div><div>10 &nbsp;of&nbsp; 15</div></div></section><section class="slide">
+<div class="eyebrow kick">The choice a customer is actually making</div>
+<div class="body">
+  <div class="rows">
+    <div class="row"><div class="t"><strong>vs Red Hat (RHEL)</strong><small>Comparable patching &mdash; but per-node not per-socket, and already the cloud default.</small></div><div class="pill">Cost + familiarity</div></div>
+    <div class="row"><div class="t"><strong>vs SUSE</strong><small>Also solid; Canonical's edge is one model metal&rarr;AI plus Ubuntu's cloud ubiquity.</small></div><div class="pill">One model</div></div>
+    <div class="row"><div class="t"><strong>vs VMware</strong><small>Canonical OpenStack <em>is</em> the like-for-like replacement &mdash; the open exit when the licence bill forces it.</small></div><div class="pill">Exit path</div></div>
+    <div class="row"><div class="t"><strong>vs &ldquo;just run free Ubuntu&rdquo;</strong><small>Free until an auditor or CVE window appears; Pro is the same OS with coverage bolted on.</small></div><div class="pill">Compliance</div></div>
+  </div>
+  <div class="take" style="margin-top:.20in">Through-line: you're <strong>not relearning a stack</strong> &mdash; you're making the one you already run supported and compliant, with no lock-in.</div>
+</div><div class="foot"><div>Canonical &middot; Oghene Akpoyibo</div><div>11 &nbsp;of&nbsp; 15</div></div></section><section class="slide">
+<div class="eyebrow kick">Where many of these conversations start in 2026</div>
+<div class="body">
+  <div class="quote" style="font-size:33pt">Broadcom's VMware repricing has made <span class="accent">&ldquo;what's our exit?&rdquo;</span> a board-level question.</div>
+  <div class="take"><strong>Canonical OpenStack is the replacement, and Canonical ships a proven reference architecture as the landing zone.</strong> The realistic path is coexist first, migrate workloads on renewal &mdash; not a big-bang cutover. I'd scope which workloads move first <em>with your team</em>.</div>
+</div><div class="foot"><div>Canonical &middot; Oghene Akpoyibo</div><div>12 &nbsp;of&nbsp; 15</div></div></section><section class="slide">
+<div class="eyebrow kick">This isn't theory &mdash; three problems, one model underneath</div>
+<div class="body">
+  <div class="nums">
+    <div class="fig"><div class="n neutral">Cost</div><div class="cap">Canonical's VMware&rarr;OpenStack reference architecture is the landing zone customers use to move off VMware's pricing.</div></div>
+    <div class="fig"><div class="n neutral">Telco</div><div class="cap">Operators cut 5G infrastructure cost on the same open Ubuntu base &mdash; MAAS, Kubernetes, charms.</div></div>
+    <div class="fig"><div class="n neutral">AI</div><div class="cap">Charmed Kubeflow runs production AI on NVIDIA DGX, serving NVIDIA's packaged models (NIMs) through KServe.</div></div>
+  </div>
+  <div class="take" style="margin-top:.22in">A licence bill, network scale, an AI mandate &mdash; three different pressures, the <strong>same operating model</strong> under all three. That's the argument for one vendor.</div>
+</div><div class="foot"><div>Canonical &middot; Oghene Akpoyibo</div><div>13 &nbsp;of&nbsp; 15</div></div></section><section class="slide dark">
+<div class="eyebrow kick">Why Canonical, in one line</div>
+<div class="body">
+  <div class="quote">They <span class="accent">are</span> the source, it's <span class="accent">one</span> model for the whole stack, the cost is <span class="accent">predictable</span>, and security is <span class="accent">built in</span> &mdash; with no lock-in.</div>
+  <div class="take"><strong>9 out of 10 organizations prefer to source their packages from their OS vendor.</strong> For Ubuntu that's Canonical &mdash; so security, compliance and support come from one accountable place.</div>
+  <div class="src">Source: IDC, cited by Canonical, 2025.</div>
+</div><div class="foot"><div>Canonical &middot; Oghene Akpoyibo</div><div>14 &nbsp;of&nbsp; 15</div></div></section><section class="slide dark">
+<div class="eyebrow kick">Where I'd start with you</div>
+<div class="body">
+  <div class="quote" style="font-size:33pt">First I'd listen: your <span class="accent">end-of-life exposure</span>, your <span class="accent">VMware renewal date</span>, and where <span class="accent">AI is landing</span>.</div>
+  <div class="pwhy">Then we'd standardize the layer you're already fighting, prove it on <em>one</em> estate, and extend the model &mdash; OS, then cloud, then AI &mdash; only as fast as it earns trust.</div>
+  <div class="quote" style="font-size:25pt;margin-top:.22in">Keep what works, make it secure and supported, and grow on <em>one</em> model.</div>
+</div><div class="foot"><div>Canonical &middot; Oghene Akpoyibo</div><div>15 &nbsp;of&nbsp; 15</div></div></section></body></html>

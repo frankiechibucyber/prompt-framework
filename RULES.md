@@ -21,6 +21,11 @@ This file is long. Don't re-read it all every round. Scan these headlines, open 
 - **R067** — Exercise every variant a component claims to support before calling it Verified; a recorder must fail loud, not drop
 - **R066** — When comparing mechanisms, quantify cost and latency per unit of work, not just capability
 - **R065** — Design the brief's stated focal point first, to code-from depth
+- **R074** — When the loop plateaus (a round only improved the current approach), ask whether you climbed to the domain-free formal object and searched the unrelated fields that own it — a domain search returns the domain's players, the object search returns the frame-jump
+- **R075** — Before concluding an approach is good, ask how the biggest/best instances of this were actually found, by name, and whether your approach is how they'd have been found
+- **R076** — Before spending effort evenly, ask the EV of each choice (hit-rate × ceiling ÷ cost) — including which model to run — and abandon the near-solved and the too-expensive
+- **R077** — Before searching outward, ask what the user, repo, or environment has already produced that you haven't read, and mine that first
+- **R078** — Before trusting the literal task, re-derive the true objective as the outcome the user wants, not the instruction they wrote
 - **R064** — Before trusting a rule's measured precision, ask whether the measurement put the rule in the decision it actually makes in the product: the same inputs, the same upstream question, the same thing it overrides
 - **R063** — Before trusting a presence check ("is this value in the text?"), ask what it would pass on that it shouldn't — a substring of a longer token, a joined string, a different case — and test one such input
 - **R062** — Before a deliverable leaves the process, grep it for every identifier scheme the process invented and ask: can the reader resolve this reference with only what they were given?
@@ -85,6 +90,38 @@ This file is long. Don't re-read it all every round. Scan these headlines, open 
 - **R003** — Ask whether a command could settle this
 - **R002** — Ask what changes next quarter
 - **R001** — Ask how the system already does this
+
+## R065 — Before validating a detector on the absence of false positives, ask whether it has ever been shown to FIRE on a true positive — and before pointing it at a list of "targets," ask whether each address is the thing that holds the value the detector is meant to protect
+**The question:** Two halves. (a) A detector that produces no false alarm on clean inputs is not validated — it might be a detector that can never fire. Has it broken on a *known-bad* input (a positive control), and did it localize the cause? (b) A scan is only as good as its target list. Is each address the contract that actually holds the value/behaviour under test, or is it a registry/token/governance address that merely *names* the program while the real surface lives in a different contract I haven't enumerated?
+**Born from:** pred_engine profit-fuzz (2026-10-07). The profit oracle was called "validated" on StakeWise producing zero false positives — but it had never been shown to *fire*. A positive/negative control pair fixed that (ungated drain → FAILED with a 1-call shrunk counterexample; owner-gated drain → PASSED). Separately, deriving targets from the universe's one-address-per-program yielded only 4 value-holders from the top-200 by bounty, because most program addresses are governance/token/registry contracts, not the TVL-holding pool/vault the drain oracle needs.
+**Why this makes thinking better:** "no false positives" and "works" are different facts, and the gap between them is a detector that is silent because it is dead. A positive control is the cheapest proof the mechanism is alive. And a target list inherits the identity error in its source: an address that names a program is not the address that holds its money, so a clean scan can mean "nothing wrong" or "I scanned the wrong contract." Both halves force the question from "did it stay quiet?" to "can it speak, and did I point it at the right mouth?"
+**Fires when:** any detector/gate/oracle/scan validated only on negatives; any "clean sweep" over a target list; any list of addresses pulled from a registry, directory, or one-row-per-program table and then treated as the fund-holding / behaviour-bearing contracts.
+**Not this:** ~~"Always hand-pick every target."~~ Auto-deriving targets is right; the rule adds the identity check (is this the value-holder?) and the positive control, it does not ban automation.
+**Retire when:** never.
+
+## R074 — When the loop plateaus, abstract to the domain-free object and search the fields that own it
+
+**Fires when** a round only improved the current approach — the score barely moved, the same frame got a little better.
+
+A domain search ("crypto exploit agents") returns the domain's own players. The frames that change the answer live in the domain-free formal object and the unrelated fields that studied it. Rewrite the problem with no domain nouns left (an optimization / inference / search / allocation / matching / detection / control problem), name the three or four fields that own that object, and search those by name. The abstraction is what makes the frame-jump appear; a cross-domain directive applied to the domain does nothing.
+
+**Not this:** "search more broadly." That keeps you in the domain. The rule is to abstract first, then search the object's fields.
+
+## R075 — Audit how the best instances were actually found, by name
+
+**Fires when** choosing or defending an approach. Ask: how were the biggest, best instances of this done, by the people who hold the record? Is your current approach how they'd have been found? If not, that's the gap.
+
+## R076 — Put an EV lens on your own choices, including the model
+
+**Fires when** about to spend effort or budget. For each choice, estimate hit-rate × ceiling ÷ cost. Abandon the near-solved (tiny upside) and the too-expensive; spend on cheap high-upside. Apply it to targets, tools, and which model to run — a cheap model grounded in the full prior often beats the big model run blind.
+
+## R077 — Mine the environment's artifacts before searching outward
+
+**Fires when** starting research. Ask what the user, repo, or environment has already produced that you haven't read — their own strategy notes, a prior take-home, a leaked harness, past tickets. The best prior is often already on disk.
+
+## R078 — Re-derive the true objective, not the literal task
+
+**Fires when** starting any ticket. Restate the objective as the outcome the user wants, not the instruction they wrote. "Replay past hacks" and "predict live, undiscovered ones" are the same task description and a different objective.
 
 ## R064 — Before trusting a rule's measured precision, ask whether the measurement put the rule in the decision it actually makes in the product: the same inputs, the same upstream question, the same thing it overrides
 **The question:** When this rule fires in the product, what decides that it gets to fire (whose question, whose pick is it replacing, what text does it read), and did the measurement reproduce exactly that — or did it construct the situation from the answer?

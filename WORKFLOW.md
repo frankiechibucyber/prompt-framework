@@ -487,6 +487,18 @@ For each recommendation give: observation, improvement, why it's better, tradeof
 - **Contradictions:** does one step assume what another ruled out? Was a prior decision reversed silently?
 - **Code craft** (secondary): structure that reflects the domain, one vocabulary, comments that explain *why*, and code whose shape matches the plan.
 
+## C16. Challenge The Frame — Explore, Don't Just Exploit
+
+Fires on round 1 and on **every plateau** (the score barely moved, the current approach just got a little better). A loop that only improves its frame never finds the next frame; it waits for the human to hand it one. Run the five audits in `RESEARCH.md` (**The Five Self-Exploration Audits**) and write each answer:
+
+- **Abstract and transpose:** climb to the domain-free formal object (no domain nouns left) and search the unrelated fields that own it, by name. A domain search returns the domain's players; the object search returns the frame-jump.
+- **Best-practitioner audit:** how were the biggest, best instances actually done? Is this how they'd have been found?
+- **EV lens on my own choices:** hit-rate × ceiling ÷ cost, applied to targets, tools, and the model itself. Abandon the near-solved and the too-expensive.
+- **Mine the artifacts:** what have the user, repo, or environment already produced that I haven't read? Mine it before searching outward.
+- **Re-derive the objective:** the outcome the user wants, not the literal task.
+
+A plateau round that runs none of these is exploiter bias in action — deduct for it.
+
 ## C15. Write Rules From What This Round Exposed
 
 When a real mistake is found, write a **Miss Analysis** in `RULES.md`: what it was, what it cost, why the process didn't catch it, and the question to ask next time. A good rule adds a question; a bad rule removes an option. **Any question a human had to ask twice belongs in the prompt.**

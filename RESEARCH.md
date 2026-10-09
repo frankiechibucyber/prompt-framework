@@ -83,6 +83,8 @@ Before any section, write four lines and then obey them:
 
 High confidence is not a score of 90. It is all of these: the context for this class is written so a cold reader can say "that's what we're building"; the underlying problem was named and checked outside our own industry; the people who would actually judge this have been answered; and the list of things that would still change the answer is empty or explicitly accepted. If the round didn't shrink that list, it didn't happen.
 
+**If a round only improved the current approach — the score barely moved, the same frame got a little better — that is a plateau, and a plateau is the signal to challenge the frame, not to polish it harder.** Run the five self-exploration audits in **The Five Self-Exploration Audits** below (abstract and transpose, best-practitioner audit, EV lens, mine the artifacts, re-derive the objective). Improving the frame you're in is exploiting; asking whether the frame is wrong is exploring, and only the second finds the next JEV. A loop that waits for the human to supply every frame-jump has this backwards.
+
 When two options are close, **present both** — which is edging out, why, and what would flip it. Don't bury the close call inside a finished answer. The human stays in the decision.
 
 ### Build When You're Certain — Understanding Rounds Can Execute
@@ -196,7 +198,34 @@ The ticket's sentence is usually the product. "Find the right book" will not fin
 
 Write both sentences. Search the second. Then name at least one organization that is **not in this product category** and solved that mechanism — book search becomes eBay's listing search, a parts catalog, a library system, Amazon's catalog, not another book app. If every source is from the same category, the distillation didn't happen, and "nothing exists / this is novel" is not yet a legal claim.
 
-Once that distillation and the out-of-industry check are in the understanding doc and nothing new contradicts them, they are settled. Do not re-run them because this section is still in the prompt.
+Once that distillation and the out-of-industry check are in the understanding doc and nothing new contradicts them, they are settled. Do not re-run them because this section is still in the prompt — **except when the loop plateaus** (see **Challenge The Frame** below), which is exactly when re-distilling at a higher rung is the move.
+
+### Abstract And Transpose — The Rung Above The Industry
+
+"Leave the industry" is not enough on its own. A different product category is still the same domain, and a domain search returns the domain's own players. The frames that actually change the answer live one rung higher: in the **domain-free formal object**, and in **unrelated fields** that have studied that object for decades.
+
+So climb a ladder, and write each rung down:
+
+1. **The product sentence** — what a person says they want.
+2. **The domain mechanism** — the product stripped off, still in this domain's words.
+3. **The domain-free object** — the mechanism rewritten with no nouns from this domain at all, as a formal statement: an optimization, an inference, a search, an allocation, a matching, a detection, a control problem. If any domain noun survives, you haven't reached this rung.
+4. **The fields that own that object** — name the three or four unrelated literatures that have studied it, and search *those*, by name.
+
+The test that you reached rung 3: *"maximize expected total reward under a shared expensive budget, rewards uncertain, verification costly, feedback available"* has no "crypto", no "exploit", no "harbor" in it. Searching the domain ("crypto exploit agents") returns only the domain's four players. Searching the **object** returns AI metareasoning (value of computation), operations research (Gittins index, budgeted bandits), reinforcement learning (policy + search + value), and Bayesian experimental design (knowledge gradient) — the frames you otherwise have to inject by hand. **The abstraction is what makes them appear.** A cross-domain directive applied to the domain instead of the object does nothing.
+
+For each unrelated field, say what it returned and land it in one of the five outcomes below. "Nothing transposed" is legal only after you've named the fields and searched them.
+
+### The Five Self-Exploration Audits — Run On Every Plateau
+
+A loop that only improves its current approach is an **exploiter**. It gets better at the frame it's in and never asks whether the frame is wrong. That is the meta-failure, and it's invisible from inside the frame, so it has to be a standing step, not a mood. On the first round, and **again every time a round produces only incremental gains** (the score barely moved, the same approach got a little better), run all five and write the answer:
+
+- **(a) Abstract and transpose.** Did I climb to the domain-free object and search unrelated fields, or did I search my own domain again? (The ladder above.)
+- **(b) Best-practitioner audit.** How were the biggest, best instances of this actually done — by name, by the people who hold the record? Ask "is this how the top ones would have been found?" If my approach isn't how they work, that's the gap.
+- **(c) EV lens on my own choices.** Am I spending effort where the expected value is, or evenly? For each thing I'm about to do: hit-rate × ceiling ÷ cost. Abandon the near-solved and the too-expensive; spend on cheap high-upside. Apply this to targets, tools, *and the model itself* — the cheap open model grounded in the full prior often beats the big model run blind.
+- **(d) Mine the environment's artifacts.** What has the user, the repo, or the environment already produced that I haven't read? Their markdown of strategies, a leaked harness, the take-home, prior tickets. Mine those **before** searching outward; the best prior is often already on disk.
+- **(e) Re-derive the true objective.** What is the user actually trying to achieve, as opposed to the literal task? "Replay past hacks" versus "predict live, undiscovered, novel ones" is the same task description and a completely different objective. Restate the objective as the outcome, not the instruction, and check the plan serves *that*.
+
+The sixth blind spot — **exploiter bias** — is the reason the other five are needed: the loop defaults to improving the current frame instead of challenging it. These five audits *are* the challenge. If a plateau round runs none of them, the round is the bias in action.
 
 ## The Depth Dial
 
