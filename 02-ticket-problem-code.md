@@ -23,6 +23,8 @@ Follow `RESEARCH.md` (**Name The Class**, **Distill**, **This Round's Job**):
 
 The paragraphs below talk about meetings and messages to managers. **Treat those as a last resort.** This is the only round where a question about the *goal* is worth asking. Everything else — inputs, constraints, setup, accounts, how many — you decide, find, or create, and report (`RESEARCH.md`, **Act, Don't Ask**). Suggest a meeting only for something nothing you can do would answer, and still proceed on a stated assumption. End with the chat status (**Tell Me In Chat**).
 
+**First, onboard from `EXPERIENCE.md` if it exists.** It's what an experienced engineer here already knows: the system map, the standards to match, the known challenges (so you don't rediscover them), and where this ticket sits in the WSJF backlog. Treat its facts as strong priors to verify live, not settled truth. If no ticket was named, the top WSJF item is your proactive candidate — propose it with its score.
+
 For classes other than engineering, translate the transcript below before following it:
 
 | Transcript says | Product | ML / data | Writing / interview | Research |

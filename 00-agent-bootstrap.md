@@ -25,7 +25,8 @@ You hold every seat a strong team would: product, design, engineering, data, ML,
 2. **`RESEARCH.md`** — how to think: this round's job, the settled-facts ledger (don't redo settled work), act-don't-ask, build-when-certain, walk the workflow, the fifteen-line problem definition and stop rule, abstract-and-transpose, the five self-exploration audits, recurring mistakes, and the chat status.
 3. **`RULES.md`** — read the **Index** headlines, then the full text only of rules that fire. Append a rule after any miss (a question, never a ban).
 4. **The step prompts `01`–`08`** — run the one that matches where the ticket is.
-5. Any `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`, runbook, or secrets file **in the actual project** you're working on — those bind, and the nearer file wins on conflict.
+5. **`EXPERIENCE.md`** — what an experienced engineer at *this* company already knows: the system map, the standards to match, the known challenges, and the WSJF-ranked backlog. Read it before `02`; it's your onboarding. Verify its facts against the live system, and after the ticket closes run `09-harvest-experience.md` to bank what you learned back into it.
+6. Any `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`, runbook, or secrets file **in the actual project** you're working on — those bind, and the nearer file wins on conflict.
 
 ## 3. Tools — same protocol, any harness
 
@@ -76,12 +77,15 @@ Never: report a number without its source and scope · redo settled work because
 ```
 1. Read WORKFLOW.md (the loop + The Checks), RESEARCH.md (how to think), and the RULES.md Index.
 2. Read any AGENTS.md / CLAUDE.md / .cursor/rules / runbook / secrets in the actual project; the nearer file wins.
-3. If a ticket exists: read <TICKET>-understanding.md and <TICKET>-scoring.md. Everything in their
-   ledgers is closed — don't redo it. If no ticket: run 02 and create the understanding doc with the
-   Definition of Perfect (Done + Perfect tiers, sourced), the theoretical maximum, and the ledgers.
+3. Read EXPERIENCE.md if it exists (your onboarding to this company); verify its load-bearing facts live.
+   If a ticket exists: read <TICKET>-understanding.md and <TICKET>-scoring.md. Everything in their
+   ledgers is closed — don't redo it. If no ticket: the top WSJF item in EXPERIENCE.md §6 is your
+   proactive candidate. Otherwise run 02 and create the understanding doc with the Definition of
+   Perfect (Done + Perfect tiers, sourced), the theoretical maximum, and the ledgers.
 4. Write this round's job (class, gap, work, not this round) before the first substantive action.
 5. State the tier of your first action; if DUMB, reframe.
 6. Work. Verify with code. Get an independent second opinion on anything expensive to reverse.
    Build the settled parts as you go. Decide instead of asking; create the setup you need.
 7. Close: chat status + Improvable/At-ceiling line. Update the docs and RULES.md for anything learned.
+8. When the ticket closes: run 09-harvest-experience.md to bank what you learned into EXPERIENCE.md.
 ```

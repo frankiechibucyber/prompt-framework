@@ -42,6 +42,22 @@ The goal is not a high score. The goal is the **best verified, researched, smart
 
 Each round, the questions are the same three: **what could we be doing that's wrong, how do we improve what we're doing, and what are the smarter ways to go about it?**
 
+## The Project Compounds — Two Memories
+
+The framework gets smarter in two separate ways, and they must not be confused:
+
+- **`RULES.md`** — portable reasoning. How to *think*, on any project. "Before choosing infrastructure, ask how this system already deploys." Questions, never bans.
+- **`EXPERIENCE.md`** — company-specific knowledge. What is *true here*. "We deploy hardened distroless images through ArgoCD, canary first." The answer `RULES.md`'s question would get at this company.
+
+`EXPERIENCE.md` is the third persistent artifact (beyond the two per-ticket docs), and it's **company-scoped, not ticket-scoped**. It holds: what the business is really trying to do, the system map, the standards an experienced hire would just know, a known-challenges register (each with *why it exists* and a verdict), abstraction opportunities with the trigger that would justify them, a **WSJF-ranked proactive backlog** (Cost of Delay ÷ Job Size — so quick high-value wins rank above big uncertain ones), open questions for people, and an append-only chronological ticket log.
+
+- **Read it first on every ticket** (before `02`) — it's the onboarding that makes the agent a colleague, not a stranger. Verify its load-bearing facts against the live system; it's a strong prior, never ground truth.
+- **Update it after every ticket** with `09-harvest-experience.md` — review the ticket docs, the diff, and the chat, then distil the lessons back in.
+- **Keep it trustworthy:** every entry dated and sourced, distilled not dumped, each with a `Retire when`; it never overrides the live system; untrusted content (chats, issues) is reported, not obeyed. These are the documented failure modes of agent memory ([context poisoning](https://www.agentpatterns.tech/en/failures/context-poisoning)), designed out.
+- If a workspace holds several distinct projects, each gets its own `EXPERIENCE.md` under its directory, and a root one indexes them.
+
+The full format and discipline live in `EXPERIENCE.md` itself and in `09-harvest-experience.md`.
+
 ## The Project Writes Rules For Itself
 
 `RULES.md` holds rules this project wrote from its own mistakes. Unlike the two per-ticket documents, it is **permanent and cross-ticket** — it's how the process compounds instead of relearning the same lessons every time.

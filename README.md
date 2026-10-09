@@ -8,7 +8,7 @@ The framework has six prompts you use in sequence, plus one for writing the actu
 
 Two things stay in view the whole way: the **Definition of Perfect** for this problem (which the iterate steps attack and refine every round) and the **Component Status Ledger** (which tracks what's still being researched, what's settled, what's built, and what's verified).
 
-The framework also learns. `RULES.md` collects rules the project writes for itself whenever a round exposes a mistake or a gap in its own thinking — always phrased as a question to ask, never a prohibition, so the rules make thinking wider rather than narrower.
+The framework also learns, in two ways. `RULES.md` collects portable reasoning rules the project writes for itself whenever a round exposes a mistake — always phrased as a question to ask, never a prohibition. And `EXPERIENCE.md` accumulates company-specific knowledge: after every ticket, `09-harvest-experience.md` banks what was learned about *this* system — its repos, business logic, standards, known challenges, and a WSJF-ranked backlog of what's most valuable to do next — so the next ticket starts like an experienced colleague's, not a stranger's. Read it first on every ticket; update it after every ticket.
 
 ## The Two Documents Per Ticket
 
