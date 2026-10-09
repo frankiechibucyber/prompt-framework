@@ -53,7 +53,7 @@ These are in `WORKFLOW.md`, **The Checks**. Run the ones on this round's work li
 
 | Usually every round | When the gap calls for it |
 |---|---|
-| C1 Scoring Rule · C2 Gap To 100 · C4 Run It · **C18 Suggest + take next step** | C3 Restate (when something moved) · C5 Buildability · C6 Systems / Anti-shallow · C7 Gates · C8 Definition of Perfect · C9 Built components · C10 Research · C11 Perfect-fit · C12 Tala · C13 Smart Assessment (Go deep) · **C16 Challenge The Frame (round 1 and every plateau)** · **C17 Documents the problem needs** · C15 Rules |
+| C1 Scoring Rule · C2 Gap To 100 · C4 Run It · **C18 Suggest + take next step** | C3 Restate (when something moved) · C5 Buildability · C6 Systems / Anti-shallow · **C19 Choose the stack** · C7 Gates · C8 Definition of Perfect · C9 Built components · C10 Research · C11 Perfect-fit · C12 Tala · C13 Smart Assessment (Go deep) · **C16 Challenge The Frame (round 1 and every plateau)** · **C17 Documents the problem needs** · C15 Rules |
 
 Also from `RESEARCH.md`: the fifteen definition lines in **The Problem Is Defined When Every Line Here Has An Answer** (any blank line is a gap; if the doc has no such section, that's the first gap), **Walk The Workflow**, **Act, Don't Ask**, **Build When You're Certain**, personas chosen for this class, and **Mistakes That Keep Happening**.
 

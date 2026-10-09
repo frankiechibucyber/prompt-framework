@@ -184,6 +184,7 @@ These aren't required every round. They're the moves that turn one framework int
 - **Prototype for the user.** For product and UX problems, put a clickable sketch or a screenshot in front of the decision instead of a description.
 - **Simulate the data.** For data and ML problems, generate or sample realistic data to test the edge cases before the real data arrives.
 - **Diff against the world.** Find the closest existing solution (an open-source repo, a competitor, a paper), and write exactly what ours does differently and why.
+- **Choose the stack, and justify the combination.** Before writing a part, inventory the tools, data structures, services, and libraries that could do it — not just the first that comes to mind — and pick the smartest *combination* with reasons (see **Choose The Stack** below).
 - **Write the artifact the next person needs.** A runbook for an ops problem, a decision record for an architecture problem, a demo script for a stakeholder problem.
 - **Teach it back.** Explain the solution in plain words to someone outside the field. Wherever the explanation needs jargon or hand-waving, the understanding has a gap.
 - **Get a second opinion.** Required on reverse-expensive decisions and plateau frame audits — see **Get A Second Opinion** above.
@@ -272,6 +273,26 @@ The ticket's sentence is usually the product. "Find the right book" will not fin
 Write both sentences. Search the second. Then name at least one organization that is **not in this product category** and solved that mechanism — book search becomes eBay's listing search, a parts catalog, a library system, Amazon's catalog, not another book app. If every source is from the same category, the distillation didn't happen, and "nothing exists / this is novel" is not yet a legal claim.
 
 Once that distillation and the out-of-industry check are in the understanding doc and nothing new contradicts them, they are settled. Do not re-run them because this section is still in the prompt — **except when the loop plateaus** (see **Challenge The Frame** below), which is exactly when re-distilling at a higher rung is the move.
+
+### Choose The Stack — The Smartest Combination Of Tools, Structures, And Services, With Reasons
+
+Most of the quality in a solution is decided by *what you build it out of*, before a line is written — and the usual failure is reaching for the first tool you already know, for the part in front of you, in isolation. This discipline fires before building any non-trivial part, even one that solves only a slice of the problem.
+
+**For each part, survey four layers, not one:**
+
+1. **Data structures and representations** — how the data is held and indexed. The hash map vs. the B-tree vs. the bitset, the stream vs. the batch, the event log vs. the snapshot, the normalized table vs. the denormalized read model. The right representation makes the hard part disappear; the wrong one is paid for on every operation.
+2. **Algorithms and techniques** — deterministic logic vs. an LLM, an LLM vs. ML, a single query vs. a pipeline, exact vs. approximate. The cheapest technique that clears the bar wins.
+3. **Libraries and tools** — what already solves this well, actively maintained, with the real limitation read (not assumed) from its issues and docs. Introspect it, don't trust memory.
+4. **Services and infrastructure** — managed vs. self-hosted, a queue vs. a cron vs. a stream, build vs. buy. Infrastructure that already has the property beats application code that reimplements it.
+
+**Then pick the combination, not four local winners.** The best data structure can be the wrong one once you see which service stores it; the best library can be the wrong one once you see what the rest of the stack already pulls in. Name:
+
+- **Each candidate and the one chosen**, scored against what matters here (fit, speed, cost, operability, how it composes with the rest).
+- **Why this combination** — how the pieces fit together, and which seams are the risk.
+- **What it's part of.** This part solves one slice; say how it plugs into the whole, and whether a choice here forecloses a smarter choice elsewhere. A locally optimal part that fights the system is a loss.
+- **What would flip it** — the condition under which a different pick wins, so the decision is reversible on evidence, not pride.
+
+The baseline — "the boring thing everyone uses" — is always one of the candidates and often the right answer. Reach past it only where reaching past it pays, and adopt it happily where it doesn't.
 
 ### Abstract And Transpose — The Rung Above The Industry
 

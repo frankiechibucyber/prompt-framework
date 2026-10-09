@@ -21,6 +21,7 @@ This file is long. Don't re-read it all every round. Scan these headlines, open 
 - **R067** — Exercise every variant a component claims to support before calling it Verified; a recorder must fail loud, not drop
 - **R066** — When comparing mechanisms, quantify cost and latency per unit of work, not just capability
 - **R065** — Design the brief's stated focal point first, to code-from depth
+- **R086** — Before building any non-trivial part, inventory the candidate data structures, algorithms, libraries, and services — not just the first you know — and pick the smartest combination with reasons (how the pieces fit, how this part plugs into the whole, what would flip the choice), with the boring baseline always a candidate
 - **R085** — Before ending a turn, ask whether the next step could be done now; if it could, do it and say which and why — suggesting a step instead of taking it is laziness, and stopping is only correct when it's effectively perfect for this context
 - **R084** — Before building, ask which domains the problem touches (product, UX, data, ops — not only engineering) and which document each uses (PRD, user flow, UI map, TRD, eval plan); create the ones the stakes call for and name the ones you're skipping and why
 - **R083** — Before adding another round, ask whether it's already effectively perfect for THIS context (criteria met, gap list empty, nothing the Perfect-Fit test says to add) — polishing past the contextual ceiling is over-engineering
@@ -105,6 +106,12 @@ This file is long. Don't re-read it all every round. Scan these headlines, open 
 **Fires when:** any detector/gate/oracle/scan validated only on negatives; any "clean sweep" over a target list; any list of addresses pulled from a registry, directory, or one-row-per-program table and then treated as the fund-holding / behaviour-bearing contracts.
 **Not this:** ~~"Always hand-pick every target."~~ Auto-deriving targets is right; the rule adds the identity check (is this the value-holder?) and the positive control, it does not ban automation.
 **Retire when:** never.
+
+## R086 — Choose the stack deliberately: the smartest combination, with reasons
+
+**Fires when** about to build any non-trivial part, even one that solves a single slice. Inventory candidates across four layers — data structures and representations, algorithms and techniques, libraries and tools, services and infrastructure — rather than reaching for the first tool you already know. Pick the smartest *combination*, not four local winners: name each candidate scored on what matters here (fit, speed, cost, operability, composition), why this combination fits, how this part plugs into the whole (and whether a choice here forecloses a smarter one elsewhere), and what would flip it. The boring baseline is always a candidate and often the answer.
+
+**Not this:** reaching for the familiar tool for the part in front of you, in isolation, because it's the one you know.
 
 ## R083 — Stop when it's effectively perfect for this context, not at an abstract 100
 

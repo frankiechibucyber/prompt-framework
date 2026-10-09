@@ -47,7 +47,7 @@ From `WORKFLOW.md`, **The Checks**. Run what this round's gap needs, and go deep
 
 | Usually every round | When the gap calls for it |
 |---|---|
-| C1 Scoring · C2 Gap To 100 · C4 Run It · **C14 Execution checks** (ready to build, completeness and stub grep, requirement traceability, reviewer's laptop, logs, contradictions) | C5 Buildability · C6 Systems · C7 Gates, inspected on real output · C8 Definition of Perfect · C9 Built components · C10 Research · C11 Perfect-fit · C12 Tala · C13 Smart Assessment, per step · **C16 Challenge The Frame (every plateau)** · **C17 Documents the problem needs** · **C18 Suggest + take next step** · C15 Rules |
+| C1 Scoring · C2 Gap To 100 · C4 Run It · **C14 Execution checks** (ready to build, completeness and stub grep, requirement traceability, reviewer's laptop, logs, contradictions) | C5 Buildability · C6 Systems · C7 Gates, inspected on real output · C8 Definition of Perfect · C9 Built components · C10 Research · C11 Perfect-fit · C12 Tala · C13 Smart Assessment, per step · **C19 Choose the stack** · **C16 Challenge The Frame (every plateau)** · **C17 Documents the problem needs** · **C18 Suggest + take next step** · C15 Rules |
 
 Also from `RESEARCH.md`: the plan covers **the workflow** end to end, **creates the setup it needs** instead of asking, and says **what to watch after it ships**.
 

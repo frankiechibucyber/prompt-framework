@@ -506,6 +506,10 @@ For each recommendation give: observation, improvement, why it's better, tradeof
 - **Contradictions:** does one step assume what another ruled out? Was a prior decision reversed silently?
 - **Code craft** (secondary): structure that reflects the domain, one vocabulary, comments that explain *why*, and code whose shape matches the plan.
 
+## C19. Choose The Stack
+
+Before building any non-trivial part, inventory the candidates across four layers — data structures/representations, algorithms/techniques, libraries/tools, services/infrastructure — not just the first tool that comes to mind, and not just for the whole but for each part even when it solves one slice (`RESEARCH.md`, **Choose The Stack**). Pick the smartest *combination*, not four local winners: name each candidate scored on what matters here, why this combination fits, how the part plugs into the whole, and what would flip the choice. The boring baseline is always a candidate. If a part was built without this survey, deduct.
+
 ## C17. The Documents This Problem Needs
 
 Name the domains in play (engineering, product, UX/design, data/ML, ops) and select the artifacts each uses — PRD and user flows and success metrics for product; user flows, UI map, interaction spec for UX; TRD, ADR, implementation plan, API contract, data model for engineering; data contract, eval plan, model card for data/ML; runbook and rollback for ops (`RESEARCH.md`, **The Documents This Problem Needs**). Make only what the stakes call for — a one-line fix needs none; a "better than Apple" product is reached *through* the PRD, flows, UI map and TRD, not around them. Each artifact earns its place by a named reader and a decision. Small ones are sections in the understanding doc; a separate file only for a real lasting deliverable. Flag the domains a round surfaced.
