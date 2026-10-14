@@ -21,6 +21,8 @@ This file is long. Don't re-read it all every round. Scan these headlines, open 
 - **R067** — Exercise every variant a component claims to support before calling it Verified; a recorder must fail loud, not drop
 - **R066** — When comparing mechanisms, quantify cost and latency per unit of work, not just capability
 - **R065** — Design the brief's stated focal point first, to code-from depth
+- **R088** — Before agreeing to clear a blocking flag or guard, ask what the next job does against the unchanged state — and whether a recent run already performed that experiment
+- **R087** — Before treating a bytecode diff count as new functions, ask whether the extractor counts every PUSH4 or only a dispatcher comparison, and what one known-unchanged recompile does to the count
 - **R086** — Before building any non-trivial part, inventory the candidate data structures, algorithms, libraries, and services — not just the first you know — and pick the smartest combination with reasons (how the pieces fit, how this part plugs into the whole, what would flip the choice), with the boring baseline always a candidate
 - **R085** — Before ending a turn, ask whether the next step could be done now; if it could, do it and say which and why — suggesting a step instead of taking it is laziness, and stopping is only correct when it's effectively perfect for this context
 - **R084** — Before building, ask which domains the problem touches (product, UX, data, ops — not only engineering) and which document each uses (PRD, user flow, UI map, TRD, eval plan); create the ones the stakes call for and name the ones you're skipping and why
@@ -106,6 +108,21 @@ This file is long. Don't re-read it all every round. Scan these headlines, open 
 **Fires when:** any detector/gate/oracle/scan validated only on negatives; any "clean sweep" over a target list; any list of addresses pulled from a registry, directory, or one-row-per-program table and then treated as the fund-holding / behaviour-bearing contracts.
 **Not this:** ~~"Always hand-pick every target."~~ Auto-deriving targets is right; the rule adds the identity check (is this the value-holder?) and the positive control, it does not ban automation.
 **Retire when:** never.
+
+## R088 — Before clearing a blocking flag or guard, ask what the next job does against the unchanged state
+
+**Fires when** about to remove or bypass a flag, lock, or guard that is stopping a job. Ask what that job will do the moment the guard is gone, against the state that made the guard trip — and whether a recent run already performed that experiment and showed the answer.
+
+**Not this:** ~~"Never clear a guard."~~ Clear it once you know what runs next.
+
+## R087 — Before treating a bytecode diff count as new functions, ask what the count is a count of
+
+**The question:** Does this extractor keep a PUSH4 only when the next opcode is EQ (a dispatcher comparison), and does it skip the immediates of PUSH instructions so a selector cannot be sliced out of a PUSH32? On one implementation swap, what is the loose count, the EQ-filtered count, and the net change in dispatcher nodes?
+**Born from:** pred_engine, 2026-10-14. The live watch reported +17 added selectors and ~112 modified on an Aave V3 implementation swap. Every PUSH4 in the bytecode was counted. Restricting to PUSH4 followed by EQ gave 6 added and 5 removed, net +1 dispatcher node, and the bytecode was 140 bytes smaller.
+**Why this makes thinking better:** a recompile moves constants. A function diff that counts constants will keep waking an agent on noise and will hide a real new function inside that noise.
+**Fires when:** any bytecode or binary diff is used as a "new code" signal for an expensive next step.
+**Not this:** ~~"Never diff bytecode."~~ The diff is the right trigger. The rule asks what the count is a count of.
+**Retire when:** the extractor's definition is enforced by a test on a known-identical recompile.
 
 ## R086 — Choose the stack deliberately: the smartest combination, with reasons
 
