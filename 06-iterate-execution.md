@@ -37,6 +37,10 @@ Give me the new and improved plan. Validate things and run the commands that hel
 
 Be decisive. Say what you know, what you don't, and where you're deciding with rationale, and consider both arguments. Think about what you don't know and whether it matters. Map back to what was initially asked so every request is handled.
 
+### Experts At Every Step
+
+Attack each gap one by one. Before each choice, reassess the state fully, bring in the experts who'd judge that piece, have them score it, then execute — and loop on that piece until it's expert-grade from every perspective, Steve Jobs's included: every dimension examined, nothing left "fine," the details nobody notices treated as though everyone will. Then move to the next piece. Obsessive about quality, not about scope — stop each piece at its contextual ceiling (`RESEARCH.md`, **Effectively Perfect**).
+
 Score what's built on its functionality. How does it map to every requirement? How do we make sure it works on the laptop of whoever reviews it?
 
 ---
