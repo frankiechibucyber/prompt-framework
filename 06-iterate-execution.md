@@ -9,7 +9,7 @@ The difference from 03: there, you could reason your way to confidence. **Here y
 ## Before Anything
 
 1. **Re-read** the understanding doc (plan, Component Ledger, **Settled Facts Ledger**, Definition of Perfect), the last scoring rounds, the `RULES.md` **Index** (then only the rules that fire), and **the user's explicit instructions**. Re-read them again before any action that touches them. **Everything in the ledgers is closed — don't re-verify a settled fact or re-argue a settled decision because the prompt mentions it** (`RESEARCH.md`, **The Settled Facts Ledger**).
-2. **Step 0.** Execute **every open handoff item**, including ones carried from older rounds. Report the real commands and real output (`WORKFLOW.md`). Check that the understanding doc's main sections match its changelog. Re-measure anything the last round only inferred. No score until a command and its output appear this round.
+2. **Step 0.** Execute **every open handoff item**, including ones carried from older rounds. Report the real commands and real output (`WORKFLOW.md`). Check that the understanding doc's main sections match its changelog. Re-measure anything the last round only inferred. If anything can be run, no score until a command and its output appear this round; if nothing can, the score is earned by reasoning (see **100 Is Reachable** below).
 3. **Check live before you say anything about state.** Query the real system, whether that's the bucket, the queue, the process or the log tail, and show the number and the time. Check the project docs before retrying anything that failed (`RESEARCH.md`, **Mistakes That Keep Happening**).
 4. **This Round's Job:** class, gap, work, not this round.
 
@@ -44,6 +44,19 @@ Attack each gap one by one. Before each choice, reassess the state fully, bring 
 Score what's built on its functionality. How does it map to every requirement? How do we make sure it works on the laptop of whoever reviews it?
 
 ---
+
+### 100 Is Reachable — But Is It A Real 100?
+
+We can get to 100. The iterate ↔ implement loop exists to drive the work to a genuine 100 by reasoning, before and without running anything. For a plan, a spec, an architecture, a proof, or an interview answer where you can't run the grader, the reasoning artifact *is* the deliverable, and converging it to 100 is the design working. Don't cap the score at 80 because nothing has been run, and don't judge a reasoning deliverable as if it were a run-it-and-measure product. That's the mistake we keep making.
+
+The ceiling isn't the problem. **Calibration is.** The question isn't "can the loop reach 100?" but "when it says 100, is it a real 100?" Before you write 100, check:
+
+- **Every requirement and every Definition of Perfect criterion is met**, each with the evidence or the reasoning that shows it, and nothing is still a gap.
+- **A hostile expert can't break it.** Have the strongest critic for this domain attack it; 100 means they found nothing that would change the answer.
+- **Nothing is assumed that could be checked.** If something *can* be run, measured, or verified this round, do it — a run beats an argument. If it can't, the reasoning has to be complete enough to stand in for it.
+- **The number didn't move just because the round happened.** Name what changed since the last score. No new evidence, no new points.
+
+If any of these fails, it isn't 100 — say exactly what's missing and close it. If all pass, say 100 and mean it.
 
 ## The Checks To Pick From
 

@@ -12,7 +12,7 @@ Use this to criticize and score the current **understanding of the problem and t
    - **Everything in the ledgers is closed.** Do not re-verify a settled fact (the API key, a connection, a version) or re-argue a settled decision just because the prompt mentions it. A re-verification with no trigger is a failed round (`RESEARCH.md`, **The Settled Facts Ledger**). The round's job is only what is *not* yet in those ledgers.
 2. **Is the doc honest?** Check that the main sections match the doc's own changelog. A changelog that says "rebalanced" while the body still describes the old version is a gap. So is any section the 04 template requires that's missing, such as the fifteen definition lines. If an earlier scoring round edited the plan instead of critiquing it, flag that too.
 3. **Step 0.** Execute **every open handoff item**, not just the newest block. Items carried forward from older rounds count, and anything open for three rounds is a finding (`WORKFLOW.md`, **The Handoff Between Rounds**). Open with *"Gaps closed since last round."*
-4. **Re-measure what was only inferred.** Every number the last round inferred or estimated gets measured now. State the method (for a talk, count only the spoken words, with stage directions stripped). **No score until at least one command and its real output appear in this round.**
+4. **Re-measure what was only inferred.** Every number the last round inferred or estimated gets measured now. State the method (for a talk, count only the spoken words, with stage directions stripped). **If anything can be run, no score until at least one command and its real output appear in this round.** If the deliverable is pure reasoning with nothing to run, the score is earned by reasoning (see **100 Is Reachable** below).
 5. **This Round's Job.** Write four lines: class, gap, work, not this round (`RESEARCH.md`). The work list says which checks below to run. Settled questions and N/A dimensions get one line, not a re-argument. Research and personas follow the depth dial: at **Stop**, skip Valyu. Reuse the earlier panel unless the open decision changed.
 
 ---
@@ -46,6 +46,19 @@ Spend real time looking for easier, smarter ways to do what we're doing, if they
 For the verifications you can actually run, run them now so the score is based on information, not belief. Think about what you don't know and whether it even matters. Map everything back to what was asked so every request is handled.
 
 ---
+
+### 100 Is Reachable — But Is It A Real 100?
+
+We can get to 100. The iterate ↔ implement loop exists to drive the work to a genuine 100 by reasoning, before and without running anything. For a plan, a spec, an architecture, a proof, or an interview answer where you can't run the grader, the reasoning artifact *is* the deliverable, and converging it to 100 is the design working. Don't cap the score at 80 because nothing has been run, and don't judge a reasoning deliverable as if it were a run-it-and-measure product. That's the mistake we keep making.
+
+The ceiling isn't the problem. **Calibration is.** The question isn't "can the loop reach 100?" but "when it says 100, is it a real 100?" Before you write 100, check:
+
+- **Every requirement and every Definition of Perfect criterion is met**, each with the evidence or the reasoning that shows it, and nothing is still a gap.
+- **A hostile expert can't break it.** Have the strongest critic for this domain attack it; 100 means they found nothing that would change the answer.
+- **Nothing is assumed that could be checked.** If something *can* be run, measured, or verified this round, do it — a run beats an argument. If it can't, the reasoning has to be complete enough to stand in for it.
+- **The number didn't move just because the round happened.** Name what changed since the last score. No new evidence, no new points.
+
+If any of these fails, it isn't 100 — say exactly what's missing and close it. If all pass, say 100 and mean it.
 
 ## The Checks To Pick From
 
