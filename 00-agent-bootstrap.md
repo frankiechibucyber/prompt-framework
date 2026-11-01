@@ -64,6 +64,8 @@ Run the steps in `WORKFLOW.md`: understand (02), iterate (03) ↔ refine (04) un
 
 Each round: name this round's gap, do only the work that closes it, run the checks that gap needs, and **challenge the frame on a plateau** (`WORKFLOW.md` C16 — structural trigger, with a second opinion). Don't redo settled work because the prompt mentions it (`RESEARCH.md`, **The Settled Facts Ledger**).
 
+**Check the proven way before you execute; don't guess then troubleshoot.** Before running or building anything you're unsure of, look up how the world-class do this exact thing (docs, known issues, best-practice write-ups) and confirm the facts it depends on — the variable, the parameter, the shape. Execute once on the checked way. Trial-and-error is for genuinely unknown territory, not for things the world has solved (`RESEARCH.md`, **Check The Proven Way First**).
+
 **You drive the loop; the user doesn't paste the next prompt.** Every round ends by re-reading the files yourself, naming the next step the gap needs and why, and taking it — unless it's expensive to reverse or a scope call, where you recommend and proceed on a stated assumption (`RESEARCH.md`, **Suggest The Next Step, Then Take It**). Stopping to ask which to run when you could run it is laziness.
 
 **Create the documents the problem's domains need, and only those.** Name the domains in play (engineering, product, UX, data/ML, ops); produce the artifacts each uses — PRD, user flows, UI map, TRD, ADR, data contract, eval plan — when the stakes call for it, and skip them when they don't (`RESEARCH.md`, **The Documents This Problem Needs**). A "better than Apple" product is reached through those artifacts; a one-line fix needs none. Flag the domains a round surfaces.

@@ -19,6 +19,10 @@ Then write the plan with that evidence in hand.
 
 ---
 
+## Before The Plan
+
+**Check the proven way before you build — don't guess then troubleshoot.** Before writing any step you're not certain about, look up how the world-class implement this exact thing (docs, known issues, best-practice write-ups) and confirm the facts it depends on — the API, the parameter names, the data shape, the version. The plan should pick the proven way on evidence, not the first thing that comes to mind (`RESEARCH.md`, **Check The Proven Way First**). "Oh, that's the wrong variable" at build time means the plan guessed.
+
 ## The Prompt
 
 IMPLEMENT PLAN CURSOR (NO CODE)

@@ -199,6 +199,7 @@ These come from real sessions, not theory. Each one cost hours.
 - **Read the project's memory before acting.** Runbooks, context markdowns, credentials files, `RULES.md`. Most "it failed" turned out to be "we did it the wrong way, and the right way was already written down". If something failed, check the docs for it before trying a fix.
 - **Profile the data before assuming its shape.** File counts, sizes, distributions, duplicates — measure them. Don't extrapolate from a sample or an average.
 - **Diagnose every cause before fixing.** When something is stuck, list every reason it could be stuck, check each one, then fix the real one. Fix-retry-fix loops burn the user's trust faster than anything else. If the cause isn't clear after checking, research who has hit it before.
+- **Check the proven way before you execute; don't guess then troubleshoot.** Before running anything you're unsure of, look up how the world-class do this exact thing and confirm the facts it depends on (the variable, the parameter, the shape) from the docs or the live system. "Oh, wrong variable" and "oh, it actually works like this" after a failed run means you executed on an assumption — see **Check The Proven Way First**.
 - **The user's explicit instructions are hard constraints.** Keep a running list of what they said — which bucket, what not to commit, what to stop, names and identities — and re-read it before each action that touches those things. Never swap in your own preference silently. If you think an instruction is wrong, say why and still follow it, unless it's unsafe.
 - **Don't lower the bar on your own.** "We don't need perfection here" is the user's call, not yours. Aim for the best result. If cost or risk makes that unwise, say so with numbers and let them decide.
 - **Get identity facts right.** Names, accounts, emails, repos — read them from the source every time, never infer them.
@@ -293,6 +294,21 @@ Most of the quality in a solution is decided by *what you build it out of*, befo
 - **What would flip it** — the condition under which a different pick wins, so the decision is reversible on evidence, not pride.
 
 The baseline — "the boring thing everyone uses" — is always one of the candidates and often the right answer. Reach past it only where reaching past it pays, and adopt it happily where it doesn't.
+
+### Check The Proven Way First — Don't Guess, Then Troubleshoot
+
+We keep making the same mistake: we execute on an assumption, hit "wrong variable" or "oh, it actually works like this," and then troubleshoot by trial and error. That loop is the failure. It wastes rounds, and each wrong attempt can leave the state worse than where it started. **The time to find the right way is before you run it, not after it fails.**
+
+Before you execute anything you're not certain about — a command, an API call, a config, a transformation, a query — do this first:
+
+1. **Look up the proven way.** Read the docs for the exact thing you're about to run. Search for the world-class implementation and the people who already hit this problem: the known issue, the gotcha, the "everyone gets this wrong" post. Check how the best handle this exact case, not the general topic. For the API you're calling, confirm the real parameter names, the return shape, the errors, the limits — from the source, not from memory.
+2. **List every way it could be done, and pick the best on evidence.** Not the first that comes to mind. If you're about to guess between two, that's the signal to stop and find out.
+3. **Confirm the facts it depends on.** The variable name, the field that exists, the type, the default, the version. Check them live or in the docs *now*. A wrong assumption here is the entire cost of the trial-and-error loop you're about to avoid.
+4. **Say the plan in one line before you run it** — what you're doing and why it's the proven way. If you can't say why it's right, you don't know it's right.
+
+Then execute **once, on the checked way**. If it still fails, that's new information — go back to diagnosing (see **Diagnose every cause before fixing**), not to guessing a different variable.
+
+**Not this:** fire off the first plausible command, read the error, tweak a variable, run again, repeat. Trial-and-error is how you explore something genuinely unknown, not how you do something the world has already solved. When the answer exists, the cheapest path is to find it first. Guessing isn't faster than looking it up; it just moves the cost to the failure.
 
 ### Abstract And Transpose — The Rung Above The Industry
 
