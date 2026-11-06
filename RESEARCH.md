@@ -285,6 +285,24 @@ Once that distillation and the out-of-industry check are in the understanding do
 
 The evaluator must be a fixed evaluator outside the agent's writable scope; keep improvement or revert regression by the measurement; Never let the optimizer weaken the evaluator to win.
 
+### No Skimming — Coverage Is Proven With A Ledger, Not Claimed
+
+The recurring failure: the agent reads the first chunk of a file, lists ten of two hundred files, runs a command and reads none of the output — then reports "I reviewed the repo" or "I checked it." That is a skim wearing a coverage claim, and every conclusion built on it is unearned.
+
+**Coverage is proven with an enumeration ledger, not asserted.** When a round claims to have reviewed a body of material — a repo, a directory, a Slack channel, a set of transcripts, a log — keep the ledger:
+
+```text
+| Item | Fully read / Partially read (ranges) / Excluded (why) | What it established |
+```
+
+- **Every in-scope item appears in the ledger.** "The repo" means every file in scope, each with a row. If 200 files is genuinely too many, the ledger says which were read in full, which were sampled and **why the sample is representative**, and which were excluded and why — it never silently shrinks the scope.
+- **Partial is labelled partial.** Reading the first 50 lines of a 2,000-line file is "partially read, lines 1–50," and anything that depends on the unread part is Unknown until read.
+- **Run it to completion and read the output.** A command isn't "run" because it was executed — it's run when it finished (or its stop was deliberate and recorded) and its actual output was read and used. Truncated output is labelled truncated; a timeout is not a result.
+- **Search locates, it doesn't prove reading.** A grep hit shows a string exists; it doesn't show the surrounding thread, the history, or the later correction. Read the context around every hit that matters.
+- **A sample never becomes the whole.** One record isn't fifty million; three Slack messages aren't the channel's culture. Extrapolation from a sample is stated as extrapolation, with the sample size.
+
+This applies hardest where the claim is biggest: onboarding repo reviews (`10`), meeting ingestion (`12`), codebase audits, and any "I checked everything" sentence. If the ledger doesn't exist, the claim doesn't either — say what was actually covered and go read the rest.
+
 ### Bounded Measured Experiment Loops
 
 When the round is about making a number better — latency, cost, accuracy, a score — run it as a bounded measured loop: a **fixed external evaluator** you do not edit to win, **one motivated reversible change** per iteration, the metric **observed** before and after, an append-only log of every attempt, and keep-or-revert decided by the measurement. Never tune against the same data you judge by, never change the metric to make the run green, and stop when two consecutive changes show no measured gain — that is the loop's plateau, and it triggers the frame audit, not more tweaks.

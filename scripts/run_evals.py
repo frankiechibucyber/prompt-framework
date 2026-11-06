@@ -22,6 +22,7 @@ from validate_framework import BODY_RULE_PATTERN, INDEX_RULE_PATTERN, without_fe
 
 
 EXPECTED_SCENARIOS = (
+    "skimmed-coverage-claim",
     "full-loop-vs-compression",
     "settled-work-preservation",
     "compaction-recovery",

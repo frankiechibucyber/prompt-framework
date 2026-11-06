@@ -1,5 +1,11 @@
 # Rules
 
+## R097 — No skimming: a coverage claim needs a ledger, not adjectives
+
+**Fires when** about to say a repo, directory, channel, transcript set, log, or command output was reviewed or checked. Produce the enumeration ledger: every in-scope item marked fully read, partially read (which ranges), or excluded (why), with what each established. Command output is read, not just produced; truncation is labelled; a search hit locates but doesn't prove context; a sample is never reported as the whole.
+
+**Not this:** ~~"Read everything always."~~ Full coverage where it matters, honestly labelled partial coverage elsewhere — never a skim reported as a review.
+
 ## R093 — Before trusting a transformed fixture (pseudonymized, sampled, migrated), ask which values the system compares exactly, and diff those value sets before and after the transform
 
 **The question:** Did my transform touch anything the code compares by identity: enum strings (network, status, kind), IDs, keys compared case-insensitively, values that must stay equal across two fields? If I diff the set of distinct values for each such field, raw vs transformed, is it unchanged?
@@ -33,6 +39,7 @@ The Tala lessons in `03-iterate-plan.md` are the origin of this idea: a real fai
 
 This file is long. Don't re-read it all every round. Scan these headlines, open the full text of the rules whose trigger matches this round, and say which fired.
 
+- **R097** — Before claiming you reviewed a body of material (a repo, channel, log, output), ask where the coverage ledger is: every item marked fully read, partially read (ranges), or excluded (why) — a skim reported as a review is the claim that fails
 - **R093** — Before trusting a transformed fixture, ask which values the system compares exactly (enums, IDs, case-insensitive keys) and diff their distinct values before and after the transform
 - **R092** — Before running or building anything you're not certain about, look up how the world-class do this exact thing and confirm the facts it depends on (the variable, the parameter, the shape) — execute once on the checked way instead of guessing a variable and troubleshooting by trial and error
 - **R089** — Before declaring a remote service down from one short-timeout probe, ask whether the path is cold (WAN warmup, NAT traversal, TLS accept latency) and re-probe with a real client before recording any state

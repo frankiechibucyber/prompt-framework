@@ -303,9 +303,9 @@ def check_checks(reader: Reader) -> Iterable[Issue]:
     plain = without_fenced_code(text)
     matches = list(CHECK_PATTERN.finditer(plain))
     found = [int(match.group(1) or match.group(2)) for match in matches]
-    expected = list(range(1, 20))
+    expected = list(range(1, 21))
     if found != expected:
-        yield Issue(relative, 0, "E301", f"C1-C19 headings must be unique and ordered; found {found or 'none'}")
+        yield Issue(relative, 0, "E301", f"C1-C20 headings must be unique and ordered; found {found or 'none'}")
     for number in expected:
         if number not in found:
             yield Issue(relative, 0, "E302", f"missing required check C{number}")
@@ -426,7 +426,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if issues:
         print(f"Framework validation FAILED: {len(issues)} defect(s).", file=sys.stderr)
         return 1
-    print(f"Framework validation passed: {len(REQUIRED_FILES)} required files including CAPABILITIES.md and {len(ADAPTER_FILES)} adapters; C1-C19, routes across those files, rules, safety and adapter checks.")
+    print(f"Framework validation passed: {len(REQUIRED_FILES)} required files including CAPABILITIES.md and {len(ADAPTER_FILES)} adapters; C1-C20, routes across those files, rules, safety and adapter checks.")
     return 0
 
 

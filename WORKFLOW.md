@@ -609,3 +609,8 @@ End every round by re-reading the files yourself, naming the next step and why (
 ## C19. Choose The Stack (C19 Stack)
 
 Before building any non-trivial part, inventory the candidates across four layers — data structures/representations, algorithms/techniques, libraries/tools, services/infrastructure — not just the first tool that comes to mind, and not just for the whole but for each part even when it solves one slice (`RESEARCH.md`, **Choose The Stack**). Pick the smartest *combination*, not four local winners: name each candidate scored on what matters here, why this combination fits, how the part plugs into the whole, and what would flip the choice. The boring baseline is always a candidate. If a part was built without this survey, deduct.
+
+## C20. No Skimming — Coverage Ledger
+
+Fires on any claim of having reviewed a body of material — a repo, directory, channel, transcript set, log, or command output (`RESEARCH.md`, **No Skimming**). The claim requires the enumeration ledger: every in-scope item with a row — fully read, partially read (which ranges), or excluded (why) — and what each established. Partial reads are labelled with their ranges; command output is actually read, with truncation labelled; a search hit locates but doesn't prove the surrounding context was read; a sample is never reported as the whole. "I checked everything" without the ledger is a deduction; the honest form is "I covered X fully, Y partially (ranges), excluded Z (why)."
+
