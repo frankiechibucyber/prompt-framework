@@ -4,6 +4,8 @@ Use this prompt when your understanding is solid and you are ready to create a d
 
 ---
 
+**Hard entry gate:** planning requires a passed `UNDERSTANDING_COMPLETE` gate in the understanding doc (or an explicit user instruction to plan anyway). If absent, return to 02/03/04 until understanding converges.
+
 ## Step 0 — Close The Last Round's Gaps First
 
 **Do this before you write the plan.**

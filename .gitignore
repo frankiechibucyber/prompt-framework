@@ -10,3 +10,17 @@
 # Scratch / throwaway spikes
 scratch/
 spikes/
+
+# Client work and scratch — never commit
+.DS_Store
+.codex/
+ngmeter*/
+vhl-assessment/
+ex16-assessment/
+ampix-otl-ad/
+site/
+src/
+render/
+output/
+RARITAN-KVM-*.sh
+RARITAN-KVM-*.ps1

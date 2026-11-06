@@ -12,7 +12,7 @@ Valyu is the deep-research API for this project.
 
 ### Exactly Where The Key Is
 
-**File:** `/Users/amanaatawodi/Downloads/prompt-framework-main/.env`
+**File:** `.env` (framework root)
 **Variable:** `VALYU_API_KEY`
 **Format:** one line, `VALYU_API_KEY=val_...`
 
@@ -24,7 +24,7 @@ Load it into the environment rather than printing it, so the value never lands i
 
 ```bash
 # from anywhere
-set -a; . /Users/amanaatawodi/Downloads/prompt-framework-main/.env; set +a
+set -a; . .env; set +a   # run from the framework root
 # now $VALYU_API_KEY is set for this shell
 ```
 
@@ -49,7 +49,7 @@ From Python:
 import os
 from dotenv import load_dotenv
 
-load_dotenv("/Users/amanaatawodi/Downloads/prompt-framework-main/.env")
+load_dotenv(".env")  # framework root
 api_key = os.environ["VALYU_API_KEY"]   # never print this
 ```
 
@@ -74,7 +74,11 @@ The same prompt comes back every round. That is the loop. It is not an instructi
 
 **A step is driven by whether its WORK is done, not by whether its INSTRUCTION is present.** The prompt text being in front of you again is not a command to redo it. Re-pasting "verify the API key" does not mean verify the key again — it means *the key check is one of the things this prompt covers; do it if it isn't already done, skip it if it is.* Reading an instruction and re-running settled work because the words are there is the single dumbest failure mode of this loop, and it is a failed round. Before touching any instruction, ask: **is the thing it asks for already done and still true? If yes, one line — "settled round N, unchanged" — and move on.**
 
+Reverify only on a named trigger. A remembered plausible name is Unknown until checked; prefer the fastest reliable known path over a remembered one.
+
 ### The Settled Facts Ledger — Verify Once, Then Trust Until Something Changes
+
+**Evidence language.** Label every claim **Specified** (supplied or documented), **Runtime-verified** (observed directly this session, with the command and output), **Inferred**, or **Unknown**. **A repeated prompt does not reopen a settled fact** — the instruction being present again is not a trigger; only a named trigger (the version changed, the deploy moved, a contradiction appeared) reopens it.
 
 Some things are facts about the environment, not open questions: the API key works, the connection is live, the library has the method, the table has N rows with this shape, this version is installed. **Verify each one once, record it with the round and date, and do not re-verify it** unless a named trigger fires.
 
@@ -111,6 +115,8 @@ High confidence is not a score of 90. It is all of these: the context for this c
 The second trigger is the important one, because a model mid-exploit is the worst judge of whether it's plateauing — it always feels like progress. So the count, not the feeling, decides.
 
 When it fires, run the five audits in **The Five Self-Exploration Audits** below (abstract and transpose, best-practitioner audit, EV lens, mine the artifacts, re-derive the objective), and run them **with a second opinion** (see below). Improving the frame you're in is exploiting; asking whether the frame is wrong is exploring, and only the second finds the next JEV. A loop that waits for the human to supply every frame-jump has this backwards.
+
+Stop commissioning reviews when findings converge — continued rounds of review past convergence are empty rounds, not rigor.
 
 ### Get A Second Opinion — Required, Not Optional, On The Decisions That Matter
 
@@ -152,6 +158,8 @@ A problem isn't understood until you've walked it as the people who will live wi
 - Keep the two lists visible: **what was asked**, and **what I'm adding because the workflow needs it**.
 
 ### The Problem Is Defined When Every Line Here Has An Answer
+
+**Define the problem before anything else, and name the class and depth first** (`Name The Class, Then Detail That Class`; `The Depth Dial`) — the class decides which of these lines matter most and how deep each must go.
 
 Understanding reaches 100 when each of these has a **specific** answer, a source or a run behind it, and nothing left open that would change the build. A blank line or a "TBD" is the gap list.
 
@@ -275,6 +283,16 @@ Write both sentences. Search the second. Then name at least one organization tha
 
 Once that distillation and the out-of-industry check are in the understanding doc and nothing new contradicts them, they are settled. Do not re-run them because this section is still in the prompt — **except when the loop plateaus** (see **Challenge The Frame** below), which is exactly when re-distilling at a higher rung is the move.
 
+The evaluator must be a fixed evaluator outside the agent's writable scope; keep improvement or revert regression by the measurement; Never let the optimizer weaken the evaluator to win.
+
+### Bounded Measured Experiment Loops
+
+When the round is about making a number better — latency, cost, accuracy, a score — run it as a bounded measured loop: a **fixed external evaluator** you do not edit to win, **one motivated reversible change** per iteration, the metric **observed** before and after, an append-only log of every attempt, and keep-or-revert decided by the measurement. Never tune against the same data you judge by, never change the metric to make the run green, and stop when two consecutive changes show no measured gain — that is the loop's plateau, and it triggers the frame audit, not more tweaks.
+
+### Canonical Artifacts, Not Repeated Versions
+
+Every justified deliverable (a PRD, TRD, plan, runbook, deck) gets **one registered canonical path** and is improved in place — never a `-v2`, `final`, round-numbered, or reviewer-specific copy. Critique cites the artifact and section by stable Finding ID; the same defect keeps the same ID and is never deducted for twice. After the first full review of something, review the delta — what changed plus what depends on it — not the whole thing again. And be honest about reviewers: a reviewer resuming the same reviewer thread is continued review, not a fresh independent opinion; only a genuinely fresh context counts as independent. The full contract is in `WORKFLOW.md`, **Ticket State And Canonical Deliverables**.
+
 ### Choose The Stack — The Smartest Combination Of Tools, Structures, And Services, With Reasons
 
 Most of the quality in a solution is decided by *what you build it out of*, before a line is written — and the usual failure is reaching for the first tool you already know, for the part in front of you, in isolation. This discipline fires before building any non-trivial part, even one that solves only a slice of the problem.
@@ -296,6 +314,8 @@ Most of the quality in a solution is decided by *what you build it out of*, befo
 The baseline — "the boring thing everyone uses" — is always one of the candidates and often the right answer. Reach past it only where reaching past it pays, and adopt it happily where it doesn't.
 
 ### Check The Proven Way First — Don't Guess, Then Troubleshoot
+
+Build a **pre-execution profile** from the source before running: the exact symbol, schema, flag, parameter, and shape, read from the docs or the live system — never guessed.
 
 We keep making the same mistake: we execute on an assumption, hit "wrong variable" or "oh, it actually works like this," and then troubleshoot by trial and error. That loop is the failure. It wastes rounds, and each wrong attempt can leave the state worse than where it started. **The time to find the right way is before you run it, not after it fails.**
 

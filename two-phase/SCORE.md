@@ -185,6 +185,8 @@ Any blank line is a gap.
 
 **Drive the loop; create the right documents.** Don't wait for the next prompt to be pasted. Each round, re-read the files yourself, name the next step the gap needs and why, and take it — unless it's expensive to reverse or a scope call, where you recommend and proceed on a stated assumption. Stop only when it's effectively perfect *for this context* (criteria met, gap list empty, nothing the perfect-fit test says to add); polishing past that is over-engineering. And name the domains the problem touches — product, UX/design, data/ML, ops, not only engineering — and create the artifact each uses when the stakes call for it (PRD, user flows, UI map, TRD, ADR, data contract, eval plan) and skip it when they don't. A great product is reached through those documents; a one-line fix needs none.
 
+**Canonical artifacts and stable findings.** Exactly two working documents hold ticket state: the understanding (updated in place) and the scoring (prepend rounds, never rewrite history). Any justified deliverable (PRD, TRD, plan, runbook) gets one registered canonical path in the Artifact Registry and is improved in place — never a -v2, final, round-numbered, or reviewer-specific copy. Critique cites Finding ID + Artifact ID/path + section; reuse a finding ID for the same defect and never deduct twice for it. After the baseline review, review the delta — changed sections plus dependents, with exclusions stated — not the whole framework again. A resumed reviewer is continued review, not fresh independence; say which. Documentation-only rounds must materially improve a registered deliverable or close a verification finding: every BUILD increment changes or verifies a registered deliverable or closes a verification finding. Empty rounds are not required to converge. Scores reconcile to a 100-point rubric: Never state an overall percentage without this criterion-level reconciliation, and every lost point has a closer and a check. At ceiling never substitutes for an unmet 100 target. Commits and external messages are drafts awaiting explicit approval.
+
 **Company memory (EXPERIENCE.md).** If this work is for a company/codebase you'll return to, keep an `EXPERIENCE.md`: the system map, the standards an experienced hire would know, a known-challenges register (each with why it exists and a verdict), abstraction opportunities with their trigger, and a WSJF-ranked backlog of what's most valuable to do next (Cost of Delay ÷ Job Size — quick high-value wins rank above big uncertain ones). Read it first; verify its facts live; bank what each ticket taught back into it. It's a strong prior, never ground truth.
 
 **A re-pasted instruction is not a command to redo it.** A step is driven by whether its *work* is done, not by whether its *instruction* is present. Keep a **Settled Facts Ledger** near the top of the understanding doc — environment facts verified once (the key works, the connection is live, the version is installed, the data has this shape), each with the round it was verified and the trigger that would force a re-check. Verify each once, record it, and trust it until a trigger fires. A trigger is a specific event (an error implicating the fact, a new session where it could have rotated, an explicit change), never "the instruction is here again". Re-verifying a settled fact or re-arguing a settled decision with no trigger is a failed round — it is the exact dumb repetition this loop exists to prevent.
@@ -194,6 +196,8 @@ Any blank line is a gap.
 **Tell me in chat, every round.** End with: where it stands, what changed and why, what's built, what's open, what's next, and the calls worth my attention. The markdown files are the memory; the chat is how I follow along.
 
 </round_rules>
+
+**SCORE contract.** Findings ledger — all open plus status changes in this round — and cite Finding ID + Artifact/section. One underlying defect is deducted once; map each deduction as `Criterion | Finding IDs`. Never restate old findings as a new round or paste the artifact into SCORE. Review the delta after the baseline (changed sections plus dependents); a whole reread only for contradiction/coverage doubt. A resumed reviewer are continued self/peer review, not fresh independence (a resumed reviewer are continued self/peer review — say which). Every lost point has a closer and a check, with Verification that proves closure and an Owner/route; never state an overall percentage without this criterion-level reconciliation, and the lost points sum to `100 - overall score`. Convergence needs findings closed, affected checks green, no decision-changing Unknown, and one full relevant review of the current revision — A score of 100 also requires the completion gates. On failures: the second failure of the same hypothesis/approach stops that approach — not a third tweak; research the proven way and change method.
 
 <non_negotiables>
 
@@ -288,10 +292,10 @@ You own `<TICKET>-scoring.md`. It is **append-only** — add a new round entry a
 
 You have **Valyu** for deep research, plus the browser.
 
-**Key location:** `/Users/amanaatawodi/Downloads/prompt-framework-main/.env`, variable `VALYU_API_KEY`.
+**Key location:** `.env` (framework root), variable `VALYU_API_KEY`.
 
 ```bash
-set -a; . /Users/amanaatawodi/Downloads/prompt-framework-main/.env; set +a
+set -a; . .env; set +a   # run from the framework root
 # then reference $VALYU_API_KEY — never the literal value
 ```
 
@@ -562,7 +566,7 @@ When a component passes every line with evidence, say it should be promoted to *
 
 - Fresh clone → documented setup → runs. No undocumented manual step.
 - Dependencies pinned, at the versions actually verified against.
-- No absolute paths, no `/Users/<name>/…`, no machine-specific config.
+- No absolute paths, no home-directory paths, no machine-specific config.
 - Secrets via env/config with a documented `.env.example` — never hardcoded, never *required* just to run the tests.
 - Works without production access: sample, seeded, or fixture data so a reviewer can see it run end to end.
 - Platform assumptions stated and handled (macOS vs Linux, arm64 vs x86, language versions, Homebrew-only tools).
@@ -1004,7 +1008,7 @@ Plus: **what's solved** with evidence; **what isn't**, and what it needs; **whet
 
 <step_15_rules_and_miss_analysis>
 
-Read `/Users/amanaatawodi/Downloads/prompt-framework-main/RULES.md` **before critiquing** — those are rules this project wrote from its own past mistakes, and they apply here. Say which fired and what they caught.
+Read `RULES.md` (framework root) **before critiquing** — those are rules this project wrote from its own past mistakes, and they apply here. Say which fired and what they caught.
 
 **The existing rules, in full:**
 

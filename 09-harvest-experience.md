@@ -29,6 +29,10 @@ Close with the chat status (`RESEARCH.md`, **Tell Me In Chat**): what you banked
 
 ---
 
+## Promote Reusable Procedures, Not Just Facts
+
+When the ticket taught a procedure that will recur (not just a fact), bank it in `EXPERIENCE.md` §12 with its exact trigger and minimal steps — and evidence: one positive case where it fired usefully and one negative case where it correctly did not fire. Never claim a native skill was installed by writing the row; a written procedure is a reference until actually exercised.
+
 ## Priming — Read This First On A New Ticket
 
 At the start of any new ticket, **read `EXPERIENCE.md` before `02`.** It gives you the experienced-engineer context for free: the system map, the standards to match, the known challenges so you don't rediscover them, and the backlog so you know where this ticket sits among what's valuable. If the user hasn't named a ticket, the top WSJF item in §6 is your proactive candidate — propose it with its score.

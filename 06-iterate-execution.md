@@ -79,7 +79,8 @@ Append to the same `<TICKET>-scoring.md`, marking the round as execution phase. 
 
 1. **Handoff** (`WORKFLOW.md` format).
 2. **Done?** All requirements Covered and verified, every Built component passing the completeness audit, and two rounds with no new gap. If so, say so and move to code and docs (08, 07).
-3. **Chat status** — where it stands, what changed, what's built, what's open, the calls worth my attention, and the ceiling line.
+3. **Score format** — `Overall score: <0-100 or not used>` with Criterion-level gap-to-100 reconciliation: every lost point mapped to a finding, a closer, and a check.
+4. **Chat status** — where it stands, what changed, what's built, what's open, the calls worth my attention, and the ceiling line.
 4. **Next step, and take it** — re-read the files, name the step the gap needs, run it (`RESEARCH.md`, **Suggest The Next Step, Then Take It**). Flag any domain needing its own document (C17).
 
 **Self-check:** Did I check every number live this turn? Did I read the docs before retrying a failure? Did I diagnose every cause before fixing? Did I re-read and follow the user's instructions? Did I avoid lowering the bar on my own? Did I give an ETA and a stall signal for anything long-running?

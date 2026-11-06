@@ -2,6 +2,20 @@
 
 A structured approach to solving coding challenges, take home assessments, and engineering tickets. This framework helps you think through problems systematically before writing any code.
 
+## Choose A Route
+
+| You are… | Use |
+|---|---|
+| Starting a job or joining a company | `10-onboarding-orchestrator.md` (it will pull in `11`–`16`, `ACCESS.md`, `TICKETS.md`, `EXPERIENCE.md`) |
+| Solving one ticket/problem with an autonomous agent | `00-agent-bootstrap.md`, then the agent runs the loop itself |
+| Solving one ticket by hand, full loop | `01` → `02` → (`03` ↔ `04`) → `05` → (`06` ↔ `05`) → `08` → `07` |
+| In a chat that can't read this repo | `two-phase/BUILD.md` ↔ `two-phase/SCORE.md`, self-contained |
+| Feeding a meeting transcript | `12-meeting-intelligence.md` |
+| Handling a PR comment | `16-pr-feedback.md` |
+| Running parallel agents on parts | `15-agent-swarm.md` + `CAPABILITIES.md` + `adapters/<your-tool>.md` |
+| Explaining finished work to a newcomer | `13-newcomer-solution-walkthrough.md` |
+| Closing a ticket | `09-harvest-experience.md` |
+
 ## How It Works
 
 The framework has six prompts you use in sequence, plus one for writing the actual code and one for reviewing anything you write for a human to read. Each one builds on the previous. You do not write code for a component until its approach is settled — but once a component *is* settled, you build it, even if the rest of the problem is still under research. Later rounds then iterate on real functionality instead of prose.
@@ -10,16 +24,27 @@ Two things stay in view the whole way: the **Definition of Perfect** for this pr
 
 The framework also learns, in two ways. `RULES.md` collects portable reasoning rules the project writes for itself whenever a round exposes a mistake — always phrased as a question to ask, never a prohibition. And `EXPERIENCE.md` accumulates company-specific knowledge: after every ticket, `09-harvest-experience.md` banks what was learned about *this* system — its repos, business logic, standards, known challenges, and a WSJF-ranked backlog of what's most valuable to do next — so the next ticket starts like an experienced colleague's, not a stranger's. Read it first on every ticket; update it after every ticket.
 
-## The Two Documents Per Ticket
+## Ticket State And Memory
 
-Every ticket produces exactly two markdown files, both named after the ticket:
+Every ticket produces exactly two working documents, both named after the ticket:
 
 ```
 <TICKET>-understanding.md   # the problem + how we plan to fix it   (written by 04, 05)
 <TICKET>-scoring.md         # append-only critique and score log     (written by 03, 06)
 ```
 
-The understanding doc is updated in place so it always holds our current best answer. The scoring doc only ever gets new rounds appended, so the history of critiques and scores stays intact. The critic never edits the plan and the planner never edits the scores — that separation is what keeps the loop honest.
+The understanding doc is updated in place so it always holds our current best answer. The scoring doc only ever gets new rounds prepended, so the history of critiques and scores stays intact — never rewrite history. The critic never edits the plan and the planner never edits the scores — that separation is what keeps the loop honest.
+
+Deliverable artifacts (PRD, TRD, ADR, UI map, runbook) are **not** ticket state: each justified one gets **one registered canonical path** in the understanding doc's Artifact Registry and is improved in place — never `-v2`, `final`, or reviewer-specific copies. Critique cites stable Finding IDs against artifact + section, so one defect is never deducted for twice, and after the baseline review only the delta is re-reviewed. See `WORKFLOW.md`, **Ticket State And Canonical Deliverables**.
+
+The company-level memories compound across tickets:
+
+```
+EXPERIENCE.md   # what THIS company/system is — read first, update after every ticket (09)
+ACCESS.md       # what's actually connected, verified read vs write authority (11)
+TICKETS.md      # assigned work, proactive WSJF backlog, sessions, handoffs (10)
+RULES.md        # portable reasoning rules from mistakes — every project, forever
+```
 
 See WORKFLOW.md for the full convention and the conditions for when the loop is done.
 
@@ -107,7 +132,7 @@ During the session, you give one of three commands:
 
 **continue** - The solution is good enough, deliver the final version
 
-## Files
+## File Map
 
 ```
 prompt-framework/
@@ -126,6 +151,20 @@ prompt-framework/
 ├── 06-iterate-execution.md
 ├── 07-readme-docs.md      # score the README, PR description, or summary
 ├── 08-write-the-code.md   # compare per step, then write the code
+├── 09-harvest-experience.md # bank what a ticket taught into EXPERIENCE.md
+├── 10-onboarding-orchestrator.md  # join a company: access, repo review, questions, queues
+├── 11-programmatic-access.md      # least-privilege connection, verified read ladder
+├── 12-meeting-intelligence.md     # ingest transcripts into EXPERIENCE/TICKETS
+├── 13-newcomer-solution-walkthrough.md # cold-reader explanation + evidence audit
+├── 14-manager-communication.md    # Slack/commit/1:1 drafts — human sends, never the agent
+├── 15-agent-swarm.md              # real parallel coordination or honest serial fallback
+├── 16-pr-feedback.md              # verify, classify (understanding vs execution), respond
+├── ACCESS.md              # access inventory (company-level)
+├── CAPABILITIES.md        # what each tool actually offers: delegation, hooks, scheduling, memory
+├── TICKETS.md             # assigned + proactive work registry (company-level)
+├── adapters/              # per-tool mechanics: cursor, claude-code, codex, copilot, kimi, astra
+├── evals/                 # behavioral scenarios + results template
+├── scripts/               # validate_framework.py, check_ticket.py, run_evals.py + tests
 └── two-phase/             # the whole framework as two prompts
     ├── BUILD.md           # understand, plan, execute
     └── SCORE.md           # criticize, verify, score
@@ -144,6 +183,10 @@ Paste **`00-agent-bootstrap.md`** as the first message in Cursor, Claude Code, o
 - **`two-phase/`** is self-contained, for chats that can't read this repo.
 - **`~/.cursor/hooks.json`** enforces the rules most often broken, in any workspace that uses the framework: rules at session start, and diagnose-before-retry after a failed tool call.
 
+Independent review means a genuinely fresh context — a resumed reviewer is continued review. For finished work, the Newcomer Solution Walkthrough (`13`) doubles as that cold-reader audit. The loop is Iterate → Implement, and every ticket closure — shipped, partial, blocked, or abandoned — runs 09 harvest experience.
+
+The agent never takes destructive or irreversible actions on its own and never sends anything external: Obtain explicit approval from the engineer for every commit, push, message, invite, or notification.
+
 ## Tips
 
 Do not skip steps. The whole point is to think before you code.
@@ -160,4 +203,4 @@ Compare at every step, not once. One comparison at the architecture level leaves
 
 Never let a document say AI was involved. That default holds unless the task explicitly asks for a disclosure.
 
-If you would rather run this as two steps than six, `two-phase/` holds the same framework consolidated into `BUILD.md` and `SCORE.md`, which alternate.
+If you would rather run this as two steps than six, `two-phase/` holds the same framework consolidated into `two-phase/BUILD.md` and `two-phase/SCORE.md`, which alternate.

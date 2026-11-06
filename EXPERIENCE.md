@@ -33,6 +33,21 @@ Stale or poisoned memory is the documented failure mode of agent memory ([contex
 
 ---
 
+## 0. Engineer, Role, Style, And Onboarding Scope
+
+Who the framework is working for here. Filled once at onboarding (`10-onboarding-orchestrator.md`), corrected as it changes.
+
+| Field | Value | Evidence / supplied by | Observed |
+|---|---|---|---|
+| Engineer / role / level |  |  |  |
+| Team / manager / remit |  |  |  |
+| Approved AI tools / policy | reference only |  |  |
+| Communication style profile | optional — only if the user supplies one (e.g. brief professional Nigerian English) |  |  |
+| Onboarding scope / source ranges covered |  |  |  |
+| Known exclusions / gaps |  |  |  |
+
+A style profile is an explicit user preference, never inferred from a name or nationality.
+
 ## 1. What This Company / Product Is Actually Trying To Do
 
 The business objective behind the code. What the product is, who pays, what "good" means to them, the one or two things that matter most this quarter. An experienced engineer reads a ticket through this lens. *(Standing section — revise as you learn.)*
@@ -89,3 +104,49 @@ After each ticket, one dated entry. This is the reflective core: it's where "wha
 - What it revealed for other sections: (new §4 challenge, §5 opportunity, §6 backlog item — with the row added)
 - Source: the understanding/scoring docs, the diff (commit range), the chat.
 ```
+
+## 9. Ownership, Lifecycle, And Names
+
+| Canonical service/area | Owner team/contact + source | Lifecycle | Aliases/old names | Consumers/dependencies | Runbook/dashboard/escalation | Observed/retire when |
+|---|---|---|---|---|---|---|
+
+Commit frequency alone does not establish ownership. Misleading names get recorded, not trusted.
+
+## 10. Performance Expectations And Feedback
+
+What "good" means here, in the manager's own words where possible — quality, quantity/scope, and team integration as separate dimensions (asked in 1:1s, see `14-manager-communication.md`). General reassurance is not proof of no concerns; activity counts are not performance rankings.
+
+| Date/source | Quality / quantity-scope / team integration | Exact expectation or feedback + example | Agreed action/owner | Revisit | Outcome/correction |
+|---|---|---|---|---|---|
+
+## 11. Meeting Log — Distilled Index
+
+One entry per ingested meeting (`12-meeting-intelligence.md`). Distilled pointers, never transcripts.
+
+```
+### <DATE> — <MEETING ID/TITLE>
+- Type / work-relevant attendees:
+- Source / coverage / consent-policy basis:
+- Decisions/rationale pointers:
+- Actions/owners/deadline pointers:
+- Feedback/correction pointers:
+- Review/retire when:
+```
+
+A proposal is not a decision; silence is not consent.
+
+## 12. Reusable Skills And Procedures
+
+Status ladder: `unvalidated` → `validated-reference` (procedure plus one positive case where it fired usefully and one negative case where it correctly did not) → `native-verified` (an authorized native skill was actually exercised). Never claim a native skill was installed by writing the row.
+
+Procedures this company has taught that recur: the exact trigger, the minimal procedure, and the evidence it fires usefully (one positive case) and only where appropriate (one negative case).
+
+| Name / exact trigger | Minimal procedure or native skill reference | Source / observed | Positive-case evidence | Negative-case evidence | Scope / failure modes | Status / retire when |
+|---|---|---|---|---|---|---|
+
+## 13. Source And Provenance Index
+
+Where the knowledge in this file came from, so any entry can be re-verified at its origin.
+
+| Source ID | Type/exact scope | Locator/revision | Coverage/exclusions | Observed | Sensitivity/retention | Reverify when |
+|---|---|---|---|---|---|---|

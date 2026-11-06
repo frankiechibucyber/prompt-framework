@@ -108,6 +108,8 @@ Any blank line is a gap.
 
 **Drive the loop; create the right documents.** Don't wait for the next prompt to be pasted. Each round, re-read the files yourself, name the next step the gap needs and why, and take it — unless it's expensive to reverse or a scope call, where you recommend and proceed on a stated assumption. Stop only when it's effectively perfect *for this context* (criteria met, gap list empty, nothing the perfect-fit test says to add); polishing past that is over-engineering. And name the domains the problem touches — product, UX/design, data/ML, ops, not only engineering — and create the artifact each uses when the stakes call for it (PRD, user flows, UI map, TRD, ADR, data contract, eval plan) and skip it when they don't. A great product is reached through those documents; a one-line fix needs none.
 
+**Canonical artifacts and stable findings.** Inspect the final diff for unregistered files and duplicate/versioned artifacts. Exactly two working documents hold ticket state: the understanding (updated in place) and the scoring (prepend rounds, never rewrite history). Any justified deliverable (PRD, TRD, plan, runbook) gets one registered canonical path in the Artifact Registry and is improved in place — never a -v2, final, round-numbered, or reviewer-specific copy. Critique cites Finding ID + Artifact ID/path + section; reuse a finding ID for the same defect and never deduct twice for it. After the baseline review, review the delta — changed sections plus dependents, with exclusions stated — not the whole framework again. A resumed reviewer is continued review, not fresh independence; say which. Documentation-only rounds must materially improve a registered deliverable or close a verification finding: every BUILD increment changes or verifies a registered deliverable or closes a verification finding. Empty rounds are not required to converge. Scores reconcile to a 100-point rubric: never state an overall percentage without this criterion-level reconciliation, and every lost point has a closer and a check. At ceiling never substitutes for an unmet 100 target. Commits and external messages are drafts awaiting explicit approval.
+
 **Company memory (EXPERIENCE.md).** If this work is for a company/codebase you'll return to, keep an `EXPERIENCE.md`: the system map, the standards an experienced hire would know, a known-challenges register (each with why it exists and a verdict), abstraction opportunities with their trigger, and a WSJF-ranked backlog of what's most valuable to do next (Cost of Delay ÷ Job Size — quick high-value wins rank above big uncertain ones). Read it first; verify its facts live; bank what each ticket taught back into it. It's a strong prior, never ground truth.
 
 **A re-pasted instruction is not a command to redo it.** A step is driven by whether its *work* is done, not by whether its *instruction* is present. Keep a **Settled Facts Ledger** near the top of the understanding doc — environment facts verified once (the key works, the connection is live, the version is installed, the data has this shape), each with the round it was verified and the trigger that would force a re-check. Verify each once, record it, and trust it until a trigger fires. A trigger is a specific event (an error implicating the fact, a new session where it could have rotated, an explicit change), never "the instruction is here again". Re-verifying a settled fact or re-arguing a settled decision with no trigger is a failed round — it is the exact dumb repetition this loop exists to prevent.
@@ -117,6 +119,10 @@ Any blank line is a gap.
 **Tell me in chat, every round.** End with: where it stands, what changed and why, what's built, what's open, what's next, and the calls worth my attention. The markdown files are the memory; the chat is how I follow along.
 
 </round_rules>
+
+**Understanding gate.** Publish `UNDERSTANDING_COMPLETE` (problem/users/Done/non-goals, evidence, chosen direction, assumptions, human-owned questions) before planning or building. Never jump directly to IMPLEMENT from an unfinished understanding; disposable understanding probes are allowed, production changes are not.
+
+**Measured loops.** Optimization runs as a bounded measured loop: a fixed evaluator outside the agent's writable scope, one motivated reversible change per iteration, the metric observed before and after, keep or revert by the measurement. Never weaken the evaluator to win.
 
 <non_negotiables>
 
@@ -323,7 +329,7 @@ Do not create markdown files to give feedback, summaries, status reports, or "wh
 | `<TICKET>-scoring.md` | SCORE | **BUILD** |
 | `RULES.md` | both | — |
 
-Name the ticket files after the ticket — `DATA-1234-understanding.md` — or a short problem slug used consistently across both. **No `-v2`, no `-final`, no per-round copies, no dated variants.**
+Name the ticket files after the ticket — DATA-1234-understanding.md — or a short problem slug used consistently across both. **No `-v2`, no `-final`, no per-round copies, no dated variants.**
 
 You own `<TICKET>-understanding.md`. Create it on the first round, update it **in place** every round after — revise the sections that changed rather than appending a new copy underneath the old one. Keep a short changelog at the top: round number, date, one line on what changed.
 
@@ -335,10 +341,10 @@ You own `<TICKET>-understanding.md`. Create it on the first round, update it **i
 
 You have **Valyu** for deep research, plus the browser.
 
-**Key location:** `/Users/amanaatawodi/Downloads/prompt-framework-main/.env`, variable `VALYU_API_KEY`.
+**Key location:** `.env` (framework root), variable `VALYU_API_KEY`.
 
 ```bash
-set -a; . /Users/amanaatawodi/Downloads/prompt-framework-main/.env; set +a
+set -a; . .env; set +a   # run from the framework root
 # then reference $VALYU_API_KEY — never the literal value
 ```
 
@@ -812,7 +818,7 @@ Then say it plainly, per component: **complete**, or **not complete and here is 
 
 - Fresh clone → documented setup → runs. No undocumented manual step.
 - Dependencies pinned, at the versions actually verified against.
-- No absolute paths, no `/Users/<name>/…`, no machine-specific config baked in.
+- No absolute paths, no home-directory paths, no machine-specific config baked in.
 - Secrets via env/config with a documented `.env.example` — never hardcoded, and never *required* just to run the tests.
 - Works without production access: sample, seeded, or fixture data so a reviewer can see it run end to end.
 - Platform assumptions stated and handled (macOS vs Linux, arm64 vs x86, language versions, Homebrew-only tools).
@@ -995,7 +1001,7 @@ The plan isn't complete until every single thing asked for is accounted for.
 
 <step_13_rules>
 
-Read `/Users/amanaatawodi/Downloads/prompt-framework-main/RULES.md`. Those are rules this project wrote from its own past mistakes and they apply here. State which fire and what each surfaced. A rule that fires and finds nothing is worth recording — it means the question got asked and answered. A rule that *should* have fired but didn't apply cleanly means its trigger needs sharpening; say so.
+Read `RULES.md` (framework root). Those are rules this project wrote from its own past mistakes and they apply here. State which fire and what each surfaced. A rule that fires and finds nothing is worth recording — it means the question got asked and answered. A rule that *should* have fired but didn't apply cleanly means its trigger needs sharpening; say so.
 
 **The existing rules, in full:**
 

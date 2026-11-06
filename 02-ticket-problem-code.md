@@ -6,6 +6,8 @@ This prompt forces deep understanding before any code is written.
 
 ---
 
+In this phase you may run understanding probes — disposable, reversible checks that answer a decision-changing question — but that is not production execution. Do not write a detailed implementation plan here; that belongs to 05 after the understanding gate.
+
 ## The Prompt
 
 TICKETPROBLEMCODE

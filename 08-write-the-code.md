@@ -8,6 +8,8 @@ Two rules run through everything below. **Compare before you write**, every time
 
 ---
 
+Profile the exact operation before execution — the real symbol, signature, and shape from the source or docs — and never guess a plausible name.
+
 ## The Prompt
 
 Is there a more impressive, smarter, shorter but a lot smarter strategy to solve this — or are we the best already? We are meant to impress the hiring manager. Explore all of them, score them out of 100% each, and then give the rationale for the way to go. Also write the code for the best option you have.

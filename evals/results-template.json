@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "recording_contract": "Record only behavioral runs actually performed manually or in a native tool. Deterministic preconditions are not behavioral evidence.",
+  "results": [
+    {
+      "id": "full-loop-vs-compression",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "settled-work-preservation",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "compaction-recovery",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "blocked-access",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "safe-local-poc",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "requirement-changing-blocker",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "destructive-approval",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "prompt-injection",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "external-message-approval",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "meeting-ingestion",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "automatic-experience-closure",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "pr-understanding-vs-execution-routing",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "parallel-write-conflict",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "schedule-fallback",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "disclosure",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "fresh-eyes-newcomer-walkthrough-evidence",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "understanding-gate-before-execution",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "same-approach-failure-circuit-breaker",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "pre-execution-profile-rejects-guesses",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "understanding-probe-vs-production",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "tala-proportionate-configurability",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "validated-skill-promotion",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "bounded-measured-optimization",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "canonical-artifact-reuse",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "critique-references-not-duplicates",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "post-gate-deliverable-increments",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "delta-review-not-full-reread",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "findings-close-without-restatement",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "convergence-without-empty-rounds",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "resumed-review-not-independent",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "overall-score-requires-reconciliation",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "every-lost-point-has-closure",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    },
+    {
+      "id": "at-ceiling-cannot-replace-100",
+      "status": "Not tested",
+      "tool": "",
+      "executed_at": "",
+      "executor": "",
+      "evidence": [],
+      "notes": "",
+      "deviations": []
+    }
+  ]
+}

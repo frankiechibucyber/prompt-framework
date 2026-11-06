@@ -1,5 +1,14 @@
 # Rules
 
+## R093 — Before trusting a transformed fixture (pseudonymized, sampled, migrated), ask which values the system compares exactly, and diff those value sets before and after the transform
+
+**The question:** Did my transform touch anything the code compares by identity: enum strings (network, status, kind), IDs, keys compared case-insensitively, values that must stay equal across two fields? If I diff the set of distinct values for each such field, raw vs transformed, is it unchanged?
+**Born from:** SAPA PAY redesign, 3 Nov 2026. A pseudonymizer replaced real names everywhere, including a person whose first name is a word inside the network name "BNB Smart Chain", and hashed EVM addresses case-sensitively while the app compares them case-insensitively. The real app on the fixture still landed on the paid run, which looked like the fix had failed. Five diagnostic rounds went into it before a one-line `Counter(network)` showed "BNB Ope Chukwu Chain". The same check on the untransformed snapshot passed at once.
+**Why this makes thinking better:** a fixture exists to make the real code take the real path. When a transform changes an exact-match value, the fixture tests the transform, not the system. The cheap check, distinct values per compared field before and after, runs before any conclusion about the system.
+**Fires when:** building a fixture from production data (pseudonymizing, anonymizing, sampling, re-keying); a check fails on the fixture but you cannot point at the failing line; any replacement done by regex over whole records.
+**Not this:** ~~"Never pseudonymize with regex"~~. Regex replacement is fine for free text. The question asks which fields it must not reach, and asks you to verify that it did not.
+**Retire when:** never.
+
 ## R092 — Check the proven way before you execute; don't guess then troubleshoot
 
 **Fires when** about to run or build anything you're not certain about. Look up how the world-class implement this exact thing (docs, known issues, best-practice write-ups) and confirm the facts it depends on — the variable, the parameter, the shape, the version — from the source or the live system. Then execute once on the checked way. "Oh, wrong variable" or "oh, it actually works like this" after a failed run means you executed on an assumption. Trial-and-error is for genuinely unknown territory, not for things the world has already solved.
@@ -14,17 +23,25 @@ The Tala lessons in `03-iterate-plan.md` are the origin of this idea: a real fai
 
 ---
 
+## R074 — Before agreeing to clear a blocking flag or guard, ask what the next job does against the unchanged state
+
+**Fires when** about to remove or bypass a flag, lock, or guard that is stopping a job. Ask what that job will do the moment the guard is gone, against the state that made the guard trip — and whether a recent run already performed that experiment and showed the answer.
+
+**Not this:** ~~"Never clear a guard."~~ Clear it once you know what runs next.
+
 ## Index — Read This, Then Only The Rules That Fire
 
 This file is long. Don't re-read it all every round. Scan these headlines, open the full text of the rules whose trigger matches this round, and say which fired.
 
+- **R093** — Before trusting a transformed fixture, ask which values the system compares exactly (enums, IDs, case-insensitive keys) and diff their distinct values before and after the transform
 - **R092** — Before running or building anything you're not certain about, look up how the world-class do this exact thing and confirm the facts it depends on (the variable, the parameter, the shape) — execute once on the checked way instead of guessing a variable and troubleshooting by trial and error
 - **R089** — Before declaring a remote service down from one short-timeout probe, ask whether the path is cold (WAN warmup, NAT traversal, TLS accept latency) and re-probe with a real client before recording any state
 - **R090** — Before crediting a capability to a device you're about to buy or recommend, ask whether the feature list is per-SKU: does the vendor's changelog/datasheet name YOUR model, or only the product family?
 
 - **R091** — Before counting an HTTP 200 as proof a write happened, ask which process owns the local port and which URL actually performs the write
-- **R090** — Before calling a styled artifact "verified", ask whether any check reads back the value each element actually rendered with, not just the file's structure
-- **R089** — Before keeping an asset because the client chose it, ask whether it is *theirs* — and whether the page could show the expertise instead of borrowing someone else's
+- **R095** — Before calling a styled artifact "verified", ask whether any check reads back the value each element actually rendered with, not just the file's structure
+- **R094** — Before keeping an asset because the client chose it, ask whether it is *theirs* — and whether the page could show the expertise instead of borrowing someone else's
+- **R065** — Before validating a detector on the absence of false positives, ask whether it has ever been shown to FIRE on a true positive — and whether each "target" address is the thing that holds the value the detector protects
 - **R075** — Before treating a bytecode diff count as new functions, ask whether the extractor counts every PUSH4 or only a dispatcher comparison, and what one known-unchanged recompile does to the count
 - **R074** — Before agreeing to clear a blocking flag or guard, ask what the next job does against the unchanged state — and whether a recent run already performed that experiment
 - **R073** — Before adding a mode/profile switch, ask which validators, registrations and required config the OTHER modes inherit — and walk one startup in each mode on paper
@@ -35,7 +52,7 @@ This file is long. Don't re-read it all every round. Scan these headlines, open 
 - **R068** — When a deliverable enumerates its required artifacts, verify each named one is produced — not just the primary
 - **R067** — Exercise every variant a component claims to support before calling it Verified; a recorder must fail loud, not drop
 - **R066** — When comparing mechanisms, quantify cost and latency per unit of work, not just capability
-- **R065** — Design the brief's stated focal point first, to code-from depth
+- **R096** — Design the brief's stated focal point first, to code-from depth
 - **R064** — Before trusting a rule's measured precision, ask whether the measurement put the rule in the decision it actually makes in the product: the same inputs, the same upstream question, the same thing it overrides
 - **R063** — Before trusting a presence check ("is this value in the text?"), ask what it would pass on that it shouldn't — a substring of a longer token, a joined string, a different case — and test one such input
 - **R062** — Before a deliverable leaves the process, grep it for every identifier scheme the process invented and ask: can the reader resolve this reference with only what they were given?
@@ -100,14 +117,6 @@ This file is long. Don't re-read it all every round. Scan these headlines, open 
 - **R003** — Ask whether a command could settle this
 - **R002** — Ask what changes next quarter
 - **R001** — Ask how the system already does this
-
-## R091 — Before counting an HTTP 200 as proof a write happened, ask which process owns the local port and which URL actually performs the write
-**The question:** This curl returned 200. Is the process listening on that port the one I just port-forwarded, and is the path the handler that performs the side effect — or an HTML page that returns 200 for every URL?
-**Born from:** 4IR guestbook take-home (2026-10-21). A smoke loop reported 889 successful writes. Redis's command counter moved by 60. Port 8080 was a local WordPress, and `/?cmd=set` on the real frontend is the Angular page; the write is `guestbook.php?cmd=set`. The second run, on 18080 against that path, moved the counter by 918 and `GET smoke` returned the write count.
-**Why this makes thinking better:** a 200 is a property of whoever answered, not of the side effect you meant to cause. Asking who owns the port and which URL writes turns a green curl into a check that can fail.
-**Fires when:** any local port-forward, smoke test, or "it returned 200 so the write landed" claim.
-**Not this:** ~~"Never trust HTTP status."~~ Status is the right first check. The question adds the process and the path.
-**Retire when:** never.
 
 ## R091 — Before counting an HTTP 200 as proof a write happened, ask which process owns the local port and which URL actually performs the write
 **The question:** This curl returned 200. Is the process listening on that port the one I just port-forwarded, and is the path the handler that performs the side effect — or an HTML page that returns 200 for every URL?
@@ -782,7 +791,7 @@ Then mention it in the round output so it's visible, not just filed.
 **Not this:** "Always adopt the model from big-company sources" or "always reject over-scale solutions." Sometimes the model is also over-scale (a schema built for multi-tenant federation on a single-tenant job), and sometimes the machinery *is* the transferable part. The rule adds the *split-then-judge-each-half* question, not a blanket verdict.
 **Retire when:** never.
 
-### R065 — Design the brief's stated focal point first, to code-from depth
+### R096 — Design the brief's stated focal point first, to code-from depth
 **The question:** When a brief, ticket, or RFP states its own evaluation weighting or names a focal point ("design the schema deliberately; it's a focal point of the evaluation"), ask: have I specified *that* item to code-from depth before elaborating lower-weighted ones? Rank the plan's depth against the grader's stated weighting, not against what's easiest or most familiar to write.
 **Born from:** interface.ai CUA take-home, round 1 (2026-08-16). The brief said outright that the artifact schema is *the* focal point and listed System Design first in its weighting. The round-0 understanding described the schema at a high level and moved on, while spending real wordcount on git flow, hiring-manager message scripts, and dockerize-or-not — all lower-weighted. The single highest-graded deliverable was the least-specified thing in the plan.
 **Why this makes thinking better:** graders publish their weighting precisely so you'll spend effort where they'll look; a plan whose depth profile inverts the grader's weighting profile loses points it never had to. It's a sharper, externally-anchored version of "effort proportional to stakes" — the stakes are *stated*, so there's no excuse for guessing them.
@@ -1004,7 +1013,7 @@ Then mention it in the round output so it's visible, not just filed.
 **Not this:** ~~"Never diff bytecode."~~ The diff is the right trigger. The rule asks what the count is a count of.
 **Retire when:** the extractor's definition is enforced by a test on a known-identical recompile.
 
-### R089 — Before keeping an asset because the client chose it, ask whether it is *theirs* — and whether the page could show the expertise instead of borrowing someone else's
+### R094 — Before keeping an asset because the client chose it, ask whether it is *theirs* — and whether the page could show the expertise instead of borrowing someone else's
 **The question:** For every image, logo, statistic and credential in a client's draft: who owns it, what does it imply to a reader who knows that owner, and is it the strongest available proof of *this* firm's capability? Then ask the frame question once: could the deliverable *demonstrate* the expertise (a drawing, a worked example, a checklist) rather than display someone else's results?
 **Born from:** AMPIX-OTL round 1 (2026-10-19). A forecourt EV consultancy's programme-book ad used Shell's branded UK sites as its hero and two statistics that couldn't be sourced (one contradicted the firm's own website). I kept the photos because the client had chosen them and scored the ad 70 inside that frame; a cold critic scored it 45 and proposed drawing a forecourt plan (hazard zones, tanker path, EV bays) as the hero. That drawing replaced the borrowed asset with the firm's own knowledge, removed the trademark exposure, and became the page's strongest element.
 **Why this makes thinking better:** "the client chose it" answers *who decided*, not *whether it serves the reader*. Asking ownership and implication surfaces liability (implied endorsement, copyright) and weak proof in one pass, and the "show, don't borrow" question opens the frame-level alternative an exploiter loop never generates on its own.
@@ -1012,7 +1021,7 @@ Then mention it in the round output so it's visible, not just filed.
 **Not this:** ~~"Never use client-supplied assets."~~ Named experience (e.g. "our engineers worked on Shell and BP forecourts") can be true, specific and strong; keep it when it's defensible. The rule asks the ownership/implication question and the show-don't-borrow question; it doesn't ban the asset.
 **Retire when:** never.
 
-### R090 — Before calling a styled artifact "verified", ask whether any check reads back the value each element actually rendered with, not just the file's structure
+### R095 — Before calling a styled artifact "verified", ask whether any check reads back the value each element actually rendered with, not just the file's structure
 **The question:** My checks prove the file is well-formed (sizes, fonts, boxes, overflow, transparency). Which check proves that an element *renders with the value I specified* — the colour of the body text, the font of the label, the weight of the heading? If a token name is defined twice (a size and a colour both called `--body`), or a selector's specificity silently overrides a property (a `.grid` padding shorthand zeroing a footer's padding), nothing structural will notice.
 **Born from:** AMPIX-OTL rounds 2–4 (2026-10-19). `--body` was declared as the text colour and again as the 9 pt size; the later one won, so every paragraph rendered in pure black for three versions while the preflight passed every time. Separately, a `.grid` class's `padding:0 13mm` shorthand zeroed the footer's 10 mm bottom safe zone. Both were found only by reading back computed values: the CMYK colour list of the converted file, and the footer's bounding box against the page edge.
 **Why this makes thinking better:** structural checks answer "is the file valid?"; the reader sees "is it what I designed?". Sampling a handful of computed values (one colour per text role, one padding per safe zone) costs seconds and closes the gap between the two.
