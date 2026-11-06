@@ -2,6 +2,8 @@
 
 A structured approach to solving coding challenges, take home assessments, and engineering tickets. This framework helps you think through problems systematically before writing any code.
 
+**Read `FLOW.md` first** — it details the ideal flow end to end: from receiving the problem, through understanding to a real 100, Valyu research and what to search, distilling the problem to its mechanism so answers from other domains become visible, deciding, planning, executing without skimming, scoring honestly, and banking what was learned.
+
 ## Choose A Route
 
 | You are… | Use |
@@ -137,6 +139,7 @@ During the session, you give one of three commands:
 ```
 prompt-framework/
 ├── README.md              # You are here
+├── FLOW.md                # The ideal flow: problem → understand to 100 → research → distill → decide → plan → execute → score → bank
 ├── CONTEXT.md             # How to add context to prompts
 ├── WORKFLOW.md            # Visual flow of the process
 ├── RESEARCH.md            # Research protocol, expert personas, perfect-fit test
