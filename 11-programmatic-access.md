@@ -109,6 +109,16 @@ Safe work continuing:
 
 Do not request “full access to everything.” Present the draft for engineer review; never send automatically.
 
+## This File Teaches Itself — Record The Route That Worked
+
+`ACCESS.md` is self-reflexive. When something **blocks** you, record the blocker with the exact error and what you tried. When something **unblocks** you — the right URL behind the Okta tile, the VPN profile that makes kubectl resolve, the browser profile that holds the session, the token scope that finally read the board — record the working route immediately, with the date:
+
+```text
+| Resource | Working route (steps, not secrets) | Verified | Failed routes (why they failed) | Reverify when |
+```
+
+The failed routes matter as much as the working one: the next chat should never re-walk a dead end. Every future session reads this file **before** attempting a connection and reuses the recorded route instead of rediscovering it. If a recorded route stops working, don't delete it — mark it broken, record the new one, and keep the history. This file is how "we spent two hours getting Grafana access" becomes a two-minute step for every ticket after the first.
+
 ## Done For Current Scope
 
 Every needed source has a purpose and accurate resource-level state; policy and secrets boundaries are respected; writes are separately authorized or absent; board freshness is honest; every gap has safe continuation. Update only `ACCESS.md` or its chat fallback, not another credential register.

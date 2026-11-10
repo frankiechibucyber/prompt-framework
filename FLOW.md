@@ -18,6 +18,16 @@ New chat: paste `00-agent-bootstrap.md` (autonomous) or `01-primer.md` (manual),
 
 ## 1. Receive The Problem (02)
 
+**Size the loop to the problem first.** Not every ticket deserves the full spine, and the framework should say so out loud:
+
+| Depth | Signal | Route |
+|---|---|---|
+| Shallow | One-line fix, known file, known cause | Straight to execution (06); understanding is a paragraph, not a phase |
+| Standard | A normal ticket with a clear acceptance criterion | 02 → gate → 05 → 06 → 07 |
+| Deep | Ambiguous, high-stakes, unfamiliar domain, or "get this perfect" | The full spine below, from 01/00 |
+
+Whichever depth, the agent names it and why before starting — and a shallow ticket that keeps growing gets promoted honestly.
+
 Classify before solving. Name the class (engineering, data, product, writing, research, operations), because the class decides what "perfect" means and which checks fire. Restate the real objective — the outcome the user wants, not the literal instruction (`RULES.md` R078). Produce the first `<TICKET>-understanding.md`.
 
 **Do not write a detailed implementation plan here.** This phase may run *understanding probes* — disposable, reversible checks that answer a decision-changing question — but that is not production execution.
