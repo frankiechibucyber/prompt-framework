@@ -26,3 +26,6 @@ render/
 output/
 RARITAN-KVM-*.sh
 RARITAN-KVM-*.ps1
+
+__pycache__/
+*.pyc
