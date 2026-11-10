@@ -12,6 +12,9 @@ import argparse
 import json
 import re
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from collections import Counter
 from dataclasses import asdict, dataclass
 from datetime import datetime

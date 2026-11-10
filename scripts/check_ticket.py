@@ -12,8 +12,10 @@ import argparse
 import json
 import re
 import sys
-from dataclasses import asdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dataclasses import asdict
 from typing import Iterable, Sequence
 
 from validate_framework import Issue, without_fenced_code
@@ -358,6 +360,50 @@ def check_completion_claims(upath: Path, spath: Path, understanding: str, scorin
         check_done_closure(upath, understanding, issues)
 
 
+def check_convergence_hygiene(upath: Path, spath: Path, understanding: str, scoring: str, issues: list[Issue]) -> None:
+    """Detect the convergence anti-patterns the framework forbids in ticket docs."""
+    docs = ((upath, understanding), (spath, scoring))
+
+    versioned = re.compile(
+        r"(?i)\b[A-Za-z0-9][A-Za-z0-9_-]*-(?:v\d+|final(?:-final)*|reviewer[-\w]*|round-?\d+|copy)\.(?:md|markdown|txt|docx|pdf)\b"
+    )
+    for path, text in docs:
+        for match in versioned.finditer(without_fenced_code(text)):
+            line = text.count("\n", 0, match.start()) + 1
+            issues.append(Issue(str(path), line, "T401",
+                f"versioned/reviewer-specific artifact copy {match.group(0)!r}; improve the one registered canonical path in place"))
+
+    deduction_lines: dict[str, list[int]] = {}
+    for offset, line_text in enumerate(scoring.splitlines(), start=1):
+        ids = re.findall(r"\bF-\d+\b", line_text)
+        if ids and re.search(r"(?i)deduct|-\s?\d+\s*(?:points?|pts?)\b", line_text):
+            for fid in ids:
+                deduction_lines.setdefault(fid, []).append(offset)
+    for fid, lines in sorted(deduction_lines.items()):
+        if len(set(lines)) > 1:
+            issues.append(Issue(str(spath), lines[1], "T402",
+                f"finding {fid} is deducted on multiple lines; one underlying defect is deducted once — reopen the same Finding ID instead"))
+
+    round_pattern = re.compile(r"(?im)^#{1,6}\s+.*\bround\b.*$|^\s*(?:\*\*)?round(?:\*\*)?\s*:\s*\d+.*$")
+    boundaries = [m.start() for m in round_pattern.finditer(scoring)] + [len(scoring)]
+    for index in range(len(boundaries) - 1):
+        body = scoring[boundaries[index]:boundaries[index + 1]]
+        plain = without_fenced_code(body)
+        reports_nothing = re.search(r"(?i)no (?:new )?(?:findings?|changes?|gaps?|issues?)\b", plain)
+        closes_something = re.search(r"(?i)closed|closure|verified|fixed|resolved|corrected|implemented", plain)
+        if reports_nothing and not closes_something and len(plain.strip()) > 0:
+            line = scoring.count("\n", 0, boundaries[index]) + 1
+            issues.append(Issue(str(spath), line, "T403",
+                "round reports no findings and closes nothing; empty rounds are not required — converge instead of auditing again"))
+
+    fresh_then_resumed = re.compile(r"(?is)\bfresh\b[\s\S]{0,120}?\bresum\w*")
+    for path, text in docs:
+        for match in fresh_then_resumed.finditer(without_fenced_code(text)):
+            line = text.count("\n", 0, match.start()) + 1
+            issues.append(Issue(str(path), line, "T404",
+                "a resumed reviewer is presented as fresh; continued review must be labelled continued, not fresh independence"))
+
+
 def validate_ticket(understanding_path: Path | str, scoring_path: Path | str) -> list[Issue]:
     upath = Path(understanding_path).expanduser().resolve()
     spath = Path(scoring_path).expanduser().resolve()
@@ -376,6 +422,7 @@ def validate_ticket(understanding_path: Path | str, scoring_path: Path | str) ->
     if understanding and scoring:
         check_handoff(upath, spath, understanding, scoring, issues)
         check_completion_claims(upath, spath, understanding, scoring, issues)
+        check_convergence_hygiene(upath, spath, understanding, scoring, issues)
     return sorted(issues, key=lambda issue: (issue.path, issue.line, issue.code))
 
 

@@ -135,6 +135,32 @@ class TicketValidatorTests(unittest.TestCase):
         self.understanding.write_text(text, encoding="utf-8")
         self.assertIn("T419", self.codes())
 
+
+    def test_versioned_artifact_copies_fail(self):
+        with self.understanding.open("a", encoding="utf-8") as handle:
+            handle.write("\nImprovements were written to PRD-v2.md and PRD-final-final.md; reviewer notes live in PRD-reviewer-R-copy.md.\n")
+        self.assertIn("T401", self.codes())
+
+    def test_duplicate_deduction_for_one_finding_fails(self):
+        with self.scoring.open("a", encoding="utf-8") as handle:
+            handle.write("\n| F-001 | missing retry | -10 points |\n| F-001 | missing retry again | deduct 5 points |\n")
+        self.assertIn("T402", self.codes())
+
+    def test_empty_round_fails(self):
+        with self.scoring.open("a", encoding="utf-8") as handle:
+            handle.write("\n## Round 9\nNo new findings this round.\n")
+        self.assertIn("T403", self.codes())
+
+    def test_resumed_reviewer_sold_as_fresh_fails(self):
+        with self.scoring.open("a", encoding="utf-8") as handle:
+            handle.write("\nFresh independent final audit (reviewer R resumed) confirms convergence.\n")
+        self.assertIn("T404", self.codes())
+
+    def test_honest_resumed_reviewer_label_passes(self):
+        with self.scoring.open("a", encoding="utf-8") as handle:
+            handle.write("\nResumed reviewer R provided continued review, not fresh independence.\n")
+        self.assertNotIn("T404", self.codes())
+
     def test_missing_understanding_fails_usefully(self):
         self.understanding.unlink()
         self.assertIn("T001", self.codes())
