@@ -66,7 +66,7 @@ class FrameworkValidatorTests(FrameworkFixture):
 
     def test_body_without_index_fails(self):
         path = self.root / "RULES.md"
-        text = path.read_text(encoding="utf-8").replace("### R001 —", "### R096 —", 1)
+        text = path.read_text(encoding="utf-8").replace("### R001 —", "### R999 —", 1)
         self.write("RULES.md", text)
         self.assertIn("E204", self.codes())
 
