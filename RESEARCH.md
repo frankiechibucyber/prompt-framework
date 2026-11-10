@@ -139,6 +139,20 @@ The understanding loop is not a no-execution zone. Its job is a 100% clear under
 - **Only keep a component out of the build** while its approach is still Researching.
 - "Not built yet" is never a deduction. "Could have run it this round and didn't" is.
 
+### A Gap Is A Task, Not A Stop — Close It Yourself First
+
+The failure mode: the model hits something it doesn't know and *rests there* — "I can't verify this," "I'd need to ask," "I don't have access" — and the round ends at 80 with a shrug and a question list. That is backwards. **"I don't know" is a task assignment, not a status.** Before any gap is allowed to survive a round:
+
+1. **Try to close it yourself, this round.** Check the code. Read the docs. Run the query. Measure the thing. Reproduce it. Use the access you already have (`ACCESS.md`) — in a company with programmatic access, most "questions" are lookups you haven't done yet. If closing it needs a probe, build and run the probe now — a probe that would change the understanding is understanding work, not execution.
+2. **Only then classify what's left:**
+   - **Closed** — with the evidence (command + output, source read).
+   - **Closable** — you know the exact probe or lookup that closes it; name it and do it next round. Not a question, a task.
+   - **Human-only** — genuinely needs a person (a preference, a decision, context that exists only in someone's head). Draft the question the smart way (`10`'s skeptic rubric): what you found, your hypothesis, and why only they can answer. A human-only gap never blocks the rest of the work — proceed on the stated assumption.
+
+3. **"I don't know" may only appear with what you tried.** "I don't know X" with no attempt logged is a failed round. "I don't know X — I checked A and B, C needs the manager" is an honest one.
+
+**And the critical corollary: gaps you can't close do not cap the problem below 100.** "I can't close these three items" does not mean the understanding is stuck at 80. Everything closable goes to 100; each unclosable item becomes a **labelled assumption with a flip condition** or a drafted human question, and the score is stated as **"100 given assumptions A, B, C"** — not 80. The gap list changes the *conditions* of the 100, never the ceiling of it.
+
 ### Act, Don't Ask — Decide, Then Tell Me
 
 Ask me **only** when the missing piece is the *goal* itself, and ask it in the first round. Research on long-horizon agents (Gulati et al., 2026, [arXiv 2605.07937](https://arxiv.org/abs/2605.07937)) found goal clarification loses almost all value after the first 10% of the work, asking anything past the midpoint is worse than never asking, and frontier models over-ask in about half of sessions.

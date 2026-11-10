@@ -1,5 +1,11 @@
 # Rules
 
+## R098 — A gap is a task, not a stop: try to close it before you carry it
+
+**Fires when** about to write "I don't know," "I'd need to ask," or "I can't verify this" and move on. First try to close it yourself this round: read the code, run the query, measure, reproduce, use the access you already have. Then classify what's left: Closed (evidence), Closable (named probe, done next), or Human-only (drafted question with your hypothesis and what you already checked). "I don't know" with nothing tried is a failed round. And items you can't close become labelled assumptions with flip conditions — the score is "100 given these assumptions," not 80.
+
+**Not this:** ~~"Never ask questions."~~ Ask the ones only a human can answer — after the lookup, not instead of it.
+
 ## R097 — No skimming: a coverage claim needs a ledger, not adjectives
 
 **Fires when** about to say a repo, directory, channel, transcript set, log, or command output was reviewed or checked. Produce the enumeration ledger: every in-scope item marked fully read, partially read (which ranges), or excluded (why), with what each established. Command output is read, not just produced; truncation is labelled; a search hit locates but doesn't prove context; a sample is never reported as the whole.
@@ -39,6 +45,7 @@ The Tala lessons in `03-iterate-plan.md` are the origin of this idea: a real fai
 
 This file is long. Don't re-read it all every round. Scan these headlines, open the full text of the rules whose trigger matches this round, and say which fired.
 
+- **R098** — Before letting an unknown survive a round, ask what you ran to close it — check the code, measure, use your access; only what genuinely needs a human becomes a question, and it never caps the score below 100-given-assumptions
 - **R097** — Before claiming you reviewed a body of material (a repo, channel, log, output), ask where the coverage ledger is: every item marked fully read, partially read (ranges), or excluded (why) — a skim reported as a review is the claim that fails
 - **R093** — Before trusting a transformed fixture, ask which values the system compares exactly (enums, IDs, case-insensitive keys) and diff their distinct values before and after the transform
 - **R092** — Before running or building anything you're not certain about, look up how the world-class do this exact thing and confirm the facts it depends on (the variable, the parameter, the shape) — execute once on the checked way instead of guessing a variable and troubleshooting by trial and error
