@@ -21,6 +21,8 @@ Assigned work and proactive candidates stay separate. Explicit board/manager pri
 
 | Ticket | Observable outcome | Owner/priority source | Due/cadence | Runtime state | Estimate + basis | Dependencies/blockers | Board observed | Session | Next action |
 |---|---|---|---|---|---|---|---|---|---|
+| DFNS-INFRA | One-path (Security) take-home: full audit + layered remediation, every fix verified by re-runnable command, complete SOLUTION.md, `git bundle create solution.bundle --all` | Candidate (take-home brief in zip) | Brief says 3–4 h; actual ~3 h across two sessions | REVIEW (98/100; 21/21 checks green incl. postgres TLS; bundle rebuilt + clone-verified, 25 commits) | ~3 h actual | User-owned: defense pass, SOLUTION.md voice pass, send | n/a (email/bundle) | Akuna workspace chat | User: defense pass → voice pass → send bundle |
+| WIX-SRE | One email reply covering Wix's 4 asks (tech+diagram, 3 dev recs, rollout, AI use), fully defensible in a 2–3 h deep-dive | Jessica Major email, 2026-11-25 13:55 ET | Stated "EOD Thu Nov 19" — past at receipt; confirm real date | REVIEW (rev 4 at 92/100 given A1–A7; independent cold review R7 fixed 13 findings) | Done this session | A4 deadline confirm, A6 markers flip, one real war story, voice pass — all user-owned | n/a (email) | this chat | User adds scar + markers, voice pass, send |
 
 Preserve connected board vocabulary where relevant. Otherwise use DISCOVER, UNDERSTAND, PLAN, IMPLEMENT, REVIEW, VERIFY, DOCUMENT, HARVEST, DONE, BLOCKED, PAUSED, CANCELLED.
 
@@ -46,6 +48,7 @@ Register every primary ticket session or parallel worker. Naming convention: **`
 
 | Session | Ticket | Chat/agent title | Tool/workspace | Native reference | Purpose/ownership | Allowed scopes | Started/active | State | Handoff verified |
 |---|---|---|---|---|---|---|---|---|---|
+| DFNS-INFRA — Security path take-home | DFNS-INFRA | (this chat, Akuna workspace) | Cursor / `/Users/amanaatawodi/Akuna` | n/a | Primary implementation session | `infra-interview-m/` repo, framework ticket docs | 2026-11-27 03:30 ET | Active | DFNS-INFRA-understanding.md R1 |
 
 Rules:
 

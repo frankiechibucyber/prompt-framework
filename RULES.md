@@ -1,5 +1,25 @@
 # Rules
 
+## R100 — Before backgrounding a long job as `nohup … &` inside a wrapper command, ask whether the wrapper exiting will reap the process group — and instead make the long job the task's own foreground process
+
+**Fires when** launching a long-running job (setup, build, migration, watch) through an agent shell in background mode. The failure is silent: `nohup cmd > log 2>&1 &` inside a wrapper that then `echo`s and exits lets the harness mark the task finished and reap the process group — `nohup` ignores SIGHUP, not a group kill. The log freezes mid-line with no error, and every downstream "waiting" check waits on a dead job. The fix: the long job IS the background command (optionally `exec cmd > log 2>&1`), so the task's lifetime equals the job's lifetime and completion/error notification fires for real. A frozen log with no error line and a dead PID is this miss, not a hung job — check process liveness before diagnosing the job. **Corollary, learned the hard way twice:** `exec` replaces the shell, so it can only ever be the LAST command in a chain — `exec cleanup.sh; exec setup.sh` runs the first and silently never runs the second.
+
+**Born from:** DFNS-INFRA round 2 (2026-11-27). A k3s environment setup was launched as `nohup ./setup.sh > log 2>&1 &` inside a wrapper; the wrapper exited at ~40 s, the setup was reaped mid-download, and the frozen log read as "slow download" for five minutes before a liveness check (`ps -p <pid>`) showed the process long dead.
+
+**Not this:** ~~"Never background jobs."~~ Background is correct for long jobs — the question is whether the tracked task's lifetime IS the job's lifetime, or merely the wrapper's.
+
+**Retire when:** never.
+
+## R099 — Before calling a graded deliverable done, ask what the brief says happens to it *next* — and attack it that way first
+
+**Fires when** a brief, ticket, or RFP describes how the deliverable will be used after submission — a follow-up interview that probes it, troubleshooting scenarios on the system you described, a review meeting, a named downstream consumer. Turn the stated next use into a check and attack the deliverable exactly that way (failure-injection, what-ifs, the consumer reading it cold) *before* scoring it done. Scoring against the asks alone is the floor; the stated next use defines what complete means.
+
+**Born from:** WIX-SRE round 3 (2026-11-25). Rounds 1–2 scored an SRE take-home reply 94 against the brief's four asks. The brief's "How we'll use it" paragraph said the next interview would "ask what-if questions about your choices and give you troubleshooting scenarios in the system you described." Running that lens — dropped queue events, orphaned uploads, pre-generated vs on-the-fly variants, buy-vs-build — produced five findings the ask-by-ask scoring had missed. The paragraph was read in round 1 and never converted into a check.
+
+**Not this:** ~~"Answer more than what's asked."~~ The asks are the floor, and scope creep past them is its own failure. The question adds the *attack lens the brief itself announced*, not new scope.
+
+**Retire when:** never.
+
 ## R098 — A gap is a task, not a stop: try to close it before you carry it
 
 **Fires when** about to write "I don't know," "I'd need to ask," or "I can't verify this" and move on. First try to close it yourself this round: read the code, run the query, measure, reproduce, use the access you already have. Then classify what's left: Closed (evidence), Closable (named probe, done next), or Human-only (drafted question with your hypothesis and what you already checked). "I don't know" with nothing tried is a failed round. And items you can't close become labelled assumptions with flip conditions — the score is "100 given these assumptions," not 80.
@@ -45,6 +65,7 @@ The Tala lessons in `03-iterate-plan.md` are the origin of this idea: a real fai
 
 This file is long. Don't re-read it all every round. Scan these headlines, open the full text of the rules whose trigger matches this round, and say which fired.
 
+- **R099** — Before calling a graded deliverable done, ask what the brief says happens to it next (interview probes, troubleshooting scenarios, a named consumer) — and attack it exactly that way first
 - **R098** — Before letting an unknown survive a round, ask what you ran to close it — check the code, measure, use your access; only what genuinely needs a human becomes a question, and it never caps the score below 100-given-assumptions
 - **R097** — Before claiming you reviewed a body of material (a repo, channel, log, output), ask where the coverage ledger is: every item marked fully read, partially read (ranges), or excluded (why) — a skim reported as a review is the claim that fails
 - **R093** — Before trusting a transformed fixture, ask which values the system compares exactly (enums, IDs, case-insensitive keys) and diff their distinct values before and after the transform
