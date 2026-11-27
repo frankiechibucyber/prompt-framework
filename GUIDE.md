@@ -8,6 +8,8 @@ A set of markdown prompts that turns any AI coding agent — Cursor, Claude Code
 
 An AI can one-shot a lot of things, and for a one-line fix it should. But problems have different depths. A real ticket has a correct problem definition, a best-available approach, edge cases, and a definition of "done" — and the distance between a decent answer and a perfect one is a **loop**: criticize, find the gap to 100%, close it, repeat. Ad-hoc chatting doesn't do that reliably. This framework makes it a procedure with gates, memory, and proof.
 
+**The three docs, in order.** `README.md` tells you what this is and where the files live. This file (`GUIDE.md`) teaches you to *use* it — start here. `FLOW.md` is the same flow at full depth: read it after your first ticket, when you want to know why each gate exists. If you read only one thing, read this file.
+
 ## Quickstart (first 10 minutes)
 
 ```bash
@@ -85,6 +87,39 @@ The framework says out loud which depth a task deserves:
 | Shallow | one-line fix, known file, known cause | straight to execution |
 | Standard | normal ticket, clear acceptance criterion | 02 → gate → 05 → 06 |
 | Deep | ambiguous, high-stakes, unfamiliar domain | the full spine from 00/01 |
+
+## The paste map — what you supply at each step
+
+The framework runs on prompts you paste plus context you add. This is the whole input side in one place:
+
+| Step | You paste | You get back |
+|---|---|---|
+| `00-agent-bootstrap` or `01-primer` | nothing else | the agent reads the framework and is ready |
+| `02` ticket | + the full ticket / brief / email, **verbatim** — ticket text, threads, logs, code, constraints (see `CONTEXT.md`: the actual thing, never a summary) | first understanding, classified, with the assumptions it decided for you |
+| `03` iterate | + the ticket again (each paste is the next round, not a restart) | score, located findings, the gap to 100 |
+| `04` new understanding | nothing | the refined understanding; 03 ↔ 04 until two rounds find no new gap |
+| `05` implement plan | nothing | the step-by-step plan, no code |
+| `06` iterate execution | + anything you ran or found | plan score and fixes |
+| `08` write the code | + the problem exactly as given | judged code, compared per step |
+| `07` readme/docs | + the document **and** the original brief | voice + explainability scores, located findings |
+
+Commands at any point: **iterate** (score and attack it), **implement** (apply the fixes), **continue** (ship the final). Give no command and it picks the next sensible one and tells you which.
+
+## Your first ticket, hour by hour
+
+- **Minute 0:** new chat, paste `01` (or `00` for autonomous).
+- **Minute 2:** paste `02` with the full ticket. The agent reads `RESEARCH.md`, `WORKFLOW.md`, `RULES.md`, then writes the first understanding — and two working docs appear in the repo: `<TICKET>-understanding.md` and `<TICKET>-scoring.md`.
+- **The loop runs itself from there:** it critiques, scores, refines, researches, and tells you the score and the biggest gap each round. You steer with the three commands, or let it drive.
+- **Done looks like:** it says **At ceiling** and means it — every gap closed or labelled with a flip condition, and a hostile review survived. Not "the chat went quiet."
+- **Shape to expect:** a real SRE take-home reply (one email, four asks) walked `01` through `07` in a single evening. A standard ticket is hours, not days.
+
+## Your first week with the framework
+
+- **Day 1:** setup — clone, `cp .env.example .env`, add the Valyu key, one test call. Then run your first real ticket through the loop above and actually read both working docs it produces.
+- **Day 2:** run `07` on anything you'll hand to a human, then `09-harvest-experience.md`. The harvest is what makes ticket 2 start better than ticket 1 did.
+- **Day 3:** a second, harder ticket. Watch it start from the `EXPERIENCE.md` floor instead of zero.
+- **Days 4–5:** if this is a job, start the company track below (`10` onboarding, `11` access). If it's assessments, run a second problem end-to-end including `08`.
+- **By day 7 you should have:** two tickets closed, a `RULES.md` that has started learning from your mistakes, and an `EXPERIENCE.md` with real entries.
 
 ## Joining a company — how to use it as your job
 

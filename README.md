@@ -2,7 +2,7 @@
 
 A structured approach to solving coding challenges, take home assessments, and engineering tickets. This framework helps you think through problems systematically before writing any code.
 
-**Read `FLOW.md` first** — it details the ideal flow end to end: from receiving the problem, through understanding to a real 100, Valyu research and what to search, distilling the problem to its mechanism so answers from other domains become visible, deciding, planning, executing without skimming, scoring honestly, and banking what was learned.
+**Three docs, three jobs:** this README orients you (what it is, where things live). **`GUIDE.md` teaches you to use the framework — start there** (paste map, first ticket hour-by-hour, first-week plan). `FLOW.md` is the same flow at full depth — read it after your first ticket, when you want to know why each gate exists.
 
 ## Choose A Route
 
@@ -60,37 +60,37 @@ Valyu is used for deep research during the iterate steps. `.env` is gitignored �
 
 ## The Prompts (In Order)
 
-### 1. Primer (01-primer.md)
+### 01-primer.md — Primer
 
 Start here. This sets the rules for the entire session. It tells the model how to behave, how scoring works, and what commands you can give (iterate, implement, continue). Paste this first before anything else.
 
-### 2. Ticket Problem Code (02-ticket-problem-code.md)
+### 02-ticket-problem-code.md — Ticket, problem, code
 
 After the primer, paste this along with your actual ticket or problem statement. This prompt forces deep understanding of what you are being asked to do, what is over engineering, what is missing, and what questions you would need to ask.
 
 **You must add context here.** See CONTEXT.md for what to include.
 
-### 3. Iterate Plan (03-iterate-plan.md)
+### 03-iterate-plan.md — Iterate the plan
 
 Use this to criticize and score the current understanding. The model scores itself out of 100 and tells you exactly what is weak. Keep running this until the score is high and the gaps are closed.
 
 **You must add context here.** Paste the ticket again plus any new information.
 
-### 4. New Understanding (04-new-understanding.md)
+### 04-new-understanding.md — New understanding
 
 After iterating, ask for the refined understanding. This gives you the clean, updated view of the problem with all assumptions spelled out.
 
-### 5. Implement Plan No Code (05-implement-plan-no-code.md)
+### 05-implement-plan-no-code.md — Implement plan (no code)
 
 Now you have a solid understanding. This prompt creates a detailed implementation plan without writing any code. It covers every file, every decision, every rationale. When this is done, anyone could follow it and build the thing.
 
-### 6. Iterate Execution (06-iterate-execution.md)
+### 06-iterate-execution.md — Iterate execution
 
 Use this to criticize the implementation plan. Score it, find holes, improve it. Keep running this until the plan is airtight.
 
 **You must add context here.** Add any new findings or things you ran to verify.
 
-### 7. Write the Code (08-write-the-code.md)
+### 08-write-the-code.md — Write the code
 
 Use this when you are writing code someone will judge: a coding challenge, a live or paired interview, an online IDE assessment, a take-home. It compares the real alternatives **at every step rather than once**, scores each out of 100, then writes the winner — with comments that narrate the thinking line by line instead of presenting a finished answer.
 
@@ -98,7 +98,7 @@ It also carries the practical rules for that setting: keep the question's names,
 
 **You must add context here.** Paste the problem exactly as given.
 
-### 8. README and Docs (07-readme-docs.md)
+### 07-readme-docs.md — README and docs
 
 Use this on anything a human reads: the README, the PR description, the summary you hand in. The other prompts score whether the work is right; this one scores whether the writing about it is honest, human, and understandable. It gives two scores — voice and explainability — finds invented numbers and false precision, catches wording a junior engineer would not follow, and strips emojis and generated-sounding phrasing. It scores and recommends; it does not rewrite.
 
