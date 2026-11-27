@@ -4,6 +4,19 @@ A structured approach to solving coding challenges, take home assessments, and e
 
 **Three docs, three jobs:** this README orients you (what it is, where things live). **`GUIDE.md` teaches you to use the framework — start there** (paste map, first ticket hour-by-hour, first-week plan). `FLOW.md` is the same flow at full depth — read it after your first ticket, when you want to know why each gate exists.
 
+## Start Here In 60 Seconds
+
+```bash
+cp .env.example .env   # add your VALYU_API_KEY (used for deep research)
+```
+
+Then, in a fresh chat with your agent:
+
+1. Paste **`01-primer.md`** (or `00-agent-bootstrap.md` if you want it to drive itself).
+2. Paste **`02-ticket-problem-code.md`** with your full ticket or problem under it.
+
+That's the whole start. The agent reads the framework, writes two working docs in this repo (`<TICKET>-understanding.md` and `<TICKET>-scoring.md`), and starts scoring and improving its own answer. You steer with three commands — **iterate**, **implement**, **continue** — or say nothing and let it drive. The full walkthrough (what to paste at each step, hour-by-hour) is in `GUIDE.md`.
+
 ## Choose A Route
 
 | You are… | Use |
@@ -20,11 +33,13 @@ A structured approach to solving coding challenges, take home assessments, and e
 
 ## How It Works
 
-The framework has six prompts you use in sequence, plus one for writing the actual code and one for reviewing anything you write for a human to read. Each one builds on the previous. You do not write code for a component until its approach is settled — but once a component *is* settled, you build it, even if the rest of the problem is still under research. Later rounds then iterate on real functionality instead of prose.
+The spine is **8 files (01–08) for one ticket**: six prompts you run in sequence, plus `08` for writing the actual code and `07` for reviewing anything you write for a human to read. Files `10`–`16` are the **company layer** — for when you use this as your job; skip them for a single ticket. Everything else (`RESEARCH.md`, `WORKFLOW.md`, `RULES.md`, `EXPERIENCE.md`, `FLOW.md`, `CONTEXT.md`) is reference the prompts point at, not things you paste.
 
-Two things stay in view the whole way: the **Definition of Perfect** for this problem (which the iterate steps attack and refine every round) and the **Component Status Ledger** (which tracks what's still being researched, what's settled, what's built, and what's verified).
+Each step builds on the previous. You do not write code for a component until its approach is settled — but once a component *is* settled, you build it, even if the rest of the problem is still under research. Later rounds then iterate on real functionality instead of prose.
 
-The framework also learns, in two ways. `RULES.md` collects portable reasoning rules the project writes for itself whenever a round exposes a mistake — always phrased as a question to ask, never a prohibition. And `EXPERIENCE.md` accumulates company-specific knowledge: after every ticket, `09-harvest-experience.md` banks what was learned about *this* system — its repos, business logic, standards, known challenges, and a WSJF-ranked backlog of what's most valuable to do next — so the next ticket starts like an experienced colleague's, not a stranger's. Read it first on every ticket; update it after every ticket.
+Two things stay in view the whole way: the **Definition of Perfect** for this problem — a two-tier bar: *Done* (the minimum that truly solves it) and *Perfect* (the best answer for this context), which the iterate steps attack and refine every round — and the **Component Status Ledger** (which tracks what's still being researched, what's settled, what's built, and what's verified).
+
+The framework also learns, in two ways. `RULES.md` collects portable reasoning rules the project writes for itself whenever a round exposes a mistake — always phrased as a question to ask, never a prohibition. And `EXPERIENCE.md` accumulates company-specific knowledge: after every ticket, `09-harvest-experience.md` banks what was learned about *this* system — its repos, business logic, standards, known challenges, and a backlog of what's most valuable to do next, ranked by WSJF (Weighted Shortest Job First: value plus urgency plus risk reduction, divided by job size) — so the next ticket starts like an experienced colleague's, not a stranger's. Read it first on every ticket; update it after every ticket.
 
 ## Ticket State And Memory
 
@@ -52,11 +67,7 @@ See WORKFLOW.md for the full convention and the conditions for when the loop is 
 
 ## Setup
 
-```bash
-cp .env.example .env   # then add your VALYU_API_KEY
-```
-
-Valyu is used for deep research during the iterate steps. `.env` is gitignored — never put the key into a prompt, a document, or chat output. RESEARCH.md covers the research protocol, the expert-persona review, and the perfect-fit test.
+The one setup step is the `.env` copy in **Start Here In 60 Seconds** above. Valyu is used for deep research during the iterate steps; `.env` is gitignored — never put the key into a prompt, a document, or chat output. `RESEARCH.md` covers the research protocol, the expert-persona review, and the perfect-fit test.
 
 ## The Prompts (In Order)
 
@@ -134,18 +145,15 @@ During the session, you give one of three commands:
 
 **continue** - The solution is good enough, deliver the final version
 
+Give no command and the model picks the next sensible step itself, says which one, and takes it. You never have to stop and ask which prompt comes next.
+
 ## File Map
 
 ```
 prompt-framework/
 ├── README.md              # You are here
-├── FLOW.md                # The ideal flow: problem → understand to 100 → research → distill → decide → plan → execute → score → bank
-├── CONTEXT.md             # How to add context to prompts
-├── WORKFLOW.md            # Visual flow of the process
-├── RESEARCH.md            # Research protocol, expert personas, perfect-fit test
-├── RULES.md               # Rules the project wrote from its own mistakes
-├── DOMAIN.md              # Defining perfect when you don't know the domain
-├── .env.example           # Copy to .env and add VALYU_API_KEY
+│
+│   # ── The spine: one ticket, start to finish ──
 ├── 01-primer.md           # Start here
 ├── 02-ticket-problem-code.md
 ├── 03-iterate-plan.md
@@ -154,6 +162,8 @@ prompt-framework/
 ├── 06-iterate-execution.md
 ├── 07-readme-docs.md      # score the README, PR description, or summary
 ├── 08-write-the-code.md   # compare per step, then write the code
+│
+│   # ── The company layer: using it as your job ──
 ├── 09-harvest-experience.md # bank what a ticket taught into EXPERIENCE.md
 ├── 10-onboarding-orchestrator.md  # join a company: access, repo review, questions, queues
 ├── 11-programmatic-access.md      # least-privilege connection, verified read ladder
@@ -162,9 +172,21 @@ prompt-framework/
 ├── 14-manager-communication.md    # Slack/commit/1:1 drafts — human sends, never the agent
 ├── 15-agent-swarm.md              # real parallel coordination or honest serial fallback
 ├── 16-pr-feedback.md              # verify, classify (understanding vs execution), respond
+│
+│   # ── Reference (the prompts point at these; you don't paste them) ──
+├── FLOW.md                # The ideal flow: problem → understand to 100 → research → distill → decide → plan → execute → score → bank
+├── CONTEXT.md             # How to add context to prompts
+├── WORKFLOW.md            # Loop mechanics + the checks (C1–C20)
+├── RESEARCH.md            # Research protocol, expert personas, perfect-fit test
+├── RULES.md               # Rules the project wrote from its own mistakes
+├── DOMAIN.md              # Defining perfect when you don't know the domain
+├── EXPERIENCE.md          # company memory template (read first, update after tickets)
 ├── ACCESS.md              # access inventory (company-level)
 ├── CAPABILITIES.md        # what each tool actually offers: delegation, hooks, scheduling, memory
 ├── TICKETS.md             # assigned + proactive work registry (company-level)
+├── .env.example           # Copy to .env and add VALYU_API_KEY
+│
+│   # ── Tooling ──
 ├── adapters/              # per-tool mechanics: cursor, claude-code, codex, copilot, kimi, astra
 ├── evals/                 # behavioral scenarios + results template
 ├── scripts/               # validate_framework.py, check_ticket.py, run_evals.py + tests
@@ -181,10 +203,10 @@ Paste **`00-agent-bootstrap.md`** as the first message in Cursor, Claude Code, o
 
 - **`00-agent-bootstrap.md`** is the autonomous-agent entry point: posture, cross-harness tools, and the Turn-1 protocol.
 - **Step prompts (01–08)** are short and in the user's own voice. That's why the originals worked: one job each, said plainly.
-- **`WORKFLOW.md`** holds the mechanics (handoff, ledger, definition of perfect, scope profile) and **The Checks** (C1–C15). The steps pick checks from that menu instead of repeating them.
+- **`WORKFLOW.md`** holds the mechanics (handoff, ledger, definition of perfect, scope profile) and **The Checks** (C1–C20). The steps pick checks from that menu instead of repeating them.
 - **`RESEARCH.md`** holds the thinking rules: this round's job, act-don't-ask, build when certain, walk the workflow, the fifteen-line problem definition and stop rule, recurring mistakes, and the chat status.
 - **`two-phase/`** is self-contained, for chats that can't read this repo.
-- **`~/.cursor/hooks.json`** enforces the rules most often broken, in any workspace that uses the framework: rules at session start, and diagnose-before-retry after a failed tool call.
+- **Hooks** — `adapters/<your-tool>.md` shows how to wire the framework's most-broken rules into your tool's hook system (rules at session start, diagnose-before-retry after a failed tool call). The adapters describe the mechanics; you install the hook file yourself.
 
 Independent review means a genuinely fresh context — a resumed reviewer is continued review. For finished work, the Newcomer Solution Walkthrough (`13`) doubles as that cold-reader audit. The loop is Iterate → Implement, and every ticket closure — shipped, partial, blocked, or abandoned — runs 09 harvest experience.
 
